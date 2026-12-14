@@ -1,0 +1,91 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const {compare, filter, hasUnknowns, distanceKm, restoreSelection} = require('../coffee/coffee.js');
+const rows = [
+  {roaster:'A', coffee:'El Diviso', currency:'USD', bag_price:100, price_per_250g:10, varietal:'Pink Bourbon', process:'Honey', location:'Colombia', date_fetched:'2026-12-13T12:00:00Z'},
+  {roaster:'B', coffee:'Gesha', currency:'USD', bag_price:20, price_per_250g:null, varietal:'Gesha', process:'Washed', date_fetched:'2026-11-01T12:00:00Z'},
+  {roaster:'C', coffee:'Coffee', currency:'CAD', bag_price:1, price_per_250g:1, varietal:'Pink Bourbon', process:'Honey'},
+];
+test('prices sort numerically and unknown normalized prices stay last both ways', () => {
+  assert.equal([...rows].sort((a,b) => compare(a,b,'bag_price'))[0].bag_price, 1);
+  for (const direction of [1,-1]) assert.equal([...rows].sort((a,b) => compare(a,b,'price_per_250g',direction)).at(-1).roaster, 'B');
+});
+test('filters combine currency, search, date and independently selected enums', () => {
+  const state = {currency:'USD', search:'COLOMBIA', recent:true, selected:{varietal:new Set(['Pink Bourbon']), process:new Set(['Honey'])}};
+  assert.equal(filter(rows,state,Date.parse('2026-12-13T18:00:00Z')).length,1);
+  state.selected.varietal.clear();
+  assert.equal(filter(rows,state,Date.parse('2026-12-13T18:00:00Z')).length,0);
+});
+test('mixed cultivars match either component; fields combine with AND', () => {
+  const mixture = [{currency:'USD', varietals:['Pink Bourbon','Caturra'], origin_countries:['Colombia'], origin_farm:'El Diviso'}];
+  for (const selected of [['Pink Bourbon'], ['Caturra'], ['Pink Bourbon','Caturra']]) {
+    const state = {currency:'USD', search:'', recent:false, selected:{varietal:new Set(selected)}};
+    assert.equal(filter(mixture,state).length,1);
+    state.selected.origin_country=new Set(['Brazil']);
+    assert.equal(filter(mixture,state).length,0);
+    state.selected.origin_country=new Set(['Colombia']);
+    state.selected.origin_farm=new Set(['El Diviso']);
+    assert.equal(filter(mixture,state).length,1);
+  }
+});
+test('weight comparisons exclude bulk and unknown weights and combine with other filters', () => {
+  const offers=[250,500,5000,null].map((weight,i)=>({currency:'USD',coffee:String(i),bag_quantity_g:weight}));
+  const state={currency:'USD',search:'',recent:false,selected:{},weightOp:'lte',weightG:500};
+  assert.deepEqual(filter(offers,state).map(r=>r.bag_quantity_g),[250,500]);
+  state.weightOp='lt';assert.deepEqual(filter(offers,state).map(r=>r.bag_quantity_g),[250]);
+  state.weightOp='eq';assert.deepEqual(filter(offers,state).map(r=>r.bag_quantity_g),[500]);
+  state.weightOp='gt';assert.deepEqual(filter(offers,state).map(r=>r.bag_quantity_g),[5000]);
+  state.weightOp='gte';assert.deepEqual(filter(offers,state).map(r=>r.bag_quantity_g),[500,5000]);
+  state.weightOp='any';assert.equal(filter(offers,state).length,4);
+  state.weightOp='eq';state.weightG='';assert.equal(filter(offers,state).length,0);
+  state.weightG='283.5';assert.equal(filter([{currency:'USD',bag_quantity_g:283.495}],state).length,1);
+});
+test('roast and blend filters combine; hiding unknown fields is opt-in', () => {
+  const complete={roaster:'A',roaster_location:'Raleigh, NC',coffee:'Coffee',date_fetched:'2026-12-13T12:00:00Z',currency:'USD',
+    bag_price:20,bag_quantity_g:250,price_per_250g:20,origin_country:'Colombia',origin_city:'Pitalito',origin_region:'Huila',
+    origin_farm:'El Diviso',varietal:'Pink Bourbon',process:'Washed',roast_level:'Light',blend:'No'};
+  const missing={...complete,coffee:'Unknown farm',origin_farm:''};
+  const blend={...complete,coffee:'Blend',blend:'Yes',roast_level:'Medium'};
+  const state={currency:'USD',search:'',selected:{},hideUnknowns:false};
+  assert.equal(filter([complete,missing,blend],state).length,3);
+  assert.equal(hasUnknowns(missing),true); assert.equal(hasUnknowns(complete),false);
+  state.hideUnknowns=true;assert.equal(filter([complete,missing,blend],state).length,2);
+  state.selected={roast_level:new Set(['Light']),blend:new Set(['No'])};
+  assert.deepEqual(filter([complete,missing,blend],state).map(r=>r.coffee),['Coffee']);
+});
+test('distance uses city coordinates and only excludes unlocated roasters when enabled', () => {
+  const offers=[{currency:'USD',roaster:'A',roaster_latitude:40,roaster_longitude:-74},
+    {currency:'USD',roaster:'B',roaster_latitude:41,roaster_longitude:-74},
+    {currency:'USD',roaster:'Unknown',roaster_latitude:null,roaster_longitude:null}];
+  const state={currency:'USD',search:'',selected:{},radiusEnabled:false,nearLat:40,nearLon:-74,radiusKm:50};
+  assert.equal(filter(offers,state).length,3);
+  state.radiusEnabled=true;assert.deepEqual(filter(offers,state).map(r=>r.roaster),['A']);
+  state.radiusKm=120;assert.deepEqual(filter(offers,state).map(r=>r.roaster),['A','B']);
+  assert.ok(Math.abs(distanceKm(40,-74,41,-74)-111.195)<0.01);
+  assert.equal(distanceKm(null,null,40,-74),null);
+  assert.equal(distanceKm(0,0,0,0),0);
+  state.nearLat=null;assert.equal(filter(offers,state).length,0);
+});
+test('missing-data modes separate useful comparisons from every-field completeness', () => {
+  const row={currency:'USD',coffee:'Coffee',bag_price:20,bag_quantity_g:250,price_per_250g:20,
+    origin_country:'Brazil',varietal:'Yellow Bourbon',process:'Natural',origin_city:'',origin_farm:''};
+  const state={currency:'USD',search:'',selected:{},unknownMode:'all'};
+  assert.equal(filter([row],state).length,1);
+  state.unknownMode='comparison';assert.equal(filter([row],state).length,1);
+  state.unknownMode='metadata';assert.equal(filter([row],state).length,1);
+  state.unknownMode='complete';assert.equal(filter([row],state).length,0);
+  state.unknownMode='comparison';assert.equal(filter([{...row,bag_quantity_g:null}],state).length,0);
+  state.unknownMode='metadata';assert.equal(filter([{...row,process:''}],state).length,0);
+});
+test('region facets match the disclosed region or address state independently', () => {
+  const row={currency:'USD',origin_regions:['Campos das Vertentes','Minas Gerais']};
+  const state={currency:'USD',search:'',selected:{origin_region:new Set(['Minas Gerais'])}};
+  assert.equal(filter([row],state).length,1);
+  state.selected.origin_region=new Set(['Campos das Vertentes']);assert.equal(filter([row],state).length,1);
+});
+test('saved facet selections survive canonical spelling and address corrections', () => {
+  const aliases={Mejorado:['Typica Mejorado'],'SL28. Batian':['SL28','Batian']};
+  assert.deepEqual([...restoreSelection(['Mejorado','SL28. Batian'],['Typica Mejorado','SL28','Batian'],aliases)],['Typica Mejorado','SL28','Batian']);
+  assert.deepEqual([...restoreSelection(['ANACAFE 14'],['Anacafé 14'])],['Anacafé 14']);
+  assert.equal(restoreSelection([],['Pacas']).size,0);
+});

@@ -3,26 +3,26 @@
 convert_md.py
 
 Converts Hugo-flavoured (or plain) Markdown files in the current directory
-into site-ready HTML thought pages, with a thoughts/index.html listing snippet
-printed at the end.
+into site-ready HTML pages and update the section and homepage automatically.
+Editable sources and local linked files are saved under content/.
 
 Usage:
     python3 convert_md.py                      # convert all .md in current dir
     python3 convert_md.py post1.md post2.md   # convert specific files
     python3 convert_md.py --site ~/my-site    # point to a non-default site root
-    python3 convert_md.py --section thoughts  # target section (thoughts|notebooks)
+    python3 convert_md.py --section notes     # target section (default: thoughts)
     python3 convert_md.py --dry-run           # preview without writing files
 
-Requirements: Python 3.8+, no third-party packages.
+Requirements: Python 3.10+, no third-party packages for Markdown.
 """
 
 import argparse
-import os
+import html
+import json
 import re
-import sys
 import textwrap
-from datetime import datetime
 from pathlib import Path
+from navigation import render_navigation
 
 
 # ── Front matter parser ──────────────────────────────────────────────────────
@@ -47,7 +47,15 @@ def parse_front_matter(text: str) -> tuple[dict, str]:
         for line in m.group(1).splitlines():
             kv = re.match(r'^\s*(\w+):\s*(.+)$', line)
             if kv:
-                meta[kv.group(1)] = kv.group(2).strip().strip('"\'')
+                value = kv.group(2).strip()
+                if value.startswith('"'):
+                    try:
+                        value = json.loads(value)
+                    except ValueError:
+                        value = value.strip('"')
+                else:
+                    value = value.strip("'")
+                meta[kv.group(1)] = value
         return meta, text[m.end():]
 
     return meta, text
@@ -86,6 +94,8 @@ def md_to_html(text: str) -> str:
         return f'\x00MATH{len(math_blocks)-1}\x00'
     text = re.sub(r'\$\$.+?\$\$', save_math_display, text, flags=re.DOTALL)
     text = re.sub(r'\$[^$\n]+?\$', save_math_inline, text)
+    text = re.sub(r'\\\[.*?\\\]', save_math_display, text, flags=re.DOTALL)
+    text = re.sub(r'\\\(.*?\\\)', save_math_inline, text, flags=re.DOTALL)
 
     lines = text.split('\n')
     out: list[str] = []
@@ -241,21 +251,29 @@ def md_to_html(text: str) -> str:
 
 def inline_md(text: str) -> str:
     """Process inline Markdown: bold, italic, code, links, images."""
+    protected = []
+
+    def save(value):
+        protected.append(value)
+        return f'\x00INLINE{len(protected)-1}\x00'
+
+    # Keep Markdown punctuation inside code, URLs, and attributes literal.
+    text = re.sub(r'`([^`]+)`',
+                  lambda m: save(f'<code>{_escape_html(m.group(1))}</code>'), text)
     # Images before links
     text = re.sub(r'!\[([^\]]*)\]\(([^)]+)\)',
-                  lambda m: f'<img src="{m.group(2)}" alt="{m.group(1)}">', text)
+                  lambda m: save(f'<img src="{html.escape(m.group(2), quote=True)}" alt="{html.escape(m.group(1), quote=True)}">'), text)
     # Links
     text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)',
-                  lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', text)
+                  lambda m: save(f'<a href="{html.escape(m.group(2), quote=True)}">{inline_md(m.group(1))}</a>'), text)
     # Bold
     text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)
     text = re.sub(r'__(.+?)__',     r'<strong>\1</strong>', text)
     # Italic (avoid matching lone * in math)
     text = re.sub(r'\*(?!\s)(.+?)(?<!\s)\*', r'<em>\1</em>', text)
     text = re.sub(r'_(?!\s)(.+?)(?<!\s)_',   r'<em>\1</em>', text)
-    # Inline code
-    text = re.sub(r'`([^`]+)`',
-                  lambda m: f'<code>{_escape_html(m.group(1))}</code>', text)
+    for index, value in enumerate(protected):
+        text = text.replace(f'\x00INLINE{index}\x00', value)
     return text
 
 
@@ -265,7 +283,8 @@ def _escape_html(s: str) -> str:
 
 # ── HTML page wrapper ────────────────────────────────────────────────────────
 
-def wrap_in_page(title: str, date: str, body_html: str, has_math: bool) -> str:
+def wrap_in_page(title: str, date: str, body_html: str, has_math: bool,
+                 section: str = 'thoughts') -> str:
     math_head = ''
     if has_math:
         math_head = textwrap.dedent("""\
@@ -284,7 +303,7 @@ def wrap_in_page(title: str, date: str, body_html: str, has_math: bool) -> str:
         <head>
           <meta charset="UTF-8">
           <meta name="viewport" content="width=device-width, initial-scale=1">
-          <title>{_escape_html(title)} · thoughts · notebook</title>
+          <title>{_escape_html(title)} · {section} · notebook</title>
           <link rel="stylesheet" href="../assets/css/main.css">
           {math_head}
         </head>
@@ -292,14 +311,7 @@ def wrap_in_page(title: str, date: str, body_html: str, has_math: bool) -> str:
         <div class="site-wrap">
 
           <header>
-            <nav>
-              <a href="../index.html" class="site-title">ikigai</a>
-              <a href="../notebooks/index.html">notebooks</a>
-              <a href="../thoughts/index.html">thoughts</a>
-              <a href="../quotes/index.html">quotes</a>
-              <a href="../books/index.html">books</a>
-              <a href="../photos/index.html">photos</a>
-            </nav>
+            {render_navigation(section)}
           </header>
 
           <main>
@@ -313,7 +325,7 @@ def wrap_in_page(title: str, date: str, body_html: str, has_math: bool) -> str:
             </article>
 
             <div style="margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--rule);">
-              <a href="index.html" style="font-size:0.85rem;color:var(--ink-light);text-decoration:none;">← all thoughts</a>
+              <a href="index.html" style="font-size:0.85rem;color:var(--ink-light);text-decoration:none;">← all {section}</a>
             </div>
           </main>
 
@@ -360,99 +372,25 @@ def first_paragraph(html: str) -> str:
 # ── Main ─────────────────────────────────────────────────────────────────────
 
 def main():
+    # Kept as a compatible entry point for the original Markdown workflow.
+    from write import KINDS, main as write_main
+
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('files', nargs='*', help='.md files to convert')
-    parser.add_argument('--site', default=None,
-                        help='Path to site root (default: script directory)')
+    parser.add_argument('files', nargs='*', help='.md files to import')
+    parser.add_argument('--site', default=str(Path(__file__).resolve().parent))
     parser.add_argument('--section', default='thoughts',
-                        choices=['thoughts'],
-                        help='Target section (default: thoughts)')
-    parser.add_argument('--dry-run', action='store_true',
-                        help='Preview without writing files')
+                        choices=[section for section in KINDS if section != 'photos'])
+    parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
-
-    # Resolve site root
-    script_dir = Path(__file__).parent.resolve()
-    site_root  = Path(args.site).resolve() if args.site else script_dir
-    out_dir    = site_root / args.section
-
-    if not out_dir.exists():
-        print(f'❌  Output directory not found: {out_dir}')
-        print(f'    Use --site to point to your site root.')
-        sys.exit(1)
-
-    # Collect input files
-    if args.files:
-        targets = [Path(f) for f in args.files]
-    else:
-        targets = sorted(Path('.').glob('*.md'))
-
+    targets = [Path(f) for f in args.files] if args.files else sorted(Path('.').glob('*.md'))
     if not targets:
         print('No .md files found.')
-        sys.exit(0)
-
-    print(f'Site root : {site_root}')
-    print(f'Output    : {out_dir}')
-    print(f'Files     : {len(targets)}')
-    if args.dry_run:
-        print('DRY RUN   : no files will be written\n')
-    else:
-        print()
-
-    entries = []   # (slug, title, date, excerpt) for index listing
-
-    for md_path in targets:
-        if not md_path.exists():
-            print(f'⚠️  Not found: {md_path} — skipping')
-            continue
-        if md_path.suffix.lower() != '.md':
-            print(f'⚠️  Not a .md file: {md_path} — skipping')
-            continue
-
-        text = md_path.read_text(encoding='utf-8')
-        meta, body = parse_front_matter(text)
-
-        title = meta.get('title') or md_path.stem.replace('-', ' ').replace('_', ' ')
-        date  = meta.get('date') or datetime.today().strftime('%Y-%m-%d')
-        slug  = slugify(md_path.stem)
-        has_math = meta.get('math', '').lower() in ('true', '1', 'yes')
-
-        # Also auto-detect math if the body contains $ signs
-        if not has_math and ('$' in body or '\\(' in body):
-            has_math = True
-
-        body_html = md_to_html(body)
-        excerpt   = first_paragraph(body_html)
-        page_html = wrap_in_page(title, date, body_html, has_math)
-
-        out_path = out_dir / f'{slug}.html'
-
-        print(f'▶  {md_path.name}')
-        print(f'   title   : {title}')
-        print(f'   date    : {date}')
-        print(f'   slug    : {slug}')
-        print(f'   math    : {has_math}')
-        print(f'   output  : {out_path}')
-
-        if not args.dry_run:
-            if out_path.exists():
-                print(f'   ⚠️  file exists — overwriting')
-            out_path.write_text(page_html, encoding='utf-8')
-            print(f'   ✓ written')
-        print()
-
-        entries.append((slug, title, date, excerpt))
-
-    # ── Print index snippet ──────────────────────────────────────────────────
-    print('═' * 56)
-    print(f'Converted {len(entries)} file(s).')
-    print()
-    print(f'Paste into {args.section}/index.html:')
-    print()
-    for slug, title, date, excerpt in sorted(entries, key=lambda e: e[2], reverse=True):
-        print(index_entry(slug, title, date, excerpt))
-    print('═' * 56)
+    for path in targets:
+        command = ['add', KINDS[args.section], str(path), '--site', args.site, '--force']
+        if args.dry_run:
+            command.append('--dry-run')
+        write_main(command)
 
 
 if __name__ == '__main__':
