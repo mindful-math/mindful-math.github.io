@@ -1,7 +1,9 @@
 /* Loaded after Jupyter's styles. MathJax and code keep their own fonts. */
+@import url('https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
+
 :root {
-  --jp-content-font-family: Arial, Helvetica, sans-serif;
-  --jp-ui-font-family: Arial, Helvetica, sans-serif;
+  --jp-content-font-family: 'Work Sans', Arial, Helvetica, sans-serif;
+  --jp-ui-font-family: 'Work Sans', Arial, Helvetica, sans-serif;
 }
 
-body { font-family: Arial, Helvetica, sans-serif; }
+body { font-family: var(--jp-content-font-family); }

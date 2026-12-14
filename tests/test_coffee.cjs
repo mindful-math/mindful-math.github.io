@@ -1,6 +1,6 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {compare, filter, hasUnknowns, distanceKm, restoreSelection} = require('../coffee/coffee.js');
+const {compare, filter, hasUnknowns, distanceKm, restoreSelection, defaults, savedFilters, facetAvailability, values} = require('../coffee/coffee.js');
 const rows = [
   {roaster:'A', coffee:'El Diviso', currency:'USD', bag_price:100, price_per_250g:10, varietal:'Pink Bourbon', process:'Honey', location:'Colombia', date_fetched:'2026-12-13T12:00:00Z'},
   {roaster:'B', coffee:'Gesha', currency:'USD', bag_price:20, price_per_250g:null, varietal:'Gesha', process:'Washed', date_fetched:'2026-11-01T12:00:00Z'},
@@ -88,4 +88,70 @@ test('saved facet selections survive canonical spelling and address corrections'
   assert.deepEqual([...restoreSelection(['Mejorado','SL28. Batian'],['Typica Mejorado','SL28','Batian'],aliases)],['Typica Mejorado','SL28','Batian']);
   assert.deepEqual([...restoreSelection(['ANACAFE 14'],['Anacafé 14'])],['Anacafé 14']);
   assert.equal(restoreSelection([],['Pacas']).size,0);
+});
+
+test('default and saved views apply a real 500g ceiling and known origin metadata', () => {
+  assert.deepEqual(savedFilters(new URLSearchParams()), defaults);
+  const offers = [
+    {currency:'USD',bag_quantity_g:454,origin_country:'Colombia',varietal:'Caturra',process:'Washed'},
+    {currency:'USD',bag_quantity_g:500,origin_country:'Brazil',varietal:'Bourbon',process:'Natural'},
+    {currency:'USD',bag_quantity_g:1000,origin_country:'Brazil',varietal:'Bourbon',process:'Natural'},
+    {currency:'USD',bag_quantity_g:250,origin_country:'Unknown',varietal:'Bourbon',process:'Natural'},
+    {currency:'USD',bag_quantity_g:null,origin_country:'Brazil',varietal:'Bourbon',process:'Natural'},
+  ];
+  const state = {currency:'USD',search:'',selected:{},...defaults};
+  assert.deepEqual(filter(offers,state).map(r=>r.bag_quantity_g),[454,500]);
+  const all = savedFilters(new URLSearchParams('missing=all&weight_op=any&weight_g='));
+  assert.equal(filter(offers,{...state,...all}).length,5);
+  assert.equal(savedFilters(new URLSearchParams('hide_unknowns=1')).unknownMode,'complete');
+  assert.equal(savedFilters(new URLSearchParams('hide_unknowns=0')).unknownMode,'all');
+  assert.deepEqual(savedFilters(new URLSearchParams('missing=invalid&weight_op=invalid')),defaults);
+});
+
+test('facet availability follows radius, metadata and other enums without erasing selections', () => {
+  const offers = [
+    {roaster:'Reston A',currency:'USD',bag_quantity_g:250,origin_country:'Colombia',varietals:['Caturra','Bourbon'],varietal:'Caturra, Bourbon',process:'Washed',roaster_latitude:38.9586,roaster_longitude:-77.3570},
+    {roaster:'Reston B',currency:'USD',bag_quantity_g:500,origin_country:'Brazil',varietals:['Bourbon'],varietal:'Bourbon',process:'Natural',roaster_latitude:38.96,roaster_longitude:-77.35},
+    {roaster:'Far away',currency:'USD',bag_quantity_g:250,origin_country:'Brazil',varietals:['Gesha'],varietal:'Gesha',process:'Washed',roaster_latitude:45,roaster_longitude:-74},
+    {roaster:'Bulk only',currency:'USD',bag_quantity_g:1000,origin_country:'Brazil',varietals:['Gesha'],varietal:'Gesha',process:'Washed',roaster_latitude:38.96,roaster_longitude:-77.35},
+    {roaster:'Missing process',currency:'USD',bag_quantity_g:250,origin_country:'Brazil',varietals:['Gesha'],varietal:'Gesha',process:'Unknown',roaster_latitude:38.96,roaster_longitude:-77.35},
+  ];
+  const selected = Object.fromEntries(['roaster','varietal','process','origin_country'].map(key=>[key,new Set(offers.flatMap(row=>values(row,key)))]));
+  const state = {currency:'USD',search:'',selected,...defaults,radiusEnabled:true,nearLat:38.9586,nearLon:-77.357,radiusKm:10};
+  let available = facetAvailability(offers,state);
+  assert.deepEqual([...available.get('roaster').keys()],['Reston A','Reston B']);
+  assert.deepEqual([...available.get('varietal')],[['Caturra',1],['Bourbon',2]]);
+  state.selected.process = new Set(['Washed']);
+  available = facetAvailability(offers,state);
+  assert.deepEqual([...available.get('roaster').keys()],['Reston A']);
+  // The process dropdown still lets the reader broaden their own selection.
+  assert.deepEqual([...available.get('process').keys()],['Washed','Natural']);
+  assert.equal(state.selected.roaster.size,5);
+  state.radiusEnabled=false;
+  assert.deepEqual([...facetAvailability(offers,state).get('roaster').keys()],['Reston A','Far away']);
+  state.selected.roaster = new Set(['Reston B']);
+  assert.equal(filter(offers,state).length,0);
+  assert.deepEqual([...facetAvailability(offers,state).get('process').keys()],['Natural']);
+  state.selected.process.clear();
+  assert.equal(facetAvailability(offers,state).get('roaster').size,0);
+  assert.deepEqual([...facetAvailability(offers,state).get('process').keys()],['Natural']);
+});
+
+test('every facet count matches independently filtering without that facet', () => {
+  const {offers} = require('../coffee/data.json');
+  const keys = ['roaster','varietal','process','origin_country','roaster_city'];
+  const selected = Object.fromEntries(keys.map(key=>[key,new Set(offers.flatMap(row=>values(row,key)))]));
+  const state = {currency:'USD',search:'',selected,...defaults,radiusEnabled:true,nearLat:38.9586,nearLon:-77.357,radiusKm:100};
+  for (const search of ['', 'Colombia']) {
+    state.search = search;
+    const available = facetAvailability(offers,state);
+    for (const key of keys) {
+      const otherSelections = {...selected}; delete otherSelections[key];
+      const expected = new Map();
+      for (const row of filter(offers,{...state,selected:otherSelections})) {
+        for (const value of new Set(values(row,key))) expected.set(value,(expected.get(value)||0)+1);
+      }
+      assert.deepEqual(available.get(key),expected);
+    }
+  }
 });

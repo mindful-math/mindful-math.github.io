@@ -30,7 +30,9 @@
       "pages_checked": 17,
       "excluded_coffees": 0,
       "country_known_offers": 44,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:30:01.044451+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Acoustic Java",
@@ -41,7 +43,9 @@
       "pages_checked": 36,
       "excluded_coffees": 0,
       "country_known_offers": 35,
-      "discovered_from": "https://www.roastlocal.com/massachusetts/worcester/acoustic-java"
+      "discovered_from": "https://www.roastlocal.com/massachusetts/worcester/acoustic-java",
+      "checked_at": "2026-12-13T21:32:10.725552+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Afterglow Coffee Cooperative",
@@ -52,7 +56,9 @@
       "pages_checked": 8,
       "excluded_coffees": 0,
       "country_known_offers": 13,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T23:43:48.557137+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Allelo Coffee",
@@ -63,7 +69,9 @@
       "pages_checked": 4,
       "excluded_coffees": 0,
       "country_known_offers": 8,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T23:37:23.987567+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Anchorhead",
@@ -74,7 +82,9 @@
       "pages_checked": 12,
       "excluded_coffees": 0,
       "country_known_offers": 25,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:31:43.379101+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Atomic",
@@ -85,7 +95,9 @@
       "pages_checked": 18,
       "excluded_coffees": 0,
       "country_known_offers": 48,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:31:14.993728+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "B&W",
@@ -96,7 +108,9 @@
       "pages_checked": 25,
       "excluded_coffees": 0,
       "country_known_offers": 74,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:28:58.762836+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Base Coat Coffee",
@@ -107,7 +121,9 @@
       "pages_checked": 9,
       "excluded_coffees": 0,
       "country_known_offers": 14,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T23:41:59.513383+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Beanetics Coffee Roasters",
@@ -118,7 +134,9 @@
       "pages_checked": 27,
       "excluded_coffees": 0,
       "country_known_offers": 41,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-14T00:15:52.647279+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Big Sur Coffee",
@@ -129,7 +147,9 @@
       "pages_checked": 24,
       "excluded_coffees": 0,
       "country_known_offers": 24,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T23:40:47.933987+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Black Ink Coffee Company",
@@ -140,7 +160,9 @@
       "pages_checked": 7,
       "excluded_coffees": 0,
       "country_known_offers": 2,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T23:38:32.331388+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Black Oak Coffee Roasters",
@@ -151,7 +173,9 @@
       "pages_checked": 22,
       "excluded_coffees": 0,
       "country_known_offers": 21,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T23:40:03.337380+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Black River",
@@ -162,7 +186,9 @@
       "pages_checked": 14,
       "excluded_coffees": 0,
       "country_known_offers": 14,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:31:31.699508+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Botz",
@@ -173,7 +199,9 @@
       "pages_checked": 0,
       "excluded_coffees": 0,
       "country_known_offers": 0,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:31:09.178881+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Brandywine",
@@ -184,7 +212,9 @@
       "pages_checked": 23,
       "excluded_coffees": 0,
       "country_known_offers": 23,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:29:16.427074+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Brio Coffeeworks",
@@ -195,7 +225,9 @@
       "pages_checked": 18,
       "excluded_coffees": 0,
       "country_known_offers": 29,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T23:39:25.507934+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Broadsheet",
@@ -206,7 +238,9 @@
       "pages_checked": 20,
       "excluded_coffees": 0,
       "country_known_offers": 49,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T23:37:32.103661+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Cafe Kreyol",
@@ -217,6 +251,21 @@
       "pages_checked": 20,
       "excluded_coffees": 0,
       "country_known_offers": 60,
+      "discovered_from": "",
+      "checked_at": "2026-12-14T00:16:15.544608+00:00",
+      "coverage_status": "Catalog imported"
+    },
+    {
+      "roaster": "Caffè Amouri",
+      "roaster_url": "https://www.caffeamouri.com/",
+      "checked_at": "2026-12-14T00:07:01.431915+00:00",
+      "catalog_fetched_at": "",
+      "coverage_status": "No supported public catalog found (supported: Shopify, Squarespace and WooCommerce Store API); a platform adapter is needed",
+      "available_coffees": null,
+      "available_offers": null,
+      "pages_checked": null,
+      "excluded_coffees": null,
+      "country_known_offers": null,
       "discovered_from": ""
     },
     {
@@ -228,7 +277,9 @@
       "pages_checked": 4,
       "excluded_coffees": 0,
       "country_known_offers": 4,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:30:30.116506+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Cervantes Coffee Roasters",
@@ -239,7 +290,9 @@
       "pages_checked": 40,
       "excluded_coffees": 0,
       "country_known_offers": 44,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-14T00:15:52.625389+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "CETO",
@@ -250,7 +303,9 @@
       "pages_checked": 10,
       "excluded_coffees": 0,
       "country_known_offers": 10,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T23:43:56.339010+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Coffee By Design",
@@ -261,7 +316,9 @@
       "pages_checked": 85,
       "excluded_coffees": 0,
       "country_known_offers": 17,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:31:32.672232+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Colorfull",
@@ -272,7 +329,9 @@
       "pages_checked": 11,
       "excluded_coffees": 0,
       "country_known_offers": 7,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:29:18.758313+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Commonwealth Joe Coffee Roasters",
@@ -283,7 +342,9 @@
       "pages_checked": 13,
       "excluded_coffees": 0,
       "country_known_offers": 21,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-14T00:15:52.682607+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Compass Coffee",
@@ -294,7 +355,9 @@
       "pages_checked": 11,
       "excluded_coffees": 0,
       "country_known_offers": 0,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-14T00:15:52.618242+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Counter Culture",
@@ -305,7 +368,9 @@
       "pages_checked": 6,
       "excluded_coffees": 0,
       "country_known_offers": 0,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:29:08.711218+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Dean's Beans Organic Coffee Company",
@@ -316,6 +381,21 @@
       "pages_checked": 43,
       "excluded_coffees": 0,
       "country_known_offers": 0,
+      "discovered_from": "",
+      "checked_at": "2026-12-13T23:38:49.313299+00:00",
+      "coverage_status": "Catalog imported"
+    },
+    {
+      "roaster": "Devoción Coffee",
+      "roaster_url": "https://www.devocion.com",
+      "checked_at": "2026-12-13T23:39:37.372132+00:00",
+      "catalog_fetched_at": "",
+      "coverage_status": "No available coffees with a usable price and bag size; registry and table were preserved",
+      "available_coffees": null,
+      "available_offers": null,
+      "pages_checked": null,
+      "excluded_coffees": null,
+      "country_known_offers": null,
       "discovered_from": ""
     },
     {
@@ -327,7 +407,9 @@
       "pages_checked": 18,
       "excluded_coffees": 0,
       "country_known_offers": 47,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:31:33.207873+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Elixr",
@@ -338,7 +420,9 @@
       "pages_checked": 10,
       "excluded_coffees": 0,
       "country_known_offers": 15,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:30:22.456796+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Flight",
@@ -349,7 +433,9 @@
       "pages_checked": 17,
       "excluded_coffees": 0,
       "country_known_offers": 9,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:31:53.278221+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Flower Child",
@@ -360,6 +446,21 @@
       "pages_checked": 7,
       "excluded_coffees": 0,
       "country_known_offers": 16,
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:29:37.564042+00:00",
+      "coverage_status": "Catalog imported"
+    },
+    {
+      "roaster": "Foundation Coffee",
+      "roaster_url": "https://www.foundation-coffee.com/",
+      "checked_at": "2026-12-14T00:07:24.687866+00:00",
+      "catalog_fetched_at": "",
+      "coverage_status": "Square Online detected; its catalog needs a separate adapter. No supported priced bean catalog was found; nothing added",
+      "available_coffees": null,
+      "available_offers": null,
+      "pages_checked": null,
+      "excluded_coffees": null,
+      "country_known_offers": null,
       "discovered_from": ""
     },
     {
@@ -371,7 +472,9 @@
       "pages_checked": 24,
       "excluded_coffees": 0,
       "country_known_offers": 63,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:29:52.123766+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Gimme",
@@ -382,7 +485,9 @@
       "pages_checked": 13,
       "excluded_coffees": 0,
       "country_known_offers": 15,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:30:19.143394+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Go Get Em Tiger",
@@ -393,7 +498,9 @@
       "pages_checked": 5,
       "excluded_coffees": 0,
       "country_known_offers": 12,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:31:38.430705+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Gracenote",
@@ -404,7 +511,9 @@
       "pages_checked": 7,
       "excluded_coffees": 0,
       "country_known_offers": 17,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:29:45.580216+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Heart",
@@ -415,7 +524,9 @@
       "pages_checked": 1,
       "excluded_coffees": 0,
       "country_known_offers": 4,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:29:43.870758+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Helm Coffee",
@@ -426,7 +537,22 @@
       "pages_checked": 15,
       "excluded_coffees": 0,
       "country_known_offers": 40,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T23:41:27.048198+00:00",
+      "coverage_status": "Catalog imported"
+    },
+    {
+      "roaster": "Honeysuckle",
+      "roaster_url": "https://www.honeysuckleroasterycafe.com/",
+      "checked_at": "2026-12-13T21:26:46.679248+00:00",
+      "catalog_fetched_at": "",
+      "coverage_status": "No supported public Shopify metadata",
+      "available_coffees": null,
+      "available_offers": null,
+      "pages_checked": null,
+      "excluded_coffees": null,
+      "country_known_offers": null,
+      "discovered_from": "https://www.roastlocal.com/massachusetts/uxbridge/honeysuckle-roastery-and-cafe"
     },
     {
       "roaster": "Huckleberry",
@@ -437,7 +563,9 @@
       "pages_checked": 0,
       "excluded_coffees": 23,
       "country_known_offers": 0,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:30:36.822566+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Hydrangea",
@@ -448,7 +576,9 @@
       "pages_checked": 22,
       "excluded_coffees": 0,
       "country_known_offers": 57,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:28:57.931305+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Ilse",
@@ -459,7 +589,9 @@
       "pages_checked": 11,
       "excluded_coffees": 0,
       "country_known_offers": 34,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:29:43.603718+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Joe",
@@ -470,7 +602,9 @@
       "pages_checked": 15,
       "excluded_coffees": 0,
       "country_known_offers": 49,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:30:17.790811+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Kuma",
@@ -481,7 +615,9 @@
       "pages_checked": 13,
       "excluded_coffees": 0,
       "country_known_offers": 27,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:31:43.209436+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "La Luz Coffee",
@@ -492,6 +628,21 @@
       "pages_checked": 5,
       "excluded_coffees": 0,
       "country_known_offers": 5,
+      "discovered_from": "",
+      "checked_at": "2026-12-13T23:38:02.350390+00:00",
+      "coverage_status": "Catalog imported"
+    },
+    {
+      "roaster": "lafincacoffee.shop",
+      "roaster_url": "https://www.lafincacoffee.shop",
+      "checked_at": "2026-12-13T22:16:35.321040+00:00",
+      "catalog_fetched_at": "",
+      "coverage_status": "Square Online detected; its catalog needs a separate adapter. No supported priced bean catalog was found; nothing added",
+      "available_coffees": null,
+      "available_offers": null,
+      "pages_checked": null,
+      "excluded_coffees": null,
+      "country_known_offers": null,
       "discovered_from": ""
     },
     {
@@ -503,7 +654,9 @@
       "pages_checked": 8,
       "excluded_coffees": 0,
       "country_known_offers": 18,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T23:38:41.181146+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Little Amps",
@@ -514,7 +667,9 @@
       "pages_checked": 8,
       "excluded_coffees": 0,
       "country_known_offers": 12,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T23:38:24.348221+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Little Waves",
@@ -525,7 +680,9 @@
       "pages_checked": 34,
       "excluded_coffees": 0,
       "country_known_offers": 87,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:30:34.850790+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Little Wolf",
@@ -536,7 +693,9 @@
       "pages_checked": 12,
       "excluded_coffees": 0,
       "country_known_offers": 18,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:29:28.168334+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Luminous",
@@ -547,7 +706,9 @@
       "pages_checked": 0,
       "excluded_coffees": 0,
       "country_known_offers": 0,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:30:33.625669+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Madcap",
@@ -558,7 +719,9 @@
       "pages_checked": 11,
       "excluded_coffees": 0,
       "country_known_offers": 24,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:31:02.604513+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Mayorga Coffee",
@@ -569,7 +732,9 @@
       "pages_checked": 15,
       "excluded_coffees": 0,
       "country_known_offers": 44,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-14T00:15:53.091508+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Methodical",
@@ -580,7 +745,9 @@
       "pages_checked": 48,
       "excluded_coffees": 0,
       "country_known_offers": 80,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:30:35.339822+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Metric",
@@ -591,7 +758,9 @@
       "pages_checked": 16,
       "excluded_coffees": 0,
       "country_known_offers": 34,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:30:56.481414+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Midas",
@@ -602,7 +771,9 @@
       "pages_checked": 10,
       "excluded_coffees": 0,
       "country_known_offers": 9,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T23:43:29.233125+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Minmax",
@@ -613,7 +784,9 @@
       "pages_checked": 9,
       "excluded_coffees": 0,
       "country_known_offers": 8,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:31:55.363688+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Mirra Coffee",
@@ -624,7 +797,9 @@
       "pages_checked": 17,
       "excluded_coffees": 0,
       "country_known_offers": 39,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T23:41:45.177148+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Modcup",
@@ -635,7 +810,9 @@
       "pages_checked": 16,
       "excluded_coffees": 0,
       "country_known_offers": 29,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:31:17.504037+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Monta",
@@ -646,7 +823,9 @@
       "pages_checked": 6,
       "excluded_coffees": 0,
       "country_known_offers": 6,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:32:08.480920+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Moonwake",
@@ -657,7 +836,9 @@
       "pages_checked": 1,
       "excluded_coffees": 0,
       "country_known_offers": 1,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:31:53.499210+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Neighbors Coffee Roasters",
@@ -668,7 +849,9 @@
       "pages_checked": 12,
       "excluded_coffees": 0,
       "country_known_offers": 14,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T23:37:51.296398+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "New Harvest",
@@ -679,7 +862,9 @@
       "pages_checked": 23,
       "excluded_coffees": 0,
       "country_known_offers": 14,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:29:52.644143+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Onyx",
@@ -690,7 +875,9 @@
       "pages_checked": 32,
       "excluded_coffees": 3,
       "country_known_offers": 114,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:28:53.705214+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Paddle & Brew",
@@ -701,7 +888,9 @@
       "pages_checked": 13,
       "excluded_coffees": 0,
       "country_known_offers": 0,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T23:40:25.531615+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Parlor",
@@ -712,7 +901,9 @@
       "pages_checked": 11,
       "excluded_coffees": 0,
       "country_known_offers": 21,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:30:13.679077+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Partners",
@@ -723,7 +914,9 @@
       "pages_checked": 14,
       "excluded_coffees": 0,
       "country_known_offers": 34,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:30:14.655868+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Passenger",
@@ -734,7 +927,9 @@
       "pages_checked": 13,
       "excluded_coffees": 0,
       "country_known_offers": 4,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:29:29.403680+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Perc",
@@ -745,7 +940,9 @@
       "pages_checked": 15,
       "excluded_coffees": 0,
       "country_known_offers": 34,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:31:12.626720+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Prodigal",
@@ -756,7 +953,9 @@
       "pages_checked": 6,
       "excluded_coffees": 0,
       "country_known_offers": 12,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:28:53.409866+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Promethium Coffee",
@@ -767,7 +966,9 @@
       "pages_checked": 2,
       "excluded_coffees": 0,
       "country_known_offers": 1,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T23:43:53.722238+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Proud Mary",
@@ -778,7 +979,9 @@
       "pages_checked": 25,
       "excluded_coffees": 0,
       "country_known_offers": 29,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:30:30.587952+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Rabbit Hole",
@@ -789,6 +992,21 @@
       "pages_checked": 30,
       "excluded_coffees": 0,
       "country_known_offers": 57,
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:32:05.462340+00:00",
+      "coverage_status": "Catalog imported"
+    },
+    {
+      "roaster": "Rare Bird Coffee Roasters",
+      "roaster_url": "https://www.rarebirdcoffee.com/",
+      "checked_at": "2026-12-14T00:07:01.826000+00:00",
+      "catalog_fetched_at": "",
+      "coverage_status": "No supported public catalog found (supported: Shopify, Squarespace and WooCommerce Store API); a platform adapter is needed",
+      "available_coffees": null,
+      "available_offers": null,
+      "pages_checked": null,
+      "excluded_coffees": null,
+      "country_known_offers": null,
       "discovered_from": ""
     },
     {
@@ -800,7 +1018,9 @@
       "pages_checked": 9,
       "excluded_coffees": 0,
       "country_known_offers": 24,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:30:27.314760+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Regalia",
@@ -811,7 +1031,9 @@
       "pages_checked": 18,
       "excluded_coffees": 0,
       "country_known_offers": 34,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:29:34.085910+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Rogue Wave",
@@ -822,7 +1044,9 @@
       "pages_checked": 16,
       "excluded_coffees": 0,
       "country_known_offers": 45,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:31:55.899970+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Rook Coffee",
@@ -833,7 +1057,9 @@
       "pages_checked": 21,
       "excluded_coffees": 0,
       "country_known_offers": 22,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T23:39:42.728304+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Royal Mile",
@@ -844,7 +1070,9 @@
       "pages_checked": 13,
       "excluded_coffees": 0,
       "country_known_offers": 3,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:31:28.403870+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Ruby",
@@ -855,7 +1083,9 @@
       "pages_checked": 15,
       "excluded_coffees": 0,
       "country_known_offers": 27,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:31:03.889881+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "September",
@@ -866,7 +1096,9 @@
       "pages_checked": 18,
       "excluded_coffees": 0,
       "country_known_offers": 18,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:29:14.990171+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Sey",
@@ -877,7 +1109,9 @@
       "pages_checked": 5,
       "excluded_coffees": 0,
       "country_known_offers": 8,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:28:53.435177+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Shavi Coffee Roasters",
@@ -888,7 +1122,9 @@
       "pages_checked": 6,
       "excluded_coffees": 0,
       "country_known_offers": 17,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T23:41:20.892747+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Shoebox Coffee",
@@ -899,7 +1135,9 @@
       "pages_checked": 11,
       "excluded_coffees": 0,
       "country_known_offers": 10,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T23:44:04.436753+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Snowy Owl",
@@ -910,7 +1148,9 @@
       "pages_checked": 12,
       "excluded_coffees": 0,
       "country_known_offers": 18,
-      "discovered_from": "https://www.roastlocal.com/massachusetts/brewster/snowy-owl-coffee-roasters"
+      "discovered_from": "https://www.roastlocal.com/massachusetts/brewster/snowy-owl-coffee-roasters",
+      "checked_at": "2026-12-13T21:32:13.783331+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Speedwell Coffee",
@@ -921,7 +1161,9 @@
       "pages_checked": 18,
       "excluded_coffees": 0,
       "country_known_offers": 12,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T23:50:57.051161+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Subtext",
@@ -932,7 +1174,9 @@
       "pages_checked": 25,
       "excluded_coffees": 0,
       "country_known_offers": 42,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:31:11.116390+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Sweet Bloom",
@@ -943,7 +1187,9 @@
       "pages_checked": 19,
       "excluded_coffees": 0,
       "country_known_offers": 40,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:30:47.942198+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Swing's Coffee Roasters",
@@ -954,7 +1200,9 @@
       "pages_checked": 8,
       "excluded_coffees": 0,
       "country_known_offers": 10,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T23:41:13.122772+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Tandem",
@@ -965,7 +1213,9 @@
       "pages_checked": 9,
       "excluded_coffees": 0,
       "country_known_offers": 12,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:29:52.486213+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Theory Coffee Roasters",
@@ -976,7 +1226,9 @@
       "pages_checked": 10,
       "excluded_coffees": 0,
       "country_known_offers": 27,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T22:19:34.021990+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Tiny Arms",
@@ -987,7 +1239,9 @@
       "pages_checked": 9,
       "excluded_coffees": 0,
       "country_known_offers": 5,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:31:47.831657+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Touchy",
@@ -998,7 +1252,9 @@
       "pages_checked": 6,
       "excluded_coffees": 0,
       "country_known_offers": 5,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:30:12.245428+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Traffic",
@@ -1009,7 +1265,9 @@
       "pages_checked": 22,
       "excluded_coffees": 0,
       "country_known_offers": 49,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:38:33.769698+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Uncommon",
@@ -1020,7 +1278,9 @@
       "pages_checked": 11,
       "excluded_coffees": 0,
       "country_known_offers": 7,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:30:09.269507+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Verve",
@@ -1031,7 +1291,9 @@
       "pages_checked": 17,
       "excluded_coffees": 0,
       "country_known_offers": 37,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T21:28:53.436416+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "Weird Brothers Coffee",
@@ -1042,7 +1304,9 @@
       "pages_checked": 28,
       "excluded_coffees": 0,
       "country_known_offers": 13,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-14T00:15:53.100751+00:00",
+      "coverage_status": "Catalog imported"
     },
     {
       "roaster": "XELA ROASTERS",
@@ -1053,7 +1317,9 @@
       "pages_checked": 9,
       "excluded_coffees": 0,
       "country_known_offers": 7,
-      "discovered_from": ""
+      "discovered_from": "",
+      "checked_at": "2026-12-13T23:43:43.260964+00:00",
+      "coverage_status": "Catalog imported"
     }
   ],
   "discovery": [
@@ -1327,21 +1593,21 @@
       "review_report": "reports/tests/weirdbrothers.com/review.md"
     },
     {
-      "name": "caffeamouri.com",
+      "name": "Caffè Amouri",
       "url": "https://www.caffeamouri.com/",
       "checked_at": "2026-12-14T00:07:01.431915+00:00",
       "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace and WooCommerce Store API); a platform adapter is needed",
       "review_report": "reports/tests/caffeamouri.com/review.md"
     },
     {
-      "name": "rarebirdcoffee.com",
+      "name": "Rare Bird Coffee Roasters",
       "url": "https://www.rarebirdcoffee.com/",
       "checked_at": "2026-12-14T00:07:01.826000+00:00",
       "adapter_status": "No supported public catalog found (supported: Shopify, Squarespace and WooCommerce Store API); a platform adapter is needed",
       "review_report": "reports/tests/rarebirdcoffee.com/review.md"
     },
     {
-      "name": "foundation-coffee.com",
+      "name": "Foundation Coffee",
       "url": "https://www.foundation-coffee.com/",
       "checked_at": "2026-12-14T00:07:24.687866+00:00",
       "adapter_status": "Square Online detected; its catalog needs a separate adapter. No supported priced bean catalog was found; nothing added",

@@ -10,6 +10,15 @@ const CoffeeTable = (() => {
   const missingModes = {all:[], comparison:['bag_price','bag_quantity_g','price_per_250g'],
     metadata:['origin_country','varietal','process'], complete:required};
   const requiredFields = mode => missingModes[mode] || [];
+  const defaults = Object.freeze({unknownMode:'metadata', weightOp:'lte', weightG:'500'});
+  function savedFilters(params) {
+    return {
+      unknownMode: Object.hasOwn(missingModes, params.get('missing')) ? params.get('missing') :
+        params.has('hide_unknowns') ? (params.get('hide_unknowns') === '1' ? 'complete' : 'all') : defaults.unknownMode,
+      weightOp: ['any','eq','lt','lte','gt','gte'].includes(params.get('weight_op')) ? params.get('weight_op') : defaults.weightOp,
+      weightG: params.has('weight_g') ? params.get('weight_g') : defaults.weightG,
+    };
+  }
   const facetKey = value => String(value).toLocaleLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').trim();
   function restoreSelection(saved, available, aliases={}) {
     const byKey=new Map(available.map(value=>[facetKey(value),value]));
@@ -60,19 +69,35 @@ const CoffeeTable = (() => {
       return Object.entries(state.selected).every(([key, selected]) => values(row,key).some(value => selected.has(value)));
     });
   }
-  return {compare, filter, label, values, hasUnknowns, distanceKm, requiredFields, restoreSelection};
+  // An option is available when it matches every condition except its own facet.
+  // Compute all facets together so a radius/search change updates every dropdown.
+  function facetAvailability(offers, state, now = Date.now()) {
+    const keys = Object.keys(state.selected);
+    const available = new Map(keys.map(key => [key, new Map()]));
+    for (const row of filter(offers, {...state, selected:{}}, now)) {
+      const failed = keys.filter(key => !values(row,key).some(value => state.selected[key].has(value)));
+      if (failed.length > 1) continue;
+      for (const key of failed.length ? failed : keys) {
+        const counts = available.get(key);
+        for (const value of new Set(values(row,key))) counts.set(value, (counts.get(value) || 0) + 1);
+      }
+    }
+    return available;
+  }
+  return {compare, filter, label, values, hasUnknowns, distanceKm, requiredFields, restoreSelection, defaults, savedFilters, facetAvailability};
 })();
 if (typeof module !== "undefined") module.exports = CoffeeTable;
 
 if (typeof document !== "undefined") (async () => {
   const $ = id => document.getElementById(id);
-  const fields = [["roaster", "Roaster"], ["varietal", "Varietal"], ["process", "Process"],
+  const fields = [["roaster", "Roaster"], ["varietal", "Varietal(s)"], ["process", "Process"],
     ["process_group", "Process group"], ["origin_country", "Country"], ["origin_city", "City"],
     ["origin_region", "Region / locality"], ["origin_farm", "Farm"], ["roast_level", "Roast level"],
     ["blend", "Blend?"], ["multiple_varieties", "Multiple varieties?"], ["coffee_type", "Coffee type"], ["roaster_country", "Roaster country"], ["roaster_region", "Roaster state / region"], ["roaster_city", "Roaster city"]];
   const keys = [...document.querySelectorAll("th[data-key]")].map(th => th.dataset.key);
-  const state = {search: "", currency: "USD", recent: false, unknownMode:'all', radiusEnabled:false,
-    nearLat:null, nearLon:null, radiusKm:null, weightOp:'any', weightG:'', selected: {}, sort: "price_per_250g", direction: 1, page: 0};
+  const state = {search: "", currency: "USD", recent: false, ...CoffeeTable.defaults, radiusEnabled:false,
+    nearLat:null, nearLon:null, radiusKm:null, selected: {}, sort: "price_per_250g", direction: 1, page: 0};
+  const facetControls = new Map();
   const pageSize = 50;
   let offers = [];
   const initialParams = new URLSearchParams(location.search);
@@ -82,7 +107,7 @@ if (typeof document !== "undefined") (async () => {
     params.set('weight_op',state.weightOp); params.set('weight_g',String(state.weightG));
     if (state.search) params.set("q", state.search);
     if (state.recent) params.set("recent", "1");
-    if (state.unknownMode !== 'all') params.set('missing', state.unknownMode);
+    params.set('missing', state.unknownMode);
     if (state.sort !== 'distance_km') params.set("sort", state.sort);
     params.set("direction", String(state.direction));
     for (const [key] of fields) {
@@ -98,6 +123,7 @@ if (typeof document !== "undefined") (async () => {
   };
   function buildFacets() {
     $("facets").replaceChildren();
+    facetControls.clear();
     const sameCurrency = offers.filter(row => row.currency === state.currency);
     for (const [key, title] of fields) {
       const values = [...new Set(sameCurrency.flatMap(row => CoffeeTable.values(row,key)))].sort((a,b) => a.localeCompare(b));
@@ -106,13 +132,15 @@ if (typeof document !== "undefined") (async () => {
       details.className = "facet";
       const options = make("div"), actions = make("div"), list = make("div");
       options.className = "facet-options"; actions.className = "facet-actions"; list.className = "facet-list";
-      const updateLabel = () => { summary.textContent = `${title} (${state.selected[key].size}/${values.length})`; };
+      const entries = new Map();
+      facetControls.set(key, {title, summary, search:null, entries});
       for (const [text, checked] of [["Select all", true], ["Deselect all", false]]) {
         const button = make("button", text); button.type = "button";
         button.addEventListener("click", () => {
+          // Selecting all restores the unrestricted facet, including options that
+          // become available later when another condition is relaxed.
           state.selected[key] = new Set(checked ? values : []);
-          list.querySelectorAll("input").forEach(input => { input.checked = checked; });
-          updateLabel(); state.page = 0; render();
+          state.page = 0; render();
         });
         actions.append(button);
       }
@@ -120,23 +148,45 @@ if (typeof document !== "undefined") (async () => {
         const label = make("label"), input = make("input"); input.type = "checkbox"; input.checked = true;
         input.addEventListener("change", () => {
           if (input.checked) state.selected[key].add(value); else state.selected[key].delete(value);
-          updateLabel(); state.page = 0; render();
+          state.page = 0; render();
         });
-        label.append(input, make("span", value)); list.append(label);
+        const text = make('span', value);
+        label.append(input, text); list.append(label);
+        entries.set(value, {label, input, text});
       }
       const search = make("input"); search.type = "search"; search.placeholder = `Find ${title.toLowerCase()}…`;
       search.setAttribute("aria-label", `Find ${title.toLowerCase()} filter options`); search.className = "facet-search";
-      search.addEventListener("input", () => {
-        const query = search.value.toLocaleLowerCase();
-        list.querySelectorAll("label").forEach(el => { el.hidden = !el.textContent.toLocaleLowerCase().includes(query); });
-      });
+      facetControls.get(key).search = search;
+      search.addEventListener("input", updateFacets);
       details.addEventListener("toggle", () => {
         if (details.open) for (const other of $("facets").children) if (other !== details) other.open = false;
       });
-      updateLabel(); options.append(actions, search, list); details.append(summary, options); $("facets").append(details);
+      options.append(actions, search, list); details.append(summary, options); $("facets").append(details);
+    }
+  }
+  function updateFacets() {
+    const availability = CoffeeTable.facetAvailability(offers, state);
+    for (const [key, control] of facetControls) {
+      const counts = availability.get(key), selected = state.selected[key];
+      const restricted = selected.size !== control.entries.size;
+      const selectedAvailable = [...counts.keys()].filter(value => selected.has(value)).length;
+      const unavailableSelected = restricted ? [...selected].filter(value => !counts.has(value)).length : 0;
+      control.summary.textContent = `${control.title} (${selectedAvailable}/${counts.size})` +
+        (unavailableSelected ? ` · ${unavailableSelected} unavailable selected` : '');
+      control.summary.title = 'Selected / available options after all other filters. Counts beside options are bag offers.';
+      const query = control.search.value.toLocaleLowerCase();
+      for (const [value, entry] of control.entries) {
+        const count = counts.get(value) || 0;
+        entry.input.checked = selected.has(value);
+        entry.label.hidden = (!count && !(restricted && entry.input.checked)) || !value.toLocaleLowerCase().includes(query);
+        entry.text.textContent = `${value} (${count})`;
+        entry.label.classList.toggle('unavailable', !count);
+        entry.label.title = count ? `${count} matching bag offers before this facet's selection` : 'No offers match the other active filters; uncheck to remove this selection';
+      }
     }
   }
   function render() {
+    updateFacets();
     const rows = CoffeeTable.filter(offers, state).map(row => ({...row,
       distance_km:CoffeeTable.distanceKm(state.nearLat, state.nearLon, row.roaster_latitude, row.roaster_longitude)})).sort((a,b) => CoffeeTable.compare(a,b,state.sort,state.direction)
       || CoffeeTable.compare(a,b,"roaster") || CoffeeTable.compare(a,b,"coffee"));
@@ -184,7 +234,7 @@ if (typeof document !== "undefined") (async () => {
     }
     if (!rows.length) { const td = make("td", "No coffees match these filters."); td.colSpan = keys.length; const tr = make("tr"); tr.append(td); fragment.append(tr); }
     $("rows").replaceChildren(fragment);
-    $("count").textContent = `${rows.length.toLocaleString()} bag offers · ${new Set(rows.map(r => r.roaster)).size} roasters in this catalog · ${state.currency}. * Unverified shipping weight; excluded from normalization.`;
+    $("count").textContent = `${rows.length.toLocaleString()} bag offers · ${new Set(rows.map(r => r.roaster)).size} roasters in this catalog · ${state.currency}.`;
     if (state.weightOp !== 'any' && !(Number(state.weightG) > 0)) $('count').textContent='Enter a positive bag weight in grams to apply this comparison.';
     if (state.unknownMode !== 'all') $('count').textContent += ' Missing-data filter is on.';
     $('missing-summary').textContent='';
@@ -219,31 +269,21 @@ if (typeof document !== "undefined") (async () => {
     if (currencies.includes(initialParams.get("currency"))) state.currency = initialParams.get("currency");
     state.search = initialParams.get("q") || "";
     state.recent = initialParams.get("recent") === "1";
-    state.unknownMode = ['all','comparison','metadata','complete'].includes(initialParams.get('missing')) ? initialParams.get('missing') : initialParams.get('hide_unknowns')==='1' ? 'complete' : 'all';
+    Object.assign(state, CoffeeTable.savedFilters(initialParams));
     $('missing-mode').value=state.unknownMode;
-    if (['any','eq','lt','lte','gt','gte'].includes(initialParams.get('weight_op'))) state.weightOp = initialParams.get('weight_op');
-    if (initialParams.has('weight_g')) state.weightG = initialParams.get('weight_g');
     $('weight-op').value=state.weightOp; $('weight-g').value=state.weightG; $('weight-g').disabled=state.weightOp==='any';
     if (keys.includes(initialParams.get("sort"))) state.sort = initialParams.get("sort");
     if (initialParams.get("direction") === "-1") state.direction = -1;
     $("search").value = state.search; $("recent").checked = state.recent;
     for (const currency of currencies) { const option = make("option", currency); option.value = currency; $("currency").append(option); }
     $("currency").value = state.currency;
-    const dates = offers.map(r => Date.parse(r.date_fetched)).filter(Number.isFinite);
-    $("freshness").textContent = dates.length ? `Latest catalog fetch: ${new Date(Math.max(...dates)).toISOString().replace("T", " ").slice(0,19)} UTC. Each row carries its own fetch date.` : "Catalog fetch dates unknown.";
-    const failures = data.statuses.filter(s => s.status === "failed");
-    $("coverage").append(make("p", `${data.statuses.filter(s => s.status === "ok").length} stores fetched in this run; ${failures.length} failed. Stores not fetched retain older dated offers, when available.`));
-    if (failures.length) { const list = make("ul"); failures.forEach(s => list.append(make("li", `${s.roaster}: ${s.error || "Fetch failed"}`))); $("coverage").append(list); }
+    const ratio = (known, total) => known == null || total == null ? '—' : `${known}/${total}`;
     for (const row of data.coverage || []) {
       const tr=make('tr'), roaster=make('td'); roaster.append(link(row.roaster,row.roaster_url)); tr.append(roaster);
-      for (const value of [row.catalog_fetched_at || 'Never verified',`${row.pages_checked}/${row.available_coffees}`,row.available_offers,`${row.country_known_offers}/${row.available_offers}`,row.excluded_coffees ?? 0]) tr.append(make('td',value));
+      for (const value of [row.coverage_status, row.checked_at || 'Unknown', row.catalog_fetched_at || 'Not imported',
+        ratio(row.pages_checked,row.available_coffees),row.available_offers ?? '—',ratio(row.country_known_offers,row.available_offers),row.excluded_coffees ?? '—']) tr.append(make('td',value));
       $('coverage-rows').append(tr);
     }
-    for (const row of data.discovery || []) {
-      const li=make('li');li.append(link(row.name,row.url),document.createTextNode(` — ${row.adapter_status}. Checked ${row.checked_at?.slice(0,10) || 'unknown date'}.`));
-      $('discovery-checks').append(li);
-    }
-    $('coverage').append(make('p','Unknown origin fields can mean a page was not checked, a layout was not parsed, or the source did not publish the detail. Cities use explicit labels or recognized farm/city/state/country addresses; ambiguous localities are not guessed.'));
     $("update-summary").textContent = data.summary.title + (data.summary.baseline ? ". Future refreshes will identify new listings against this baseline." : ".");
     for (const row of data.summary.new_coffees.slice(0, 15)) {
       const li = make("li"); li.append(link(`${row.roaster} — ${row.coffee}`, row.coffee_url));
@@ -259,13 +299,7 @@ if (typeof document !== "undefined") (async () => {
         const selected = Array.isArray(saved) ? saved.map(value => value === 'Not disclosed' ? 'Unknown' : value) : saved;
         if (Array.isArray(selected)) {
           const restored=CoffeeTable.restoreSelection(selected,[...state.selected[key]],data.facet_aliases?.[key]);
-          const facet = [...$("facets").children][fields.findIndex(([field]) => field === key)];
-          facet.querySelectorAll("label").forEach(el => {
-            const input = el.querySelector("input"), value = el.querySelector("span").textContent;
-            input.checked = restored.has(value);
-            if (!input.checked) state.selected[key].delete(value);
-          });
-          facet.querySelector("summary").textContent = `${fields.find(([field]) => field === key)[1]} (${state.selected[key].size}/${facet.querySelectorAll('input[type="checkbox"]').length})`;
+          state.selected[key] = restored;
         }
       } catch (_) { /* Invalid URL filters keep the complete facet. */ }
     }
@@ -278,16 +312,12 @@ if (typeof document !== "undefined") (async () => {
     $("currency").addEventListener("change", e => {state.currency = e.target.value; state.page = 0; buildFacets(); render();});
     $("reset").addEventListener("click", () => {
       state.search = ""; state.recent = false; state.page = 0;
-      state.unknownMode='all';$('missing-mode').value='all';
+      Object.assign(state, CoffeeTable.defaults);$('missing-mode').value=state.unknownMode;
       clearNearby();
-      state.weightOp='any';state.weightG='';$('weight-op').value='any';$('weight-g').value='';$('weight-g').disabled=true;
+      $('weight-op').value=state.weightOp;$('weight-g').value=state.weightG;$('weight-g').disabled=false;
       state.currency = currencies.includes("USD") ? "USD" : currencies[0] || "USD";
       $("search").value = ""; $("recent").checked = false; $("currency").value = state.currency;
       buildFacets(); render();
-    });
-    $("copy-view").addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(location.href); $("copy-view").textContent = "Link copied"; }
-      catch (_) { $("copy-view").textContent = "Copy the link from your address bar"; }
     });
     for (const [id, delta] of [["prev", -1], ["next", 1]]) $(id).addEventListener("click", () => {state.page += delta; render();});
     let nearTimer, nearController, nearSequence=0;
@@ -295,7 +325,7 @@ if (typeof document !== "undefined") (async () => {
       nearSequence++; clearTimeout(nearTimer); nearController?.abort();
       state.nearLat=null; state.nearLon=null;state.nearName='';state.radiusEnabled=false;state.radiusKm=null;
       $('near-search').value='';$('near-radius').value='';$('near-enabled').checked=false;$('near-enabled').disabled=true;
-      $('near-results').replaceChildren();$('near-pin').hidden=true;
+      $('near-results').replaceChildren();
       $('near-status').textContent='Choose a location and enter a radius to enable this filter.';
     }
     function radiusChanged() {
@@ -312,12 +342,11 @@ if (typeof document !== "undefined") (async () => {
     function chooseLocation(lat, lon, name) {
       state.nearLat=lat;state.nearLon=lon;state.nearName=name;$('near-search').value=name;$('near-results').replaceChildren();
       $('near-status').textContent=`📍 ${name} (${lat.toFixed(3)}, ${lon.toFixed(3)}). Enter a radius and enable the filter.`;
-      $('near-pin').href=`https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=11/${lat}/${lon}`;$('near-pin').hidden=false;
       radiusChanged();
     }
     $('near-search').addEventListener('input', () => {
       clearTimeout(nearTimer);nearController?.abort();const sequence=++nearSequence;
-      state.nearLat=null;state.nearLon=null;state.radiusEnabled=false;$('near-enabled').checked=false;$('near-enabled').disabled=true;$('near-pin').hidden=true;
+      state.nearLat=null;state.nearLon=null;state.radiusEnabled=false;$('near-enabled').checked=false;$('near-enabled').disabled=true;
       $('near-results').replaceChildren();render();
       const query=$('near-search').value.trim();
       if(query.length<2){$('near-status').textContent='Type at least two characters to find a city or postal code.';return;}
@@ -353,7 +382,6 @@ if (typeof document !== "undefined") (async () => {
     }));
   } catch (error) {
     $("count").textContent = "The coffee table could not load. Try refreshing or download the CSV.";
-    $("freshness").textContent = "Catalog data unavailable.";
     console.error(error);
   }
   try {

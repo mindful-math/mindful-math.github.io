@@ -330,7 +330,7 @@ def wrap_in_page(title: str, date: str, body_html: str, has_math: bool,
           </main>
 
           <footer>
-            <span>built with plain html &amp; css · no framework</span>
+            <span>raw dog html &amp css</span>
             <a href="#">↑ top</a>
           </footer>
 
