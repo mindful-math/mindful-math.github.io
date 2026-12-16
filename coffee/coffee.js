@@ -118,7 +118,7 @@ if (typeof document !== "undefined") (async () => {
   }
   const make = (tag, text) => { const el = document.createElement(tag); if (text != null) el.textContent = text; return el; };
   const link = (name, url) => {
-    if (!/^https:\/\//i.test(url || "")) return make("span", name);
+    if (!/^https?:\/\//i.test(url || "")) return make("span", name);
     const el = make("a", name); el.href = url; el.target = "_blank"; el.rel = "noopener noreferrer"; return el;
   };
   function buildFacets() {
@@ -224,6 +224,7 @@ if (typeof document !== "undefined") (async () => {
             td.title = row.metadata_review || row.varietal_source || 'No variety extracted';
             if (row.metadata_review) { const warning=make('span','Source conflict · name used');warning.className='date-note metadata-warning';td.append(warning); }
           }
+          if (key === 'process') td.title = row.process_source || 'No processing method disclosed';
           if (key === 'blend') td.title = [row.blend_kind, row.blend_evidence].filter(Boolean).join(': ');
           if (key === 'roast_level') td.title = row.roast_level_source || 'No roast level extracted; roaster labels are not calibrated across companies';
           if (key === 'roaster_location') td.title = row.roaster_location_accuracy === 'city' ? 'Published roaster city; approximate city-center coordinates' : row.roaster_location_accuracy ? 'Published storefront map coordinates' : 'Published roaster location; coordinates unknown';

@@ -2,6 +2,8 @@
 
 The catalogue compares disclosed bag prices and sizes from roasters' own storefronts. Prices exclude shipping, tax, subscriptions and discount codes. Cost does not establish cup quality.
 
+The catalogue is **US-only**. Non-US roasters are excluded from offers, coverage and future exports. Original source snapshots remain archived.
+
 ## Offers, weights and dates
 
 Each row is one distinct available bag price and size. Duplicate grind options are collapsed; case packs and multipacks are excluded. Prices are normalized to 250g using the labeled net coffee weight. Unverified Shopify shipping weights are retained separately and never used for bag size or normalized price. Hover or focus a bag weight to see its source. Unknown weights have no normalized price.
@@ -32,6 +34,16 @@ The on-page coverage table and [coverage CSV](coverage.csv) include both importe
 
 [Roast Local](https://www.roastlocal.com/states) is a discovery resource, not a price or freshness authority. Directory listings are leads; only directly fetched roaster offers enter the price comparison.
 
+[CoffeeBeaned's US directory](https://coffeebeaned.com/coffee-roaster-list/) is also imported across its published state lists, including DC. The collector checks pagination totals and retains every listing's name, state, website and map link. Shared websites are checked once, with all published names retained in the source records. Ads and the separate closed/down-site list are excluded.
+
+The December 16, 2026 import collected 2,731 active listings across all 51 state/DC pages, representing 2,413 websites. CoffeeBeaned's [West Virginia page](https://coffeebeaned.com/coffee-roaster-list/us-wv/) explicitly returned no results; that is a directory limitation, not a claim that the state has no roasters.
+
+Directory imports check new websites through the supported storefront adapters. This first pass uses catalogue descriptions and skips optional product-page enrichment; missing details stay unknown. Failed and unsupported websites remain in coverage with the recorded reason. Directory states can fill missing roaster states with a source reference; cities and bean origins are never guessed from them. Existing corrections and catalogue dates are retained. Run `../coffee/import-coffeebeaned` from the site repository to repeat the import; the sibling README documents cached resumes and retries.
+
+The December 16 follow-up checked the roasters in [Roast magazine's award list](https://roastmag.squarespace.com/roasteroftheyear). US additions include Driftaway, Kafiex, Bridge City and Metropolis. Peerless and Crimson Cup passed fresh checks; Portola, Coda and Higher Ground remain discovery leads with updated failure reasons. Huckleberry's older snapshot marked every variant unavailable; a fresh fetch restored its available offers. Canadian, UK and other foreign stores checked earlier are excluded under the US-only scope.
+
+Wonderstate Coffee and Taylor Lane use their current names. Previous-name aliases preserve dated observations, reviewed corrections and saved roaster-filter links. Original source names and links remain recorded.
+
 ## Nearby roasters
 
 Distances are straight-line estimates to published storefront coordinates or approximate roaster city centers, rather than driving distances or café locations. Nearby results cover only imported roasters with coordinates and matching offers, not every local business. Unknown coordinates are excluded only while radius filtering is enabled. Roaster country, state/region and city have separate filters from bean origins.
@@ -41,5 +53,9 @@ City and postal searches use [Open-Meteo](https://open-meteo.com/en/docs/geocodi
 ## Extraction and corrections
 
 Routine extraction, normalization, price calculation and refresh summaries use deterministic scripts in the sibling `coffee` repository with no runtime LLM calls. Optional `--review` creates diagnostics and an agent review packet; it does not automatically edit data. Source-backed metadata and location corrections can be recorded explicitly. Missing details are not guessed.
+
+Varietal fields stop at adjacent metadata headings. Elevations, crop years, certifications, bag sizes and placeholders such as “Varies” become unknown. Actual identifiers such as USDA 762, SL28 and 74110 remain valid. Processes exclude ratings, roast instructions and adjacent fields; `process_source` retains the declaration in the CSV and process tooltip. Explicit non-coffee product categories are excluded. Roaster cities normalize case and punctuation, and ZIP codes never serve as country codes. Copper Horse remains Ithaca, New York, US, with postal code 14850.
+
+Run `../coffee/audit-catalogue` to audit every exported option and view example source links for failures. Exports run this audit before replacing public data. Reports are saved in the sibling repository under `reports/metadata-audit/`.
 
 From the site repository, run `../coffee/triage` to inspect saved catalogue inconsistencies. Use `note` or `ignore` to retain review decisions, or `fix` with an issue ID and source URL to save a correction. Notes are optional for corrections; the edited fields are recorded automatically. Future imports and weekly exports reuse it. Product corrections match the exact URL and reviewed source values; changed titles or values return for review. Prices and weights require a parser fix. The sibling repository's README documents the full workflow.
