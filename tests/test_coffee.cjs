@@ -6,12 +6,12 @@ const rows = [
   {roaster:'B', coffee:'Gesha', currency:'USD', bag_price:20, price_per_250g:null, varietal:'Gesha', process:'Washed', date_fetched:'2026-11-01T12:00:00Z'},
   {roaster:'C', coffee:'Coffee', currency:'CAD', bag_price:1, price_per_250g:1, varietal:'Pink Bourbon', process:'Honey'},
 ];
-test('the compact table has six columns and extras follow a stable order', () => {
-  assert.deepEqual(visibleColumns(new Set()), ['roaster','coffee','origin_country','varietal','process','price_per_250g']);
+test('roaster state follows price by default and extras follow a stable order', () => {
+  assert.deepEqual(visibleColumns(new Set()), ['roaster','coffee','origin_country','varietal','process','price_per_250g','roaster_region']);
   assert.deepEqual(visibleColumns(new Set(['origin_farm','roast_level','invalid'])), [...defaultColumns,'roast_level','origin_farm']);
 });
 test('complete mode requires only displayed fields while metadata defaults remain active', () => {
-  const row = {roaster:'A',coffee:'Coffee',currency:'USD',origin_country:'Brazil',varietal:'Bourbon',process:'Natural',price_per_250g:20};
+  const row = {roaster:'A',roaster_region:'New York',coffee:'Coffee',currency:'USD',origin_country:'Brazil',varietal:'Bourbon',process:'Natural',price_per_250g:20};
   const state = {currency:'USD',search:'',selected:{},unknownMode:'complete',visibleFields:visibleColumns(new Set(['distance_km']))};
   assert.equal(filter([row],state).length,1);
   state.visibleFields = visibleColumns(new Set(['origin_farm']));
@@ -20,6 +20,17 @@ test('complete mode requires only displayed fields while metadata defaults remai
   state.unknownMode = 'metadata';
   assert.equal(filter([row],state).length,1);
   assert.equal(filter([{...row,process:'Unknown'}],state).length,0);
+});
+test('harvest is optional, searchable and filterable at its published precision', () => {
+  const offers = ['March 2025','2025','March',''].map(harvest => ({currency:'USD',harvest}));
+  assert.ok(!visibleColumns(new Set()).includes('harvest'));
+  assert.ok(visibleColumns(new Set(['harvest'])).includes('harvest'));
+  const state = {currency:'USD',search:'',selected:{harvest:new Set(['March 2025'])}};
+  assert.deepEqual(filter(offers,state).map(row=>row.harvest), ['March 2025']);
+  state.selected={}; state.search='March 2025';
+  assert.deepEqual(filter(offers,state).map(row=>row.harvest), ['March 2025']);
+  state.search=''; state.selected={harvest:new Set(['Unknown'])};
+  assert.deepEqual(filter(offers,state).map(row=>row.harvest), ['']);
 });
 test('prices sort numerically and unknown normalized prices stay last both ways', () => {
   assert.equal([...rows].sort((a,b) => compare(a,b,'bag_price'))[0].bag_price, 1);

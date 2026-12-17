@@ -10,14 +10,14 @@ const CoffeeTable = (() => {
   const missingModes = {all:[], comparison:['bag_price','bag_quantity_g','price_per_250g'],
     metadata:['origin_country','varietal','process'], complete:required};
   const requiredFields = (mode, displayed = required) => mode === 'complete' ? displayed.filter(key => key !== 'distance_km') : missingModes[mode] || [];
-  const defaultColumns = Object.freeze(['roaster','coffee','origin_country','varietal','process','price_per_250g']);
+  const defaultColumns = Object.freeze(['roaster','coffee','origin_country','varietal','process','price_per_250g','roaster_region']);
   const additionalColumns = Object.freeze([
     ['roast_level','Roast level'], ['origin_city','Origin city'], ['bag_price','Bag price'],
     ['bag_quantity_g','Bag grams'], ['roaster_location','Roaster location'], ['distance_km','Distance'],
-    ['date_fetched','Date fetched'], ['origin_region','Region / locality'], ['origin_farm','Farm'],
+    ['date_fetched','Date fetched'], ['harvest','Harvest'], ['origin_region','Region / locality'], ['origin_farm','Farm'],
     ['blend','Blend?'], ['process_group','Process group'], ['multiple_varieties','Multiple varieties?'],
     ['coffee_type','Coffee type'], ['roaster_country','Roaster country'],
-    ['roaster_region','Roaster state / region'], ['roaster_city','Roaster city'],
+    ['roaster_city','Roaster city'],
   ]);
   const visibleColumns = selected => [...defaultColumns, ...additionalColumns.map(([key]) => key).filter(key => selected.has(key))];
   const defaults = Object.freeze({unknownMode:'metadata', weightOp:'lte', weightG:'500'});
@@ -74,7 +74,7 @@ const CoffeeTable = (() => {
       }
       const age = now - Date.parse(row.date_fetched);
       if (state.recent && !(age >= 0 && age <= 7 * 86400000)) return false;
-      if (query && ![row.roaster, row.roaster_location, row.coffee, row.location, row.varietal, row.process, row.roast_level].join(" ")
+      if (query && ![row.roaster, row.roaster_location, row.coffee, row.location, row.varietal, row.process, row.roast_level, row.harvest].join(" ")
         .toLocaleLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").includes(query)) return false;
       return Object.entries(state.selected).every(([key, selected]) => values(row,key).some(value => selected.has(value)));
     });
@@ -102,12 +102,12 @@ if (typeof module !== "undefined") module.exports = CoffeeTable;
 if (typeof document !== "undefined") (async () => {
   const $ = id => document.getElementById(id);
   const fields = [["roaster", "Roaster"], ["origin_country", "Country"], ["varietal", "Varietal(s)"], ["process", "Process"],
-    ["process_group", "Process group"], ["origin_city", "Origin city"],
+    ["process_group", "Process group"], ["harvest", "Harvest"], ["origin_city", "Origin city"],
     ["origin_region", "Region / locality"], ["origin_farm", "Farm"], ["roast_level", "Roast level"],
-    ["blend", "Blend?"], ["multiple_varieties", "Multiple varieties?"], ["coffee_type", "Coffee type"], ["roaster_country", "Roaster country"], ["roaster_region", "Roaster state / region"], ["roaster_city", "Roaster city"]];
+    ["blend", "Blend?"], ["multiple_varieties", "Multiple varieties?"], ["coffee_type", "Coffee type"], ["roaster_country", "Roaster country"], ["roaster_region", "Roaster state"], ["roaster_city", "Roaster city"]];
   const headers = [...document.querySelectorAll('#coffee-table th[data-key]')];
   const allKeys = headers.map(th => th.dataset.key);
-  const basicFacets = new Set(['roaster','origin_country','varietal','process']);
+  const basicFacets = new Set(['roaster','origin_country','varietal','process','roaster_region','roaster_city']);
   const additional = new Set();
   let keys = [...CoffeeTable.defaultColumns];
   const state = {search: "", currency: "USD", recent: false, ...CoffeeTable.defaults, radiusEnabled:false,
@@ -138,10 +138,9 @@ if (typeof document !== "undefined") (async () => {
     state.visibleFields = keys;
     for (const th of headers) th.hidden = !keys.includes(th.dataset.key);
     $('coffee-table').classList.toggle('has-additional', additional.size > 0);
-    $('coffee-table').style.minWidth = `${780 + additional.size * 140}px`;
+    $('coffee-table').style.minWidth = `${920 + additional.size * 140}px`;
     for (const [key, control] of facetControls) control.details.hidden = !basicFacets.has(key) && !additional.has(key);
     $('recent-control').hidden = !additional.has('date_fetched');
-    $('nearby-filter').hidden = !additional.has('distance_km');
     for (const input of $('additional-fields').querySelectorAll('input')) input.checked = additional.has(input.value);
   }
   let nearTimer, nearController, nearSequence=0;
@@ -161,9 +160,8 @@ if (typeof document !== "undefined") (async () => {
         else {
           additional.delete(key);
           const control = facetControls.get(key);
-          if (control) state.selected[key] = new Set(control.entries.keys());
+          if (control && !basicFacets.has(key)) state.selected[key] = new Set(control.entries.keys());
           if (key === 'date_fetched') {state.recent = false; $('recent').checked = false;}
-          if (key === 'distance_km') clearNearby();
           if (state.sort === key) {state.sort = 'price_per_250g'; state.direction = 1;}
         }
         state.page = 0; render();
@@ -282,6 +280,7 @@ if (typeof document !== "undefined") (async () => {
             if (row.metadata_review) { const warning=make('span','Source conflict · name used');warning.className='date-note metadata-warning';td.append(warning); }
           }
           if (key === 'process') td.title = row.process_source || 'No processing method disclosed';
+          if (key === 'harvest') td.title = value ? 'Green coffee harvest as published by the roaster; omitted date details remain unknown' : 'No harvest date or window disclosed';
           if (key === 'blend') td.title = [row.blend_kind, row.blend_evidence].filter(Boolean).join(': ');
           if (key === 'roast_level') td.title = row.roast_level_source || 'No roast level extracted; roaster labels are not calibrated across companies';
           if (key === 'roaster_location') td.title = row.roaster_location_accuracy === 'city' ? 'Published roaster city; approximate city-center coordinates' : row.roaster_location_accuracy ? 'Published storefront map coordinates' : 'Published roaster location; coordinates unknown';
@@ -332,10 +331,10 @@ if (typeof document !== "undefined") (async () => {
     try {
       const savedColumns = JSON.parse(initialParams.get('columns'));
       if (Array.isArray(savedColumns)) for (const [key] of CoffeeTable.additionalColumns) if (savedColumns.includes(key)) additional.add(key);
-    } catch (_) { /* Invalid display settings keep the six default columns. */ }
+    } catch (_) { /* Invalid display settings keep the default columns. */ }
     // Existing saved views reveal the extra fields they actively use.
     for (const [key] of CoffeeTable.additionalColumns) {
-      if (initialParams.has(key) || initialParams.get('sort') === key || (key === 'date_fetched' && state.recent)) additional.add(key);
+      if ((!basicFacets.has(key) && initialParams.has(key)) || initialParams.get('sort') === key || (key === 'date_fetched' && state.recent)) additional.add(key);
     }
     if (allKeys.includes(initialParams.get("sort"))) state.sort = initialParams.get("sort");
     if (initialParams.get("direction") === "-1") state.direction = -1;
