@@ -26,63 +26,76 @@
     <div class="page-header">
       <h1>Comparing Roasters</h1>
     </div>
-    <section class="bag-calculator" aria-labelledby="bag-calculator-title">
-      <h2 id="bag-calculator-title">How much coffee do I need?</h2>
-      <div class="calculator-inputs">
-        <label>Cups per day <input id="cups-per-day" type="number" min="0" step="any" value="2"></label>
-        <label>Grams per cup <input id="dose-per-cup" type="number" min="0.1" step="any" value="18"></label>
-        <label>Bean shelf life (days) <input id="bean-shelf-life" type="number" min="0.1" step="any" value="14"></label>
-      </div>
-      <div class="calculator-result">
-        <p id="bag-budget" class="bag-budget" role="status" aria-live="polite"></p>
-        <button id="apply-bag-budget" type="button" disabled>Use this as my bag-size limit</button>
-      </div>
-    </section>
-    <section aria-label="Filter coffees" class="controls">
-      <div class="controls-primary">
-        <label class="search-label">Search coffees, farms &amp; origins
-          <input id="search" type="search" placeholder="Try Colombia or pink bourbon…">
-        </label>
-        <label class="currency-filter">Currency <select id="currency" aria-label="Currency"></select></label>
-        <div class="weight-filter">
-          <label>Bag grams
-            <select id="weight-op" aria-label="Bag weight comparison">
-              <option value="lte" selected>≤ at most</option><option value="lt">&lt; less than</option>
-              <option value="eq">= equal to</option><option value="gt">&gt; greater than</option>
-              <option value="gte">≥ at least</option><option value="any">Any size</option>
+    <details id="roaster-filters" class="controls">
+      <summary>Roaster filters</summary>
+      <div class="controls-body">
+        <div class="controls-primary">
+          <label class="search-label">Search coffees, farms &amp; origins
+            <input id="search" type="search" placeholder="Try Colombia or pink bourbon…">
+          </label>
+          <div id="bag-size-control" class="weight-filter">
+            <label>Bag grams
+              <select id="weight-op" aria-label="Bag weight comparison">
+                <option value="lte" selected>≤ at most</option><option value="lt">&lt; less than</option>
+                <option value="eq">= equal to</option><option value="gt">&gt; greater than</option>
+                <option value="gte">≥ at least</option><option value="any">Any size</option>
+              </select>
+            </label>
+            <label><span class="sr-only">Bag weight in grams</span><input id="weight-g" type="number" min="0.1" step="any" value="500" placeholder="grams" aria-label="Bag weight in grams"></label>
+            <button id="bag-calculator-toggle" class="calculator-toggle" type="button" aria-label="How much coffee do I need?" aria-controls="bag-calculator" aria-expanded="false" aria-haspopup="dialog">?</button>
+            <section id="bag-calculator" class="bag-calculator" role="dialog" aria-labelledby="bag-calculator-title" hidden>
+              <div class="calculator-heading"><h2 id="bag-calculator-title">How much coffee do I need?</h2><button id="close-bag-calculator" type="button" aria-label="Close coffee calculator">×</button></div>
+              <div class="calculator-inputs">
+                <label>Cups per day <input id="cups-per-day" type="number" min="0" step="any" value="2"></label>
+                <label>Grams per cup <input id="dose-per-cup" type="number" min="0.1" step="any" value="18"></label>
+                <label>Bean shelf life (days) <input id="bean-shelf-life" type="number" min="0.1" step="any" value="14"></label>
+              </div>
+              <div class="calculator-result">
+                <p id="bag-budget" class="bag-budget" role="status" aria-live="polite"></p>
+                <button id="apply-bag-budget" type="button" disabled>Use this as my bag-size limit</button>
+              </div>
+            </section>
+          </div>
+          <button id="reset" type="button">Reset filters</button>
+        </div>
+        <div class="controls-secondary">
+          <label>Missing data
+            <select id="missing-mode" aria-label="Missing data">
+              <option value="all">Show all rows</option>
+              <option value="comparison">Require price &amp; bag grams</option>
+              <option value="metadata" selected>Require country, varietal(s) &amp; process</option>
+              <option value="complete">Require every displayed field</option>
             </select>
           </label>
-          <label><span class="sr-only">Bag weight in grams</span><input id="weight-g" type="number" min="0.1" step="any" value="500" placeholder="grams" aria-label="Bag weight in grams"></label>
         </div>
-        <button id="reset" type="button">Reset filters</button>
+        <div id="facets" class="facets"></div>
+        <details id="additional-data" class="additional-data">
+          <summary>Show additional data</summary>
+          <div class="additional-content">
+            <div id="additional-fields" class="additional-fields" aria-label="Additional table fields"></div>
+            <div class="additional-controls">
+              <label class="currency-filter">Currency <select id="currency" aria-label="Currency"></select></label>
+              <label id="recent-control" class="recent-label" hidden><input id="recent" type="checkbox"> Fetched in the past 7 days</label>
+            </div>
+            <div id="additional-facets" class="facets"></div>
+            <details id="nearby-filter" class="nearby-filter" hidden>
+              <summary>Roasters near a location</summary>
+              <div class="nearby-controls">
+                <label>City or postal code
+                  <input id="near-search" type="search" placeholder="City, state or country" autocomplete="off" aria-controls="near-results">
+                </label>
+                <button id="use-location" type="button">Use my location</button>
+                <ul id="near-results" aria-label="Matching locations"></ul>
+                <p id="near-status" role="status" aria-live="polite">Choose a location and enter a radius to enable this filter.</p>
+                <label>Radius <input id="near-radius" type="number" min="0.1" step="any" placeholder="distance"></label>
+                <label>Units <select id="near-unit"><option value="mi">miles</option><option value="km">km</option></select></label>
+                <label><input id="near-enabled" type="checkbox" disabled> Only roasters within this radius</label>
+              </div>
+            </details>
+          </div>
+        </details>
       </div>
-      <div class="controls-secondary">
-        <label class="recent-label"><input id="recent" type="checkbox"> Fetched in the past 7 days</label>
-        <label>Missing data
-          <select id="missing-mode" aria-label="Missing data">
-            <option value="all">Show all rows</option>
-            <option value="comparison">Require price &amp; bag grams</option>
-            <option value="metadata" selected>Require country, varietal(s) &amp; process</option>
-            <option value="complete">Require every displayed field</option>
-          </select>
-        </label>
-      </div>
-      <div id="facets" class="facets"></div>
-      <details class="nearby-filter">
-        <summary>Roasters near a location</summary>
-        <div class="nearby-controls">
-          <label>City or postal code
-            <input id="near-search" type="search" placeholder="City, state or country" autocomplete="off" aria-controls="near-results">
-          </label>
-          <button id="use-location" type="button">Use my location</button>
-          <ul id="near-results" aria-label="Matching locations"></ul>
-          <p id="near-status" role="status" aria-live="polite">Choose a location and enter a radius to enable this filter.</p>
-          <label>Radius <input id="near-radius" type="number" min="0.1" step="any" placeholder="distance"></label>
-          <label>Units <select id="near-unit"><option value="mi">miles</option><option value="km">km</option></select></label>
-          <label><input id="near-enabled" type="checkbox" disabled> Only roasters within this radius</label>
-        </div>
-      </details>
-    </section>
+    </details>
     <p id="count" role="status" aria-live="polite">Loading coffees…</p>
     <p id="missing-summary" class="meta" role="status" aria-live="polite"></p>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Coffee comparison table; scroll horizontally for all fields">
@@ -91,20 +104,26 @@
         <thead><tr>
           <th scope="col" data-key="roaster"><button>Roaster</button></th>
           <th scope="col" data-key="coffee"><button>Coffee</button></th>
+          <th scope="col" data-key="origin_country"><button>Country</button></th>
           <th scope="col" data-key="varietal"><button>Varietal(s)</button></th>
           <th scope="col" data-key="process"><button>Process</button></th>
-          <th scope="col" data-key="roast_level"><button>Roast level</button></th>
-          <th scope="col" data-key="origin_country"><button>Country</button></th>
-          <th scope="col" data-key="origin_city"><button>City</button></th>
           <th scope="col" data-key="price_per_250g" class="numeric"><button>Per 250g <span class="currency-label">USD</span></button></th>
-          <th scope="col" data-key="bag_price" class="numeric"><button>Bag price <span class="currency-label">USD</span></button></th>
-          <th scope="col" data-key="bag_quantity_g" class="numeric"><button>Bag grams</button></th>
-          <th scope="col" data-key="roaster_location"><button>Roaster location</button></th>
-          <th scope="col" data-key="distance_km" class="numeric"><button>Distance <span class="distance-unit">miles</span></button></th>
-          <th scope="col" data-key="date_fetched"><button>Date fetched</button></th>
-          <th scope="col" data-key="origin_region"><button>Region / locality</button></th>
-          <th scope="col" data-key="origin_farm"><button>Farm</button></th>
-          <th scope="col" data-key="blend"><button>Blend?</button></th>
+          <th scope="col" data-key="roast_level" hidden><button>Roast level</button></th>
+          <th scope="col" data-key="origin_city" hidden><button>Origin city</button></th>
+          <th scope="col" data-key="bag_price" class="numeric" hidden><button>Bag price <span class="currency-label">USD</span></button></th>
+          <th scope="col" data-key="bag_quantity_g" class="numeric" hidden><button>Bag grams</button></th>
+          <th scope="col" data-key="roaster_location" hidden><button>Roaster location</button></th>
+          <th scope="col" data-key="distance_km" class="numeric" hidden><button>Distance <span class="distance-unit">miles</span></button></th>
+          <th scope="col" data-key="date_fetched" hidden><button>Date fetched</button></th>
+          <th scope="col" data-key="origin_region" hidden><button>Region / locality</button></th>
+          <th scope="col" data-key="origin_farm" hidden><button>Farm</button></th>
+          <th scope="col" data-key="blend" hidden><button>Blend?</button></th>
+          <th scope="col" data-key="process_group" hidden><button>Process group</button></th>
+          <th scope="col" data-key="multiple_varieties" hidden><button>Multiple varieties?</button></th>
+          <th scope="col" data-key="coffee_type" hidden><button>Coffee type</button></th>
+          <th scope="col" data-key="roaster_country" hidden><button>Roaster country</button></th>
+          <th scope="col" data-key="roaster_region" hidden><button>Roaster state / region</button></th>
+          <th scope="col" data-key="roaster_city" hidden><button>Roaster city</button></th>
         </tr></thead>
         <tbody id="rows"></tbody>
       </table>

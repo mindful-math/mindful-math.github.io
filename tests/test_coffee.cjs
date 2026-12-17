@@ -1,11 +1,26 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {compare, filter, hasUnknowns, distanceKm, restoreSelection, defaults, savedFilters, facetAvailability, values} = require('../coffee/coffee.js');
+const {compare, filter, hasUnknowns, distanceKm, restoreSelection, defaults, savedFilters, facetAvailability, values, defaultColumns, visibleColumns} = require('../coffee/coffee.js');
 const rows = [
   {roaster:'A', coffee:'El Diviso', currency:'USD', bag_price:100, price_per_250g:10, varietal:'Pink Bourbon', process:'Honey', location:'Colombia', date_fetched:'2026-12-13T12:00:00Z'},
   {roaster:'B', coffee:'Gesha', currency:'USD', bag_price:20, price_per_250g:null, varietal:'Gesha', process:'Washed', date_fetched:'2026-11-01T12:00:00Z'},
   {roaster:'C', coffee:'Coffee', currency:'CAD', bag_price:1, price_per_250g:1, varietal:'Pink Bourbon', process:'Honey'},
 ];
+test('the compact table has six columns and extras follow a stable order', () => {
+  assert.deepEqual(visibleColumns(new Set()), ['roaster','coffee','origin_country','varietal','process','price_per_250g']);
+  assert.deepEqual(visibleColumns(new Set(['origin_farm','roast_level','invalid'])), [...defaultColumns,'roast_level','origin_farm']);
+});
+test('complete mode requires only displayed fields while metadata defaults remain active', () => {
+  const row = {roaster:'A',coffee:'Coffee',currency:'USD',origin_country:'Brazil',varietal:'Bourbon',process:'Natural',price_per_250g:20};
+  const state = {currency:'USD',search:'',selected:{},unknownMode:'complete',visibleFields:visibleColumns(new Set(['distance_km']))};
+  assert.equal(filter([row],state).length,1);
+  state.visibleFields = visibleColumns(new Set(['origin_farm']));
+  assert.equal(filter([row],state).length,0);
+  assert.equal(filter([{...row,origin_farm:'Fazenda'}],state).length,1);
+  state.unknownMode = 'metadata';
+  assert.equal(filter([row],state).length,1);
+  assert.equal(filter([{...row,process:'Unknown'}],state).length,0);
+});
 test('prices sort numerically and unknown normalized prices stay last both ways', () => {
   assert.equal([...rows].sort((a,b) => compare(a,b,'bag_price'))[0].bag_price, 1);
   for (const direction of [1,-1]) assert.equal([...rows].sort((a,b) => compare(a,b,'price_per_250g',direction)).at(-1).roaster, 'B');

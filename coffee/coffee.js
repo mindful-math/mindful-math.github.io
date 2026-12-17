@@ -9,7 +9,17 @@ const CoffeeTable = (() => {
     'price_per_250g', 'origin_country', 'origin_city', 'origin_region', 'origin_farm', 'varietal', 'process', 'roast_level', 'blend'];
   const missingModes = {all:[], comparison:['bag_price','bag_quantity_g','price_per_250g'],
     metadata:['origin_country','varietal','process'], complete:required};
-  const requiredFields = mode => missingModes[mode] || [];
+  const requiredFields = (mode, displayed = required) => mode === 'complete' ? displayed.filter(key => key !== 'distance_km') : missingModes[mode] || [];
+  const defaultColumns = Object.freeze(['roaster','coffee','origin_country','varietal','process','price_per_250g']);
+  const additionalColumns = Object.freeze([
+    ['roast_level','Roast level'], ['origin_city','Origin city'], ['bag_price','Bag price'],
+    ['bag_quantity_g','Bag grams'], ['roaster_location','Roaster location'], ['distance_km','Distance'],
+    ['date_fetched','Date fetched'], ['origin_region','Region / locality'], ['origin_farm','Farm'],
+    ['blend','Blend?'], ['process_group','Process group'], ['multiple_varieties','Multiple varieties?'],
+    ['coffee_type','Coffee type'], ['roaster_country','Roaster country'],
+    ['roaster_region','Roaster state / region'], ['roaster_city','Roaster city'],
+  ]);
+  const visibleColumns = selected => [...defaultColumns, ...additionalColumns.map(([key]) => key).filter(key => selected.has(key))];
   const defaults = Object.freeze({unknownMode:'metadata', weightOp:'lte', weightG:'500'});
   function savedFilters(params) {
     return {
@@ -50,7 +60,7 @@ const CoffeeTable = (() => {
     return offers.filter(row => {
       if (row.currency !== state.currency) return false;
       const missingMode = state.unknownMode || (state.hideUnknowns ? 'complete' : 'all');
-      if (hasUnknowns(row, requiredFields(missingMode))) return false;
+      if (hasUnknowns(row, requiredFields(missingMode, state.visibleFields))) return false;
       if (state.radiusEnabled) {
         const distance = distanceKm(state.nearLat, state.nearLon, row.roaster_latitude, row.roaster_longitude);
         if (distance == null || !(state.radiusKm > 0) || distance > state.radiusKm) return false;
@@ -84,17 +94,22 @@ const CoffeeTable = (() => {
     }
     return available;
   }
-  return {compare, filter, label, values, hasUnknowns, distanceKm, requiredFields, restoreSelection, defaults, savedFilters, facetAvailability};
+  return {compare, filter, label, values, hasUnknowns, distanceKm, requiredFields, restoreSelection, defaults, savedFilters, facetAvailability,
+    defaultColumns, additionalColumns, visibleColumns};
 })();
 if (typeof module !== "undefined") module.exports = CoffeeTable;
 
 if (typeof document !== "undefined") (async () => {
   const $ = id => document.getElementById(id);
-  const fields = [["roaster", "Roaster"], ["varietal", "Varietal(s)"], ["process", "Process"],
-    ["process_group", "Process group"], ["origin_country", "Country"], ["origin_city", "City"],
+  const fields = [["roaster", "Roaster"], ["origin_country", "Country"], ["varietal", "Varietal(s)"], ["process", "Process"],
+    ["process_group", "Process group"], ["origin_city", "Origin city"],
     ["origin_region", "Region / locality"], ["origin_farm", "Farm"], ["roast_level", "Roast level"],
     ["blend", "Blend?"], ["multiple_varieties", "Multiple varieties?"], ["coffee_type", "Coffee type"], ["roaster_country", "Roaster country"], ["roaster_region", "Roaster state / region"], ["roaster_city", "Roaster city"]];
-  const keys = [...document.querySelectorAll("th[data-key]")].map(th => th.dataset.key);
+  const headers = [...document.querySelectorAll('#coffee-table th[data-key]')];
+  const allKeys = headers.map(th => th.dataset.key);
+  const basicFacets = new Set(['roaster','origin_country','varietal','process']);
+  const additional = new Set();
+  let keys = [...CoffeeTable.defaultColumns];
   const state = {search: "", currency: "USD", recent: false, ...CoffeeTable.defaults, radiusEnabled:false,
     nearLat:null, nearLon:null, radiusKm:null, selected: {}, sort: "price_per_250g", direction: 1, page: 0};
   const facetControls = new Map();
@@ -110,6 +125,7 @@ if (typeof document !== "undefined") (async () => {
     params.set('missing', state.unknownMode);
     if (state.sort !== 'distance_km') params.set("sort", state.sort);
     params.set("direction", String(state.direction));
+    if (additional.size) params.set('columns', JSON.stringify(CoffeeTable.additionalColumns.map(([key])=>key).filter(key=>additional.has(key))));
     for (const [key] of fields) {
       const all = new Set(offers.filter(r => r.currency === state.currency).flatMap(r => CoffeeTable.values(r,key)));
       if (state.selected[key].size !== all.size) params.set(key, JSON.stringify([...state.selected[key]]));
@@ -117,12 +133,51 @@ if (typeof document !== "undefined") (async () => {
     return params;
   }
   const make = (tag, text) => { const el = document.createElement(tag); if (text != null) el.textContent = text; return el; };
+  function updateColumns() {
+    keys = CoffeeTable.visibleColumns(additional);
+    state.visibleFields = keys;
+    for (const th of headers) th.hidden = !keys.includes(th.dataset.key);
+    $('coffee-table').classList.toggle('has-additional', additional.size > 0);
+    $('coffee-table').style.minWidth = `${780 + additional.size * 140}px`;
+    for (const [key, control] of facetControls) control.details.hidden = !basicFacets.has(key) && !additional.has(key);
+    $('recent-control').hidden = !additional.has('date_fetched');
+    $('nearby-filter').hidden = !additional.has('distance_km');
+    for (const input of $('additional-fields').querySelectorAll('input')) input.checked = additional.has(input.value);
+  }
+  let nearTimer, nearController, nearSequence=0;
+  function clearNearby() {
+    nearSequence++; clearTimeout(nearTimer); nearController?.abort();
+    state.nearLat=null; state.nearLon=null;state.nearName='';state.radiusEnabled=false;state.radiusKm=null;
+    $('near-search').value='';$('near-radius').value='';$('near-enabled').checked=false;$('near-enabled').disabled=true;
+    $('near-results').replaceChildren();
+    $('near-status').textContent='Choose a location and enter a radius to enable this filter.';
+  }
+  function buildAdditionalFields() {
+    for (const [key, title] of CoffeeTable.additionalColumns) {
+      const label = make('label'), input = make('input');
+      input.type = 'checkbox'; input.value = key; input.checked = additional.has(key);
+      input.addEventListener('change', () => {
+        if (input.checked) additional.add(key);
+        else {
+          additional.delete(key);
+          const control = facetControls.get(key);
+          if (control) state.selected[key] = new Set(control.entries.keys());
+          if (key === 'date_fetched') {state.recent = false; $('recent').checked = false;}
+          if (key === 'distance_km') clearNearby();
+          if (state.sort === key) {state.sort = 'price_per_250g'; state.direction = 1;}
+        }
+        state.page = 0; render();
+      });
+      label.append(input, make('span',title)); $('additional-fields').append(label);
+    }
+  }
   const link = (name, url) => {
     if (!/^https?:\/\//i.test(url || "")) return make("span", name);
     const el = make("a", name); el.href = url; el.target = "_blank"; el.rel = "noopener noreferrer"; return el;
   };
   function buildFacets() {
     $("facets").replaceChildren();
+    $('additional-facets').replaceChildren();
     facetControls.clear();
     const sameCurrency = offers.filter(row => row.currency === state.currency);
     for (const [key, title] of fields) {
@@ -133,7 +188,7 @@ if (typeof document !== "undefined") (async () => {
       const options = make("div"), actions = make("div"), list = make("div");
       options.className = "facet-options"; actions.className = "facet-actions"; list.className = "facet-list";
       const entries = new Map();
-      facetControls.set(key, {title, summary, search:null, entries});
+      facetControls.set(key, {title, details, summary, search:null, entries});
       for (const [text, checked] of [["Select all", true], ["Deselect all", false]]) {
         const button = make("button", text); button.type = "button";
         button.addEventListener("click", () => {
@@ -159,9 +214,10 @@ if (typeof document !== "undefined") (async () => {
       facetControls.get(key).search = search;
       search.addEventListener("input", updateFacets);
       details.addEventListener("toggle", () => {
-        if (details.open) for (const other of $("facets").children) if (other !== details) other.open = false;
+        if (details.open) for (const other of document.querySelectorAll('.facet')) if (other !== details) other.open = false;
       });
-      options.append(actions, search, list); details.append(summary, options); $("facets").append(details);
+      options.append(actions, search, list); details.append(summary, options);
+      (basicFacets.has(key) ? $('facets') : $('additional-facets')).append(details);
     }
   }
   function updateFacets() {
@@ -186,6 +242,7 @@ if (typeof document !== "undefined") (async () => {
     }
   }
   function render() {
+    updateColumns();
     updateFacets();
     const rows = CoffeeTable.filter(offers, state).map(row => ({...row,
       distance_km:CoffeeTable.distanceKm(state.nearLat, state.nearLon, row.roaster_latitude, row.roaster_longitude)})).sort((a,b) => CoffeeTable.compare(a,b,state.sort,state.direction)
@@ -195,7 +252,7 @@ if (typeof document !== "undefined") (async () => {
     for (const row of rows.slice(state.page * pageSize, (state.page + 1) * pageSize)) {
       const tr = make("tr");
       for (const key of keys) {
-        const td = make("td"), value = row[key];
+        const td = make("td"), value = row[key]; td.dataset.key = key;
         if (key === "roaster" || key === "coffee") td.append(link(value, row[`${key}_url`]));
         else if (key === 'distance_km') {
           td.className = 'numeric';
@@ -244,11 +301,10 @@ if (typeof document !== "undefined") (async () => {
       const labels={origin_city:'origin city',origin_farm:'farm',origin_region:'region / locality',roast_level:'roast level',
         origin_country:'country',varietal:'varietal',process:'process',blend:'blend status',roaster_location:'roaster location',
         bag_quantity_g:'bag grams',bag_price:'bag price',price_per_250g:'price per 250g',date_fetched:'fetch date'};
-      const gaps=CoffeeTable.requiredFields(state.unknownMode).map(key=>({key,count:before.filter(row=>CoffeeTable.hasUnknowns(row,[key])).length}))
+      const gaps=CoffeeTable.requiredFields(state.unknownMode, state.visibleFields).map(key=>({key,count:before.filter(row=>CoffeeTable.hasUnknowns(row,[key])).length}))
         .filter(x=>x.count).sort((a,b)=>b.count-a.count).slice(0,3);
       $('missing-summary').textContent=`${rows.length.toLocaleString()} of ${before.length.toLocaleString()} otherwise matching offers have the required fields. `+
-        (gaps.length?'Most often missing: '+gaps.map(x=>`${labels[x.key] || x.key} (${x.count.toLocaleString()})`).join(', ')+'. ':'')+
-        (state.unknownMode==='complete'?'Every-field mode requires city, farm, roast level and blend status too; it may leave no rows.':'');
+        (gaps.length?'Most often missing: '+gaps.map(x=>`${labels[x.key] || x.key} (${x.count.toLocaleString()})`).join(', ')+'.':'');
     }
     if (state.radiusEnabled) $('count').textContent += ' Radius filter is on. Coverage is incomplete; unlocated roasters are excluded.';
     $("page-info").textContent = `Page ${state.page + 1} of ${pages}`;
@@ -273,7 +329,15 @@ if (typeof document !== "undefined") (async () => {
     Object.assign(state, CoffeeTable.savedFilters(initialParams));
     $('missing-mode').value=state.unknownMode;
     $('weight-op').value=state.weightOp; $('weight-g').value=state.weightG; $('weight-g').disabled=state.weightOp==='any';
-    if (keys.includes(initialParams.get("sort"))) state.sort = initialParams.get("sort");
+    try {
+      const savedColumns = JSON.parse(initialParams.get('columns'));
+      if (Array.isArray(savedColumns)) for (const [key] of CoffeeTable.additionalColumns) if (savedColumns.includes(key)) additional.add(key);
+    } catch (_) { /* Invalid display settings keep the six default columns. */ }
+    // Existing saved views reveal the extra fields they actively use.
+    for (const [key] of CoffeeTable.additionalColumns) {
+      if (initialParams.has(key) || initialParams.get('sort') === key || (key === 'date_fetched' && state.recent)) additional.add(key);
+    }
+    if (allKeys.includes(initialParams.get("sort"))) state.sort = initialParams.get("sort");
     if (initialParams.get("direction") === "-1") state.direction = -1;
     $("search").value = state.search; $("recent").checked = state.recent;
     for (const currency of currencies) { const option = make("option", currency); option.value = currency; $("currency").append(option); }
@@ -291,7 +355,8 @@ if (typeof document !== "undefined") (async () => {
       const details = [row.varietal, row.process].filter(Boolean).join(" · "); if (details) li.append(document.createTextNode(` — ${details}`)); $("new-coffees").append(li);
     }
     if (data.summary.new_coffees.length > 15) $("new-coffees").append(make("li", "See the table for more additions."));
-    buildFacets();
+    buildAdditionalFields(); buildFacets();
+    if (additional.size) $('additional-data').open = true;
     // Restore explicit selections, including an empty set. New enum values are
     // included only when a facet was saved in its default 'all' state.
     for (const [key] of fields) {
@@ -313,6 +378,8 @@ if (typeof document !== "undefined") (async () => {
     $("currency").addEventListener("change", e => {state.currency = e.target.value; state.page = 0; buildFacets(); render();});
     $("reset").addEventListener("click", () => {
       state.search = ""; state.recent = false; state.page = 0;
+      additional.clear(); $('additional-data').open = false;
+      state.sort = 'price_per_250g'; state.direction = 1;
       Object.assign(state, CoffeeTable.defaults);$('missing-mode').value=state.unknownMode;
       clearNearby();
       $('weight-op').value=state.weightOp;$('weight-g').value=state.weightG;$('weight-g').disabled=false;
@@ -321,14 +388,6 @@ if (typeof document !== "undefined") (async () => {
       buildFacets(); render();
     });
     for (const [id, delta] of [["prev", -1], ["next", 1]]) $(id).addEventListener("click", () => {state.page += delta; render();});
-    let nearTimer, nearController, nearSequence=0;
-    function clearNearby() {
-      nearSequence++; clearTimeout(nearTimer); nearController?.abort();
-      state.nearLat=null; state.nearLon=null;state.nearName='';state.radiusEnabled=false;state.radiusKm=null;
-      $('near-search').value='';$('near-radius').value='';$('near-enabled').checked=false;$('near-enabled').disabled=true;
-      $('near-results').replaceChildren();
-      $('near-status').textContent='Choose a location and enter a radius to enable this filter.';
-    }
     function radiusChanged() {
       const value=Number($('near-radius').value);
       state.radiusKm=Number.isFinite(value) && value>0 ? value * ($('near-unit').value==='mi' ? 1.609344 : 1) : null;

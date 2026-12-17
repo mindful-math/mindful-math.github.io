@@ -12,7 +12,9 @@ Original currencies remain separate; no exchange rates are assumed. Each row ret
 
 ## Filters and origin metadata
 
-The page defaults to USD, bags at most 500g, and known country, varietal and process. Reset restores these defaults. Choose **Any size** and **Show all rows** to include other sizes and unknown metadata. Saved view links preserve explicit choices. **Require every displayed field** also needs city, farm, roast level and blend status, excluding distance, so it can leave no results. The live missing-field summary explains which fields are absent.
+**Roaster filters** starts collapsed. The page defaults to USD, bags at most 500g, and known country, varietal and process. Reset restores these defaults. Choose **Any size** and **Show all rows** to include other sizes and unknown metadata. Saved view links preserve explicit choices.
+
+The table initially shows **Roaster, Coffee, Country, Varietal(s), Process and Per 250g USD**. Expand **Show additional data** inside Roaster filters to enable extra columns and their associated filters, including roast level, bag size, dates and roaster location. Unchecking an extra field clears its associated filter. Reset returns to the six default columns. **Require every displayed field** checks the chosen columns, excluding distance. The live missing-field summary explains which fields are absent.
 
 Dropdowns show selected / available options after all other active filters. Counts beside individual options are bag offers. Selections survive when another filter temporarily removes their matches. Mixed varieties match any selected component: Pink Bourbon / Caturra appears for either variety.
 
@@ -24,7 +26,7 @@ When a cultivar in a product title conflicts with the declared variety, the defa
 
 ## Calculator
 
-**How much coffee do I need?** appears near the top. It multiplies cups/day × grams/cup × shelf-life days. Defaults are **2 cups × 18g × 14 days = 504g**. All inputs are editable. The result is the total coffee budget for the chosen window, split across bags if needed. The window is a preference measured from when brewing starts. **Use this as my bag-size limit** applies the result to the ≤ grams filter.
+**How much coffee do I need?** opens when hovering over the **Bag grams** filter inside Roaster filters. Click or tap its **?** button to keep it open; Escape, the close button or clicking outside dismisses it. It multiplies cups/day × grams/cup × shelf-life days. Defaults are **2 cups × 18g × 14 days = 504g**. All inputs are editable. The result is the total coffee budget for the chosen window, split across bags if needed. The window is a preference measured from when brewing starts. **Use this as my bag-size limit** applies the result to the ≤ grams filter.
 
 ## Roaster coverage
 
