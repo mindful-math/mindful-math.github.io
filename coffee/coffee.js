@@ -1,4 +1,4 @@
-/* Static source data; no analytics, API keys or third-party table dependency. */
+/* Static source data; no API keys or third-party table dependency. */
 "use strict";
 
 const CoffeeTable = (() => {

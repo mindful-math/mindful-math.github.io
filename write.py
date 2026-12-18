@@ -21,6 +21,7 @@ from urllib.parse import unquote, urlsplit
 from convert_md import (first_paragraph, md_to_html, parse_front_matter,
                         slugify, wrap_in_page)
 from navigation import update_navigation
+from recent import render_recent
 
 
 SECTIONS = {
@@ -112,11 +113,10 @@ def draft_attachment(entry, folder, assets, plan):
         plan[markdown] = text.encode('utf-8')
 
 
-def list_item(entry, prefix=''):
+def list_item(entry):
     return f'''<li>
-  <a href="{prefix}{entry['slug']}.html" class="entry-link">
+  <a href="{entry['slug']}.html" class="entry-link">
     <span class="entry-title">{escape(entry['title'])}</span>
-    <span class="entry-tag">{KINDS[entry['section']]}</span>
     <span class="entry-date">{escape(entry['date'])}</span>
   </a>
 </li>'''
@@ -340,21 +340,11 @@ def build_plan(site, entries):
 
     home_path = site / 'index.html'
     home = home_path.read_text(encoding='utf-8')
-    for section in ('notebooks', 'thoughts'):
-        if section not in groups:
-            continue
-        pattern = r'(<ul\b[^>]*\bid="' + section + r'-list"[^>]*>)(.*?)(</ul>)'
-        match = re.search(pattern, home, flags=re.S)
-        if not match:
-            raise ValueError(f'Cannot find {section}-list in {home_path}')
-        region = match.group(0)
-        if START in region:
-            region = replace_region(region, '')
-        for entry, _ in groups[section]:
-            region = remove_legacy_item(region, entry, homepage=True)
-        listing = '\n'.join(list_item(entry, section + '/') for entry, _ in groups[section][:5])
-        region = replace_region(region, listing, r'<ul\b[^>]*>')
-        home = home[:match.start()] + region + home[match.end():]
+    pattern = r'(<ul\b[^>]*\bid="recent-list"[^>]*>).*?(</ul>)'
+    if not re.search(pattern, home, flags=re.S):
+        raise ValueError(f'Cannot find recent-list in {home_path}')
+    home = re.sub(pattern, lambda match: match[1] + '\n' + render_recent(site, plan, groups)
+                  + '\n    ' + match[2], home, count=1, flags=re.S)
     plan[home_path] = home.encode('utf-8')
     # Keep handwritten pages and section indexes consistent with generated pages.
     pages = set(site.rglob('*.html')) | {p for p in plan if p.suffix == '.html'}

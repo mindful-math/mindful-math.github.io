@@ -145,6 +145,42 @@ class ContentCLI(unittest.TestCase):
         self.assertIn('alt="A tree &amp; sky"', photos)
         self.assertIn('class="photo-item" data-cat="digital"', photos)
 
+    def test_recent_feed_combines_all_six_types_and_rebuilds_without_duplicates(self):
+        for kind, day in [('notebook', 1), ('thought', 2), ('quote', 3),
+                          ('book', 4), ('paper', 5), ('photo', 6)]:
+            source = self.source(kind + '.md', f'Notes on {kind}.')
+            if kind == 'photo':
+                image = self.sources / 'scene.png'
+                image.write_bytes(b'image')
+                source = str(image)
+            self.run_cli('add', kind, source, '--title', 'Recent ' + kind,
+                         '--date', f'2026-12-{day:02d}')
+        home = (self.site / 'index.html').read_text()
+        positions = []
+        for section in ('photos', 'papers', 'books', 'quotes', 'thoughts', 'notebooks'):
+            kind = write.KINDS[section]
+            slug = 'scene' if kind == 'photo' else kind
+            href = f'href="{section}/{slug}.html"'
+            self.assertEqual(home.count(href), 1)
+            self.assertIn(f'class="entry-tag">{kind}</span>', home)
+            positions.append(home.index(href))
+        self.assertEqual(positions, sorted(positions))
+        self.assertNotIn('class="entry-tag"', (self.site / 'notebooks/index.html').read_text())
+        before = self.snapshot()
+        self.run_cli('build')
+        self.assertEqual(before, self.snapshot())
+
+    def test_recent_feed_uses_edited_dates_and_skips_untouched_drafts(self):
+        self.run_cli('add', 'quote', '--title', 'Dated quote', '--text', 'Observation.', '--date', '2026-12-01')
+        self.create('thought', 'Untouched thought')
+        source = self.site / 'content/quotes/dated-quote/source.md'
+        source.write_text('---\ntitle: Revised quote\ndate: 2026-12-18\n---\n\nObservation.')
+        self.run_cli('build')
+        home = (self.site / 'index.html').read_text()
+        self.assertIn('Revised quote', home)
+        self.assertIn('datetime="2026-12-18"', home)
+        self.assertNotIn('Untouched thought', home)
+
     def test_imported_metadata_and_cli_overrides(self):
         source = self.source(text='---\ntitle: "Original"\ndescription: "Custom summary"\n---\n\nBody.')
         self.run_cli('add', 'note', source, '--title', 'A "quoted" title')

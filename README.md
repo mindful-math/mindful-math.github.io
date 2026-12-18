@@ -49,7 +49,9 @@ Preview with `python3 write.py serve` and open `/coffee/`. Sorting/filter checks
 
 Each command creates a draft with today's date and a template, then opens it in VS Code. No title or flags are required. Notebooks and experiments use `.ipynb`; everything else uses `.md`.
 
-**Edit, save, and close the tab.** The command then generates the page and updates its listing automatically. Thoughts and notebooks also update the homepage. These are local changes; commit and push as usual to publish the site.
+**Edit, save, and close the tab.** The command then generates the page and updates its listing automatically. Notebooks, thoughts, quotes, books, papers, and photos also update the homepage's **Recent changes** feed. These are local changes; commit and push as usual to publish the site.
+
+The homepage shows the 15 newest published entries across those six types, sorted by their editable dates and tagged by type. It is generated during every create/import/build, with no homepage edits needed. Untouched drafts stay out. Existing dated handwritten listings are included too; historical books, quotes, and photos without dates stay in their sections. To include a handwritten addition, give its listing container a `data-date="YYYY-MM-DD"` attribute and run `./build`.
 
 Untouched templates stay out of the listings. Multiple drafts on the same day get separate filenames. You can optionally provide a title: `./create thought "An idea"`.
 
