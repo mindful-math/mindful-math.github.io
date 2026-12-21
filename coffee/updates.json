@@ -1,5 +1,2887 @@
 [
   {
+    "id": "336a7068c8379bff1145",
+    "date_fetched": "2026-12-20T18:40:35.946615+00:00",
+    "title": "359 new coffees; 371 bag price changes",
+    "new_coffees": [
+      {
+        "roaster": "Achilles Coffee Roasters",
+        "coffee": "Kenya AB Gikirima Washed",
+        "coffee_url": "https://achillescoffeeroasters.com/products/kenya-ab-gikirima-washed",
+        "location": "Kenya · Embu County · Kibugu Farmers",
+        "varietal": "",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Achilles Coffee Roasters",
+        "coffee": "Mexico Nayarit Anaerobic Dragon",
+        "coffee_url": "https://achillescoffeeroasters.com/products/mexico-nayarit-anaerobic-dragon",
+        "location": "Mexico · Tepic, Nayarit, Mexico · Smallholder Farms In Cofradía de Chocolón",
+        "varietal": "",
+        "process": "Natural Anaerobic"
+      },
+      {
+        "roaster": "Acoustic Java",
+        "coffee": "Winter Solstice Blend",
+        "coffee_url": "https://acousticjava.com/products/winter-solstice-blend",
+        "location": "Brazil, Ethiopia · Sumatra",
+        "varietal": "",
+        "process": "Natural & Washed"
+      },
+      {
+        "roaster": "Ashlawn Farm Coffee",
+        "coffee": "Rwanda Kawa Yacu",
+        "coffee_url": "https://farmcoffee.com/product/rwanda-kawa-yacu-natural/",
+        "location": "Rwanda",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "B&W",
+        "coffee": "Jorge Raul Rivera - Pacamara Honey",
+        "coffee_url": "https://www.blackwhiteroasters.com/products/r-jorge-raul-rivera-pacamara-honey",
+        "location": "El Salvador · Chalatenango · Santa Rosa",
+        "varietal": "Pacamara",
+        "process": "Honey"
+      },
+      {
+        "roaster": "B&W",
+        "coffee": "Jorge Raul Rivera - Pacamara Washed",
+        "coffee_url": "https://www.blackwhiteroasters.com/products/r-jorge-raul-rivera-pacamara-washed",
+        "location": "El Salvador · Chalatenango · Santa Rosa",
+        "varietal": "Pacamara",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Bad Ass Coffee",
+        "coffee": "100% Kona Coffee Light (12oz)",
+        "coffee_url": "https://badasscoffee.com/products/100-kona-coffee-light-12oz",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Bad Ass Coffee",
+        "coffee": "100% Kona Coffee Medium (12oz)",
+        "coffee_url": "https://badasscoffee.com/products/100-kona-coffee-medium-12oz",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Bad Ass Coffee",
+        "coffee": "100% Kona Full City | 2lb Bag",
+        "coffee_url": "https://badasscoffee.com/products/100-kona-full-city-2lb-bag",
+        "location": "2Lb Bag",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Baker Mountain Roastery",
+        "coffee": "Iron Eagle",
+        "coffee_url": "https://bakermountainroastery.com/products/iron-eagle",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Bard Coffee",
+        "coffee": "LA SALSA",
+        "coffee_url": "https://www.bardcoffee.com/products/la-salsa",
+        "location": "Honduras · San Vicente, Santa Bárbara",
+        "varietal": "Gesha",
+        "process": "Fully Washed, Raised Beds"
+      },
+      {
+        "roaster": "Bard Coffee",
+        "coffee": "SNOWFLAKE",
+        "coffee_url": "https://www.bardcoffee.com/products/snowflake",
+        "location": "A Bard Blend",
+        "varietal": "",
+        "process": "Honey"
+      },
+      {
+        "roaster": "Barking Dog Roasters",
+        "coffee": "Ethiopia Banko Gotiti - 12oz",
+        "coffee_url": "https://www.barkingdogroasters.com/products/ehtiopia-banko-gotiti",
+        "location": "Ethiopia · Yirgacheffe",
+        "varietal": "Heirloom",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Base Coat Coffee",
+        "coffee": "(Roast Experiment) San Luis \"La Nube\" Traditionally Washed Gesha",
+        "coffee_url": "https://basecoatcoffee.com/products/san-luis-la-nube-washed-gesha",
+        "location": "Colombia · Tolima , Colombia",
+        "varietal": "Gesha",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Base Coat Coffee",
+        "coffee": "El Limón Fully Washed Sidra",
+        "coffee_url": "https://basecoatcoffee.com/products/el-limon-fully-washed-sidra",
+        "location": "Ecuador · Loja , Ecuador",
+        "varietal": "Sidra",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Base Coat Coffee",
+        "coffee": "San Luis \"Laguna\" Traditionally Washed Sudan Rume",
+        "coffee_url": "https://basecoatcoffee.com/products/san-luis-laguna-traditionally-washed-sudan-rume",
+        "location": "Colombia · Tolima , Colombia",
+        "varietal": "Sudan Rume",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Base Coat Coffee",
+        "coffee": "Villa Flor \"Juan x Jhon\" 60hr Washed Chiroso",
+        "coffee_url": "https://basecoatcoffee.com/products/villa-flor-juan-x-jhon-60hr-washed-chiroso",
+        "location": "Colombia · Antioquia , Colombia",
+        "varietal": "Chiroso",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Beacon Coffee Company",
+        "coffee": "Barista Training (Group Class)",
+        "coffee_url": "https://www.beaconcoffee.com/products/barista-training-group-class",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Bella Goose Coffee",
+        "coffee": "Honduras Siguatepeque",
+        "coffee_url": "https://www.bellagoosecoffee.com/shop/p/ugly-gosling-blend-9x92z-sst5e-x3jfn-yj4n2",
+        "location": "Honduras",
+        "varietal": "",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Bendix Coffee Roasters",
+        "coffee": "Guatemala Antigua - Medium Roast",
+        "coffee_url": "https://www.bendixcoffee.com/products/guatemala-antigua-medium-roast",
+        "location": "Guatemala",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Berres Brothers Coffee Roasters Inc.",
+        "coffee": "Fat Free French Vanilla Cappuccino Mix 2 lb",
+        "coffee_url": "https://www.berresbrothers.com/products/fat-free-french-vanilla-cappuccino-mix-2-lb",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "BlendIn Coffee Club",
+        "coffee": "2026 BOP GN-16 Bambito Moon Valley",
+        "coffee_url": "https://blendincoffeeclub.com/products/2026-bop-gn-16-bambito-moon-valley",
+        "location": "Paso Ancho",
+        "varietal": "Gesha",
+        "process": "Honey"
+      },
+      {
+        "roaster": "BlendIn Coffee Club",
+        "coffee": "Hacienda La Esmeralda EA5",
+        "coffee_url": "https://blendincoffeeclub.com/products/hacienda-la-esmeralda-ea5-gigante-pascua-washed",
+        "location": "Boquete",
+        "varietal": "Gesha",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Bold Bean Coffee Roasters",
+        "coffee": "Ethiopia - Ayla Bombe - Washed Process",
+        "coffee_url": "https://boldbeancoffee.com/products/ethiopia-ayla-bombe-washed",
+        "location": "Ethiopia · Shantawene, Sidama, Ethiopia",
+        "varietal": "",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Bold Bean Coffee Roasters",
+        "coffee": "Public Coffee Cupping",
+        "coffee_url": "https://boldbeancoffee.com/products/public-coffee-cupping",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Boxcar Coffee Roasters",
+        "coffee": "Bareknuckle",
+        "coffee_url": "https://www.boxcarcoffee.com/shop-all/p/bareknuckle-blend",
+        "location": "Huila",
+        "varietal": "Castillo, Caturra, Colombia, Pink Bourbon",
+        "process": "Washed Blend %: 50 Peru - Aromas Del Valle"
+      },
+      {
+        "roaster": "Boxcar Coffee Roasters",
+        "coffee": "Colombia - Finca Alto Bonito",
+        "coffee_url": "https://www.boxcarcoffee.com/shop-all/p/colombia-finca-alto-bonito",
+        "location": "Colombia · Líbano, Tolima · Alto Bonito",
+        "varietal": "Sidra",
+        "process": "Honey Flavors : Clear & Focused With Flavors Of Concord Grape, Red Plum, & Orange Marmalade"
+      },
+      {
+        "roaster": "Boxcar Coffee Roasters",
+        "coffee": "Colombia - Finca El Espejo",
+        "coffee_url": "https://www.boxcarcoffee.com/shop-all/p/colombia-finca-el-espejo",
+        "location": "Colombia · Santa Maria, Huila",
+        "varietal": "Pink Bourbon",
+        "process": "Extended Fermentation Washed"
+      },
+      {
+        "roaster": "Boxcar Coffee Roasters",
+        "coffee": "Colombia - Finca Villa Luna",
+        "coffee_url": "https://www.boxcarcoffee.com/shop-all/p/colombia-finca-villa-luna",
+        "location": "Colombia · Urrao, Antioquia",
+        "varietal": "Chiroso",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Boxcar Coffee Roasters",
+        "coffee": "Ethiopia - Worka Chelbesa",
+        "coffee_url": "https://www.boxcarcoffee.com/shop-all/p/ethiopia-worka-chelbesa",
+        "location": "Ethiopia · Chelbesa, Gedeb",
+        "varietal": "Ethiopian Heirloom",
+        "process": "Natural"
+      },
+      {
+        "roaster": "Boxcar Coffee Roasters",
+        "coffee": "No.7",
+        "coffee_url": "https://www.boxcarcoffee.com/shop-all/p/no7-blend",
+        "location": "Ethiopia · Huila",
+        "varietal": "Castillo, Caturra, Colombia, Pink Bourbon",
+        "process": "Washed Blend % : 66.66"
+      },
+      {
+        "roaster": "Boxcar Coffee Roasters",
+        "coffee": "Peru - Finca Los Eucaliptos",
+        "coffee_url": "https://www.boxcarcoffee.com/shop-all/p/peru-finca-los-eucaliptos",
+        "location": "Peru · Cajamarca · Los Eucaliptos",
+        "varietal": "Yellow Caturra",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Brandywine",
+        "coffee": "A Brandywine Christmas Special 2026",
+        "coffee_url": "https://www.brandywinecoffeeroasters.com/products/a-brandywine-christmas-special-2026",
+        "location": "",
+        "varietal": "Bourbon, Typica",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Broadsheet",
+        "coffee": "Colombia: Agua Blanca Pink Bourbon",
+        "coffee_url": "https://www.broadsheetcoffee.com/products/colombia-agua-blanca-pink-bourbon",
+        "location": "Colombia · Huila",
+        "varietal": "Pink Bourbon",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Camano Island Coffee Roasters",
+        "coffee": "Papua New Guinea – Medium Roast – 2lb",
+        "coffee_url": "https://camanoislandcoffee.com/shop-for-coffee-and-gifts/coffees-by-roast/medium-roast/papua-new-guinea-medium-roast-2lb/",
+        "location": "Papua New Guinea",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Camano Island Coffee Roasters",
+        "coffee": "South American – Signature Blend – 2lb",
+        "coffee_url": "https://camanoislandcoffee.com/shop-for-coffee-and-gifts/coffees-by-origin/south-america/south-american-signature-blend-2/",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Cameron's Coffee",
+        "coffee": "Decaf Highlander Grog",
+        "coffee_url": "https://www.cameronscoffee.com/products/decaf-highlander-grog",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Cameron's Coffee",
+        "coffee": "Intense French",
+        "coffee_url": "https://www.cameronscoffee.com/products/intense-french-coffee",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Cameron's Coffee",
+        "coffee": "Jamaican Blend",
+        "coffee_url": "https://www.cameronscoffee.com/products/jamaican-blend-coffee",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Camp Coffee Roasters",
+        "coffee": "Halfsies (half caff)",
+        "coffee_url": "https://camproast.com/products/halfsies-half-caff",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Carabello Coffee",
+        "coffee": "Kateshi Estate Anaerobic Natural",
+        "coffee_url": "https://www.carabellocoffee.com/products/kateshi-estate-anaerobic-natural",
+        "location": "Zambia · Northern Province · Kateshi Estate",
+        "varietal": "Castillo, Catimor 129, F6",
+        "process": "Anaerobic Natural"
+      },
+      {
+        "roaster": "Cartel Roasting Co.",
+        "coffee": "Colombia Aponte",
+        "coffee_url": "https://cartelroasting.co/products/colombia-aponte",
+        "location": "Colombia · Nariño",
+        "varietal": "Caturra",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Cartel Roasting Co.",
+        "coffee": "Colombia Finca La Reserva",
+        "coffee_url": "https://cartelroasting.co/products/colombia-finca-la-reserva",
+        "location": "Colombia · Valle Occidental",
+        "varietal": "Catuai",
+        "process": "Double Natural"
+      },
+      {
+        "roaster": "Cartel Roasting Co.",
+        "coffee": "El Salvador Finca La Esperanza",
+        "coffee_url": "https://cartelroasting.co/products/el-salvador-finca-la-esperanza",
+        "location": "El Salvador · Quezaltepeque, La Libertad",
+        "varietal": "Bourbon",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Chris' Coffee Service",
+        "coffee": "2710 - Ethiopia Guji 12 oz. Bean",
+        "coffee_url": "https://www.chriscoffee.com/products/2710-ethiopia-guji-12-oz-bean",
+        "location": "Ethiopia",
+        "varietal": "",
+        "process": "Natural"
+      },
+      {
+        "roaster": "Chris' Coffee Service",
+        "coffee": "Guatemalan",
+        "coffee_url": "https://www.chriscoffee.com/products/guatemalan-green-bean",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Chrome Yellow Trading Co.",
+        "coffee": "Ethiopia – Oromia Kuru Guji",
+        "coffee_url": "https://chrome-yellow.com/products/ethiopia-oromia-kuru-guji",
+        "location": "Ethiopia · Guji",
+        "varietal": "Heirloom",
+        "process": "Washed"
+      },
+      {
+        "roaster": "City Bean Roasters",
+        "coffee": "flores bajawa ngura – organic",
+        "coffee_url": "https://www.citybean.com/shop/p/flores-organic",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Civil Coffee",
+        "coffee": "2 Kilo Rio Verde - Guerrero",
+        "coffee_url": "https://civilcoffee.com/products/rio-verde-guerrero-copy-1",
+        "location": "Process",
+        "varietal": "Bourbon, Caturra, Costa Rica 95",
+        "process": "Anaerobic Natural"
+      },
+      {
+        "roaster": "Civil Coffee",
+        "coffee": "Rio Verde - Guerrero",
+        "coffee_url": "https://civilcoffee.com/products/rio-verde-guerrero-copy",
+        "location": "Process",
+        "varietal": "Bourbon, Caturra, Costa Rica 95",
+        "process": "Anaerobic Natural"
+      },
+      {
+        "roaster": "Coffea Roasterie and Espresso Bar",
+        "coffee": "Huixoc",
+        "coffee_url": "https://coffearoasterie.com/products/las-moritas-copy",
+        "location": "Guatemala · Huehuetenango",
+        "varietal": "Gesha",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Coffea Roasterie and Espresso Bar",
+        "coffee": "Las Moritas",
+        "coffee_url": "https://coffearoasterie.com/products/las-moritas",
+        "location": "Guatemala · El Progreso",
+        "varietal": "Red Pacamara",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Coffee Barrel",
+        "coffee": "Gingerbread Man",
+        "coffee_url": "https://thecoffeebarrel.com/products/gingerbread-1",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Coffee By Design",
+        "coffee": "Costa Rica Los Santos Hacienda La Minita",
+        "coffee_url": "https://coffeebydesign.com/products/costa-rica-tarrazu-la-minita-estate",
+        "location": "Costa Rica",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Coffee By Design",
+        "coffee": "Decaf Organic French Roast",
+        "coffee_url": "https://coffeebydesign.com/products/decaf-organic-french-roast",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Coffee By Design",
+        "coffee": "Decaf Organic Italian Roast",
+        "coffee_url": "https://coffeebydesign.com/products/decaf-italian-roast",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Coffee By Design",
+        "coffee": "Decaf Organic Komodo Blend",
+        "coffee_url": "https://coffeebydesign.com/products/decaf-komodo-blend",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Coffee By Design",
+        "coffee": "Hazelnut",
+        "coffee_url": "https://coffeebydesign.com/products/hazelnut",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Color Coffee Roasters",
+        "coffee": "Artist Reserve: Colombia Marlon Bolaños - Extended Fermentation Washed Gesha",
+        "coffee_url": "https://colorroasters.com/products/artist-reserve-colombia-marlon-bolanos-extended-fermentation-washed-gesha",
+        "location": "Colombia · Acevedo, Huila · Into",
+        "varietal": "Gesha",
+        "process": "Washed With Double Fermentation"
+      },
+      {
+        "roaster": "Color Coffee Roasters",
+        "coffee": "Artist Reserve: Colombia Yessica Parra - Bourbon Aji Honey MAIN HARVEST",
+        "coffee_url": "https://colorroasters.com/products/artist-reserve-colombia-yessica-parra-bourbon-aji-honey-main-harvest",
+        "location": "Colombia · Pitalito, Huila, Colombia",
+        "varietal": "Bourbon Ají",
+        "process": "Honey"
+      },
+      {
+        "roaster": "Color Coffee Roasters",
+        "coffee": "Artist Reserve: Colombia Yessica Parra - Papayo Extended Fermentation MAIN HARVEST",
+        "coffee_url": "https://colorroasters.com/products/artist-reserve-colombia-yessica-parra-papayo-extended-fermentation-main-harvest",
+        "location": "Colombia · Pitalito, Huila",
+        "varietal": "Yellow Papayo",
+        "process": "Washed; 24-Hour Cherry Oxidation Followed By 60-Hour Fermentation After Depulping"
+      },
+      {
+        "roaster": "Color Coffee Roasters",
+        "coffee": "Project Ultraviolet  (Our Co-ferment Blend) - 7.0",
+        "coffee_url": "https://colorroasters.com/products/project-ultraviolet",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "50/50 Black Velvet",
+        "coffee_url": "https://csrcoffee.com/products/50-50-black-velvet",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "50/50 Mocha Java Bold",
+        "coffee_url": "https://csrcoffee.com/products/50-50-mocha-java-bold",
+        "location": "",
+        "varietal": "Java",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Baratza Encore - Black",
+        "coffee_url": "https://csrcoffee.com/products/baratza-encore",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Baratza Encore - White",
+        "coffee_url": "https://csrcoffee.com/products/baratza-encore-white",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Baratza Virtuoso+",
+        "coffee_url": "https://csrcoffee.com/products/baratza-virtuoso",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Barista Basics Stainless Steel Tamp Stand with Rubber Base",
+        "coffee_url": "https://csrcoffee.com/products/barista-basics-stainless-steel-tamp-stand-with-rubber-base",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Barista Basics Stainless Steel Tamping Station",
+        "coffee_url": "https://csrcoffee.com/products/barista-basics-stainless-steel-tamping-station",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Big Grove",
+        "coffee_url": "https://csrcoffee.com/products/big-grove",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Black Velvet",
+        "coffee_url": "https://csrcoffee.com/products/black-velvet",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Bourbon Pecan Torte",
+        "coffee_url": "https://csrcoffee.com/products/bourbon-pecan-torte",
+        "location": "",
+        "varietal": "Bourbon",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Caramel Kiss",
+        "coffee_url": "https://csrcoffee.com/products/caramel-kiss",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Church Street",
+        "coffee_url": "https://csrcoffee.com/products/church-street",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Cinnamon Hazelnut",
+        "coffee_url": "https://csrcoffee.com/products/cinnamon-hazelnut",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Cinnamon Vanilla",
+        "coffee_url": "https://csrcoffee.com/products/cinnamon-vanilla",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Cold Brew Blend",
+        "coffee_url": "https://csrcoffee.com/products/cold-brew-blend",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Cookie Doodle",
+        "coffee_url": "https://csrcoffee.com/products/cookie-doodle",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Crane Alley",
+        "coffee_url": "https://csrcoffee.com/products/crane-alley",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Creme Brulee",
+        "coffee_url": "https://csrcoffee.com/products/creme-brulee",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "DECAF - Caramel Kiss",
+        "coffee_url": "https://csrcoffee.com/products/decaf-caramel-kiss",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "DECAF - Church Street",
+        "coffee_url": "https://csrcoffee.com/products/decaf-church-street",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "DECAF - Cinnamon Vanilla",
+        "coffee_url": "https://csrcoffee.com/products/decaf-cinnamon-vanilla",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "DECAF - Espresso 411",
+        "coffee_url": "https://csrcoffee.com/products/decaf-espresso-411",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "DECAF - French Vanilla",
+        "coffee_url": "https://csrcoffee.com/products/decaf-french-vanilla",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "DECAF - Hazelnut Creme",
+        "coffee_url": "https://csrcoffee.com/products/decaf-hazelnut-creme",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "DECAF - Hot Fudge Brownie",
+        "coffee_url": "https://csrcoffee.com/products/decaf-hot-fudge-brownie",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "DECAF - Mocha Java",
+        "coffee_url": "https://csrcoffee.com/products/mocha-java-decaf",
+        "location": "",
+        "varietal": "Java",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "DECAF - Mocha Java Bold",
+        "coffee_url": "https://csrcoffee.com/products/mocha-java-bold-decaf",
+        "location": "",
+        "varietal": "Java",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "DECAF - Southern Pecan",
+        "coffee_url": "https://csrcoffee.com/products/decaf-southern-pecan",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "DECAF - Sunny Days",
+        "coffee_url": "https://csrcoffee.com/products/decaf-sunny-days",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Escobar's Blend",
+        "coffee_url": "https://csrcoffee.com/products/escobars-blend",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Espresso 311",
+        "coffee_url": "https://csrcoffee.com/products/espresso-311",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Fellow Carter 3-in-1 Sip System",
+        "coffee_url": "https://csrcoffee.com/products/fellow-carter-3-in-1-sip-system",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "French Roast",
+        "coffee_url": "https://csrcoffee.com/products/french-roast",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "French Vanilla",
+        "coffee_url": "https://csrcoffee.com/products/french-vanilla",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Hario Mizudashi Cold Brew Coffee Pot",
+        "coffee_url": "https://csrcoffee.com/products/hario-cold-brew-coffee-pot",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Hazelnut Creme",
+        "coffee_url": "https://csrcoffee.com/products/hazelnut-creme",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Hazelnut Vanilla",
+        "coffee_url": "https://csrcoffee.com/products/hazelnut-vanilla",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Hot Fudge Brownie",
+        "coffee_url": "https://csrcoffee.com/products/hot-fudge-brownie",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Jamaican Me Crazy",
+        "coffee_url": "https://csrcoffee.com/products/jamaican-me-crazy",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Jean-Pierre Blend",
+        "coffee_url": "https://csrcoffee.com/products/jean-pierre-blend",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Market & Bradley",
+        "coffee_url": "https://csrcoffee.com/products/market-bradley",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Michigan Cherry",
+        "coffee_url": "https://csrcoffee.com/products/michigan-cherry",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Miss B's Blueberry Muffin",
+        "coffee_url": "https://csrcoffee.com/products/miss-bs-blueberry-muffin",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Mocha Java",
+        "coffee_url": "https://csrcoffee.com/products/mocha-java",
+        "location": "",
+        "varietal": "Java",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Mocha Java Bold",
+        "coffee_url": "https://csrcoffee.com/products/mocha-java-bold",
+        "location": "",
+        "varietal": "Java",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Packet - Caramel Kiss",
+        "coffee_url": "https://csrcoffee.com/products/packet-caramel-kiss",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Packet - Cookie Doodle",
+        "coffee_url": "https://csrcoffee.com/products/packet-cookie-doodle",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Packet - French Vanilla",
+        "coffee_url": "https://csrcoffee.com/products/packet-french-vanilla",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Packet - Hazelnut Vanilla",
+        "coffee_url": "https://csrcoffee.com/products/packet-hazelnut-vanilla",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Packet - Jamaican Me Crazy",
+        "coffee_url": "https://csrcoffee.com/products/packet-jamaican-me-crazy",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Packet - Kahlua Caramel Creme",
+        "coffee_url": "https://csrcoffee.com/products/packet-kahlua-caramel-creme",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Packet - Sticky Bun",
+        "coffee_url": "https://csrcoffee.com/products/packet-sticky-bun",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Packet - Sunny Days",
+        "coffee_url": "https://csrcoffee.com/products/packet-sunny-days",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Rainforest Crunch",
+        "coffee_url": "https://csrcoffee.com/products/rainforest-crunch",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Salted Caramel Mocha",
+        "coffee_url": "https://csrcoffee.com/products/seasonal-salted-caramel-mocha",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Scandinavian Blend",
+        "coffee_url": "https://csrcoffee.com/products/scandinavian-blend",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Southern Pecan",
+        "coffee_url": "https://csrcoffee.com/products/southern-pecan",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Sticky Bun",
+        "coffee_url": "https://csrcoffee.com/products/sticky-bun",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Sunny Days",
+        "coffee_url": "https://csrcoffee.com/products/sunny-days",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Columbia Street Roastery",
+        "coffee": "Tip of the Andes",
+        "coffee_url": "https://csrcoffee.com/products/tip-of-the-andes",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Commonplace Coffee",
+        "coffee": "Finca La Joya (Ultra Special) • Honduras",
+        "coffee_url": "https://commonplacecoffee.com/products/finca-la-joya-honduras",
+        "location": "Honduras · Marcala, La Paz",
+        "varietal": "Icatu, Pink Bourbon",
+        "process": "Yeast-Inoculated Thermal Shock Natural"
+      },
+      {
+        "roaster": "Conscious Cup Coffee Roasters",
+        "coffee": "Colombia, Excelso",
+        "coffee_url": "https://consciouscup.com/products/colombia-excelso",
+        "location": "Colombia · Huila And Cauca",
+        "varietal": "",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Copan Trade LLC",
+        "coffee": "HONDURAS FINCA BETHEL ORGANIC RFA",
+        "coffee_url": "https://copantrade.com/products/honduras-finca-bethel",
+        "location": "Honduras · Marcala, La Paz",
+        "varietal": "Catuai",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Copan Trade LLC",
+        "coffee": "PANAMA SHB BOQUETE",
+        "coffee_url": "https://copantrade.com/products/panama-boquete-green-coffee",
+        "location": "Panama · Boquete",
+        "varietal": "Caturra, Typica",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Counter Culture",
+        "coffee": "Burera",
+        "coffee_url": "https://counterculturecoffee.com/products/burera",
+        "location": "Rwanda · Burera",
+        "varietal": "Bourbon Mayaguez 71, Jackson, Rab C15",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Craftsman Cliff Roasters",
+        "coffee": "One More Story DECAF",
+        "coffee_url": "https://craftsmancliffroasters.com/products/one-more-story-decaf-1",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Cultivar Coffee Bar & Roaster",
+        "coffee": "Ethiopia Gedeb Chelbessa",
+        "coffee_url": "https://www.cultivarcoffee.com/products/ethiopia-gedeb-chelbessa",
+        "location": "Ethiopia · Gedeb, Gedeo Zone, Yirgacheffe, Ethiopia",
+        "varietal": "Heirloom - Ethiopian Landrace",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Dawson Taylor Coffee Roasters",
+        "coffee": "Guatemala Dulce Fuego",
+        "coffee_url": "https://dawsontaylor.com/products/guatemala-dulce-fuego",
+        "location": "Guatemala · Medium-Light",
+        "varietal": "Bourbon",
+        "process": "Carbonic Maceration"
+      },
+      {
+        "roaster": "Domestique Coffee Roaster",
+        "coffee": "Pink Bourbon 8 oz Colombia",
+        "coffee_url": "https://www.domestiquecoffee.com/products/pink-bourbon-8-oz-colombia",
+        "location": "Colombia",
+        "varietal": "Pink Bourbon",
+        "process": ""
+      },
+      {
+        "roaster": "Driftaway Coffee",
+        "coffee": "Ethiopia Gesha Village Surma Natural Gesha 1931 Lot 26/139",
+        "coffee_url": "https://store.driftaway.coffee/products/ethiopia-gesha-village-surma-natural-gesha-1931",
+        "location": "Ethiopia · Bench Maji, West Omo, Ethiopia · Gesha Village, Surma Block",
+        "varietal": "Gesha",
+        "process": "Natural (Dried Whole In The Cherry On Raised Beds In The Sun)"
+      },
+      {
+        "roaster": "Drum Coffee Roasting",
+        "coffee": "Nicaragua Luis Alberto Balladarez Lot 14 - Catui Rojo",
+        "coffee_url": "https://drumcoffeeroasting.com/products/nicaragua-luis-alberto-balladarez-lot-14-catui-rojo",
+        "location": "Nicaragua · Mozonte, Nueva Segovia",
+        "varietal": "Catuai Rojo, Or Catimor, Pacamara",
+        "process": "Natural"
+      },
+      {
+        "roaster": "Drum Coffee Roasting",
+        "coffee": "Organic D.R. Congo Muungano Ferment Washed",
+        "coffee_url": "https://drumcoffeeroasting.com/products/organic-d-r-congo-muungano-natural-copy",
+        "location": "",
+        "varietal": "",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Drum Coffee Roasting",
+        "coffee": "Organic D.R. Congo Muungano Natural",
+        "coffee_url": "https://drumcoffeeroasting.com/products/organic-ethiopia-guji-dame-dabaye-copy",
+        "location": "",
+        "varietal": "",
+        "process": "Natural"
+      },
+      {
+        "roaster": "Elixr",
+        "coffee": "El Injerto Malawi Geisha, Guatemala",
+        "coffee_url": "https://elixrcoffee.com/products/el-injerto-geisha-reserve-8oz",
+        "location": "Guatemala · La Libertad, Huehuetenango Altitiude: 1500-2000 Meters · El Injerto",
+        "varietal": "Malawi Gesha",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Evermore Coffee Roasters",
+        "coffee": "Colombia Honey-Vanilla",
+        "coffee_url": "https://evermorecoffee.com/products/colombia-honey-vanilla",
+        "location": "Colombia · Tolima - Huila - Caldas",
+        "varietal": "Pink Bourbon",
+        "process": "Honey-Vanilla Co-Ferment"
+      },
+      {
+        "roaster": "Evermore Coffee Roasters",
+        "coffee": "Colombia Tropical Splash",
+        "coffee_url": "https://evermorecoffee.com/products/colombia-tropical-splash-coferment",
+        "location": "Colombia · Tolima - Huila - Caldas",
+        "varietal": "Pink Bourbon",
+        "process": "Coconut Co-Ferment"
+      },
+      {
+        "roaster": "Evermore Coffee Roasters",
+        "coffee": "Ethiopia Sidamo Durato Bombe",
+        "coffee_url": "https://evermorecoffee.com/products/ethiopia-sidamo-durato-bombe",
+        "location": "Ethiopia · Sidamo",
+        "varietal": "74110, 74112",
+        "process": "Natural"
+      },
+      {
+        "roaster": "Evermore Coffee Roasters",
+        "coffee": "Meraki Edition Ethiopia Sidamo Durato Bombe",
+        "coffee_url": "https://evermorecoffee.com/products/meraki-edition-ethiopia-sidamo-durato-bombe",
+        "location": "Ethiopia · Sidamo",
+        "varietal": "74110, 74112",
+        "process": "Natural"
+      },
+      {
+        "roaster": "Evermore Coffee Roasters",
+        "coffee": "Meraki-Edition Colombia Honey-Vanilla",
+        "coffee_url": "https://evermorecoffee.com/products/meraki-edition-colombia-honey-vanilla",
+        "location": "Colombia · Tolima - Huila - Caldas",
+        "varietal": "Pink Bourbon",
+        "process": "Honey-Vanilla Co-Ferment"
+      },
+      {
+        "roaster": "Ferris Coffee & Nut Co.",
+        "coffee": "Den Blend Dark Roast Collectible Tin",
+        "coffee_url": "https://ferriscoffee.com/products/the-detroit-lions-limited-edition-tin-2024",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Five Star Coffee Roasters LLC",
+        "coffee": "Bourbon Barrel Aged Blend",
+        "coffee_url": "https://5starcoffeeroasters.com/products/bourbon-barrel-aged-coffee-blend",
+        "location": "",
+        "varietal": "Bourbon",
+        "process": ""
+      },
+      {
+        "roaster": "Fresh Roasted Coffee",
+        "coffee": "Tartaglia Organic Italian Craft Espresso - Roasted Coffee",
+        "coffee_url": "https://www.freshroastedcoffee.com/products/tartaglia-organic-italian-craft-espresso-roasted-coffee",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Fresh Roasted Coffee",
+        "coffee": "Tibaldi Organic Italian Craft Espresso - Roasted Coffee",
+        "coffee_url": "https://www.freshroastedcoffee.com/products/tibaldi-organic-italian-craft-espresso-roasted-coffee",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Front Porch Cafe",
+        "coffee": "Jamaica Blue Mountain",
+        "coffee_url": "https://frontporchcafe.com/products/jamaica-blue-mountain",
+        "location": "Jamaica",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "George Howell",
+        "coffee": "Llaqta Pata, Peru",
+        "coffee_url": "https://georgehowellcoffee.com/products/llaqta-pata-peru",
+        "location": "Peru · Cusco · Llaqta Pata",
+        "varietal": "SL09",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Georgio's Coffee Roasters",
+        "coffee": "Sumatra Takengon Red Cherry",
+        "coffee_url": "https://georgioscoffee.com/products/sumatra-takengon-red-cherry",
+        "location": "Indonesia · Aceh · Jagong Mill",
+        "varietal": "Bourbon, Catimor, Typica",
+        "process": "Wet Hulled"
+      },
+      {
+        "roaster": "Go Get Em Tiger",
+        "coffee": "Awkward Unk",
+        "coffee_url": "https://gget.com/products/awkward-unk",
+        "location": "Go Get Em Tiger Skip To Content Your Cart Awkward Unk Awkward Unk",
+        "varietal": "",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Go Get Em Tiger",
+        "coffee": "Prism- Roasted At Origin",
+        "coffee_url": "https://gget.com/products/prism-roasted-at-origin",
+        "location": "",
+        "varietal": "",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Gracenote",
+        "coffee": "Honduras - Adelmo Lopez Herrera",
+        "coffee_url": "https://www.gracenotecoffee.com/products/honduras-jose-selver-barrera-single-estate-copy",
+        "location": "Honduras · Suyate San Marco, Ocotepeque",
+        "varietal": "Lempira, Parainema",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Gracenote",
+        "coffee": "Honduras - Adelmo Lopez Herrera - espresso",
+        "coffee_url": "https://www.gracenotecoffee.com/products/honduras-adelmo-lopez-herrera-espresso",
+        "location": "Honduras · Suyate San Marco, Ocotepeque",
+        "varietal": "Lempira, Parainema",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Greater Goods Coffee Roasting Co.",
+        "coffee": "Lộc Rừng - Vietnam",
+        "coffee_url": "https://greatergoodsroasting.com/products/loc-rung-vietnam-carbonic-maceration",
+        "location": "Vietnam · Đưng K’Nớ, Vietnam · Operation: Loc Rung",
+        "varietal": "Catimor",
+        "process": "Carbonic Maceration Washed"
+      },
+      {
+        "roaster": "Gryphon Cafe",
+        "coffee": "Colombia | Juicy Grape Cofermented Coffee",
+        "coffee_url": "https://www.gryphoncoffee.com/products/colombia-juicy-grape-cofermented-coffee",
+        "location": "Colombia · Regions: Huila, Tolima, Caldas",
+        "varietal": "Castillo, Caturra, Colombia",
+        "process": "Natural & Grape Co-Fermented"
+      },
+      {
+        "roaster": "Helm Coffee",
+        "coffee": "Ecuador Finca Cruz Loma Honey Sidra",
+        "coffee_url": "https://helmcoffeeroasters.com/products/ecuador-finca-cruz-loma-honey-sidra",
+        "location": "Ecuador · San José de Minas, Pichincha",
+        "varietal": "Sidra",
+        "process": "Honey"
+      },
+      {
+        "roaster": "Helm Coffee",
+        "coffee": "Panama Finca Deborah Aether Argon Macerated Washed Gesha",
+        "coffee_url": "https://helmcoffeeroasters.com/products/panama-finca-deborah-aether-argon-macerated-washed-gesha",
+        "location": "Panama · Volcán, Chiriquí",
+        "varietal": "Gesha",
+        "process": "Argon Macerated Washed"
+      },
+      {
+        "roaster": "Helm Coffee",
+        "coffee": "Panama Iris Estate Terroir Washed Gesha",
+        "coffee_url": "https://helmcoffeeroasters.com/products/panama-iris-estate-terroir-washed-gesha",
+        "location": "Panama · Volcán, Chiriquí",
+        "varietal": "Gesha",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Hunter Bay Coffee Roasters",
+        "coffee": "Mexico Chiapas",
+        "coffee_url": "https://www.hunterbay.com/products/mexico-chiapas-copy",
+        "location": "Mexico · Chiapas",
+        "varietal": "Bourbon, Catuai, Caturra",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Hydrangea",
+        "coffee": "[Rested] Gesha - Luna Bermudez - Finca El Paraiso",
+        "coffee_url": "https://hydrangea.coffee/products/rested-gesha-luna-bermudez-finca-el-paraiso",
+        "location": "Colombia · El Paraíso, Cauca",
+        "varietal": "Gesha",
+        "process": "Double Fermentation Thermal Shock"
+      },
+      {
+        "roaster": "Hydrangea",
+        "coffee": "[Rested] Gesha - Palomar Washed - Carmen",
+        "coffee_url": "https://hydrangea.coffee/products/rested-gesha-palomar-washed-carmen",
+        "location": "Panama · Volcan, Chiriqui",
+        "varietal": "Gesha",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Hydrangea",
+        "coffee": "[Rested] Gesha - Salma Bermudez - Finca El Paraiso",
+        "coffee_url": "https://hydrangea.coffee/products/rested-gesha-salma-bermudez-finca-el-paraiso",
+        "location": "Colombia · El Paraíso, Cauca",
+        "varietal": "Gesha",
+        "process": "Special Fermentation Washed"
+      },
+      {
+        "roaster": "Hydrangea",
+        "coffee": "[Rested] Maracaturra - Washed - Finca El Socorro",
+        "coffee_url": "https://hydrangea.coffee/products/rested-maracaturra-washed-finca-el-socorro-05-17",
+        "location": "Guatemala · Finca El Socorro, Palencia",
+        "varietal": "Maracaturra",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Hydrangea",
+        "coffee": "[Rested] SL28 - Cold Fermentation Washed \"Flower Touch\" - TNT Lab, Finca Feryen",
+        "coffee_url": "https://hydrangea.coffee/products/rested-sl28-cold-fermentation-washed-flower-touch-tnt-lab-finca-feryen",
+        "location": "Panama · Finca Feryen, Boquete, Chiriquí",
+        "varietal": "SL28",
+        "process": "Cold Fermentation Washed “Flower Touch”"
+      },
+      {
+        "roaster": "Hydrangea",
+        "coffee": "[Rested] SL28 - Natural - Ruru Estate",
+        "coffee_url": "https://hydrangea.coffee/products/rested-sl28-natural-ruru-estate",
+        "location": "China · Pu’Er, Yunnan",
+        "varietal": "SL28",
+        "process": "Natural"
+      },
+      {
+        "roaster": "Hydrangea",
+        "coffee": "Gesha - Washed \"Flower Machine\" - TNT Lab, Bambito Verde",
+        "coffee_url": "https://hydrangea.coffee/products/gesha-cold-fermentation-washed-flower-machine-tnt-lab-bambito-verde",
+        "location": "Panama · Finca Bambito Verde, Bambito, Tierras Altas, Chiriquí",
+        "varietal": "Gesha",
+        "process": "Cold Fermentation Washed With Cold Room Drying “Flower Machine”"
+      },
+      {
+        "roaster": "Ilse",
+        "coffee": "Ethiopia | Rumudamo",
+        "coffee_url": "https://ilsecoffee.com/products/ethiopia-rumudamo-1",
+        "location": "Ethiopia · Arbegona | Sidama",
+        "varietal": "Ethiopian Landrace",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Ilse",
+        "coffee": "Peru | Norma Quispe",
+        "coffee_url": "https://ilsecoffee.com/products/peru-norma-quispe",
+        "location": "Peru · Sandia | Puno",
+        "varietal": "Inka Gesha",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Infusion Coffee and Tea",
+        "coffee": "Ecuador Hacienda La Papaya 225g",
+        "coffee_url": "https://www.infusioncoffeetea.com/store/p/ecuador-agma6",
+        "location": "Ecuador · Saraguro, Loja",
+        "varietal": "Gesha, Sidra, Typica",
+        "process": "Natural Anaerobic"
+      },
+      {
+        "roaster": "Infusion Coffee and Tea",
+        "coffee": "Ecuador La Josefina Estate",
+        "coffee_url": "https://www.infusioncoffeetea.com/store/p/ecuador",
+        "location": "Ecuador · Nanegal, Pichincha",
+        "varietal": "Sidra",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Invader Coffee",
+        "coffee": "Bad Santa Coffee Blend",
+        "coffee_url": "https://www.invadercoffee.com/products/limited-edition-bad-santa-coffee-blend",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Invader Coffee",
+        "coffee": "Original Blend",
+        "coffee_url": "https://www.invadercoffee.com/products/invader-coffee",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Invader Coffee",
+        "coffee": "Whiskey Blend",
+        "coffee_url": "https://www.invadercoffee.com/products/invader-coffee-whiskey-blend",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Island Vintage Coffee",
+        "coffee": "Volcano Espresso Blend",
+        "coffee_url": "https://www.islandvintagecoffee.com/products/espresso",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Ithaca Coffee Co",
+        "coffee": "Espresso Martini Caramels",
+        "coffee_url": "https://www.ithacacoffee.com/products/espresso-martini-caramels",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Jimmy's Java",
+        "coffee": "Ethiopian Natural Limu-Nigusse Lema Light Roast",
+        "coffee_url": "https://jimmysjava.com/products/ethiopian-limu-light-roast",
+        "location": "Ethiopia · Limu",
+        "varietal": "Ethiopian Heirloom",
+        "process": "Natural"
+      },
+      {
+        "roaster": "Joe",
+        "coffee": "Colombia La Familia Guarnizo",
+        "coffee_url": "https://joecoffeecompany.com/products/colombia-la-familia-guarnizo-1",
+        "location": "Colombia · Huila",
+        "varietal": "Caturra, Colombia",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Joe",
+        "coffee": "Lunar Carrying Case",
+        "coffee_url": "https://joecoffeecompany.com/products/lunar-carrying-case",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Kafiex Roasters",
+        "coffee": "Guatemala – El Aceituno Anacafé 14 Natural",
+        "coffee_url": "https://www.kafiex.com/products/guatemala-el-aceituno-anacafe-14-natural",
+        "location": "Guatemala",
+        "varietal": "",
+        "process": "Natural"
+      },
+      {
+        "roaster": "Kau Coffee Mill",
+        "coffee": "Butter Rum Glazed Macadamia Nuts",
+        "coffee_url": "https://kaucoffeemill.com/products/butter-rum-glazed-macadamia-nuts",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Kau Coffee Mill",
+        "coffee": "Coconut Glazed Macadamia Nuts",
+        "coffee_url": "https://kaucoffeemill.com/products/coconut-glazed-macadamia-nuts",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Kau Coffee Mill",
+        "coffee": "Lightly Salted Macadamia Nuts",
+        "coffee_url": "https://kaucoffeemill.com/products/lightly-salted",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Kinetic Koffee Co",
+        "coffee": "2026 Holiday Roast Limited Edition",
+        "coffee_url": "https://www.kinetic-koffee.com/products/2025-holiday-roast-limited-edition",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Klekolo World Coffee",
+        "coffee": "Coconut Coffee",
+        "coffee_url": "https://klekoloworldcoffee.com/buy-coffee/coconut-coffee/",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Kuma",
+        "coffee": "Decaf Ethiopia Danche *New*",
+        "coffee_url": "https://www.kumacoffee.com/products/decaf-ethiopia-danche-new",
+        "location": "Ethiopia · Gedeo Zone",
+        "varietal": "",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Kuma",
+        "coffee": "Ethiopia Chelchele Supernatural",
+        "coffee_url": "https://www.kumacoffee.com/products/ethiopia-chelchele-supernatural",
+        "location": "Ethiopia · Yirgacheffe",
+        "varietal": "Heirloom",
+        "process": ""
+      },
+      {
+        "roaster": "Leelanau Coffee Roasting Company",
+        "coffee": "Holiday Blend",
+        "coffee_url": "https://www.leelanaucoffee.com/products/holiday-blend",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Leelanau Coffee Roasting Company",
+        "coffee": "Nutcracker Sweet",
+        "coffee_url": "https://www.leelanaucoffee.com/products/nutcracker-sweet",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Lexington Coffee Roasting Co",
+        "coffee": "COSTA RICA LAS LAJAS CALLE LILES",
+        "coffee_url": "https://roadmapcoffeeworks.com/products/costa-rica-las-lajas-calle-liles",
+        "location": "Costa Rica · Sabanilla de Alajuela, Central Valley · Calle Liles, Las Lajas Micromill",
+        "varietal": "San Isidro",
+        "process": ""
+      },
+      {
+        "roaster": "Little Amps",
+        "coffee": "Emiliano Lame Golondrino",
+        "coffee_url": "https://littleampscoffee.com/products/emiliano-lame-golondrino",
+        "location": "Colombia · La Plata, Huila · El Holguín",
+        "varietal": "Gesha",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Little Goat Coffee Roasting Co.",
+        "coffee": "Peru",
+        "coffee_url": "https://www.littlegoatcoffeeroasting.com/shop/peruu",
+        "location": "Peru · Cajamarca",
+        "varietal": "Bourbon, Catimor, Ccaturra, Pache, Typica",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Little Wolf",
+        "coffee": "Kathima AB",
+        "coffee_url": "https://littlewolf.coffee/products/kathima-ab",
+        "location": "Kenya · Embu · Co-Op: Kathima",
+        "varietal": "Ruiru 11, SL28, SL34",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Little Wolf",
+        "coffee": "La Coipa",
+        "coffee_url": "https://littlewolf.coffee/products/la-copia",
+        "location": "Peru · Cajamarca · Co-Op: La Coipa",
+        "varietal": "Bourbon, Caturra, Tabi",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Little Wolf",
+        "coffee": "La Pradera",
+        "coffee_url": "https://littlewolf.coffee/products/la-pradera-chiroso",
+        "location": "Colombia · Huila · Co-Op: La Pradera",
+        "varietal": "Pink Bourbon",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Luminous",
+        "coffee": "Colombia Aged Rum Barrel Washed",
+        "coffee_url": "https://www.loveluminous.coffee/products/colombia-aged-rum-barrel-washed",
+        "location": "Colombia · Hulia",
+        "varietal": "Bourbon",
+        "process": "Aged Rum Barrel Washed"
+      },
+      {
+        "roaster": "Luminous",
+        "coffee": "Colombia Bourbon Whiskey Barrel",
+        "coffee_url": "https://www.loveluminous.coffee/products/colombia-bourbon-whiskey-barrel",
+        "location": "Colombia · Hulia",
+        "varietal": "Bourbon",
+        "process": "Whiskey Barrel Washed"
+      },
+      {
+        "roaster": "Luminous",
+        "coffee": "Colombia Gesha Nitro Washed Co-Ferment",
+        "coffee_url": "https://www.loveluminous.coffee/products/colombia-gesha-nitro-washed-co-ferment",
+        "location": "Colombia · Santa Rosa de Cabal Risaralda",
+        "varietal": "Gesha",
+        "process": "Nitro Washed We Label It Coferement"
+      },
+      {
+        "roaster": "Luminous",
+        "coffee": "Colombia Natural Pink Champagne Pink Bourbon Co-Ferment",
+        "coffee_url": "https://www.loveluminous.coffee/products/colombia-natural-pink-champagne-pink-bourbon",
+        "location": "Colombia · Hulia",
+        "varietal": "Pink Bourbon",
+        "process": "Pink Champagne Natural"
+      },
+      {
+        "roaster": "Luminous",
+        "coffee": "Colombia Pink Bourbon Peach Honey Co-ferment",
+        "coffee_url": "https://www.loveluminous.coffee/products/colombia-pink-bourbon-peach-honey-co-ferment",
+        "location": "Colombia · Hulia",
+        "varietal": "Pink Bourbon",
+        "process": "Peach Honey Co-Ferment"
+      },
+      {
+        "roaster": "Luminous",
+        "coffee": "Colombia Sidra Bourbon Washed Sakura Co-Ferment",
+        "coffee_url": "https://www.loveluminous.coffee/products/colombia-sidra-bourbon-washed-sakura-co-ferment",
+        "location": "Colombia · Hulia",
+        "varietal": "Sidra Bourbon",
+        "process": "Washed Sakura Co-Ferment"
+      },
+      {
+        "roaster": "Luminous",
+        "coffee": "RWANDA RED BOURBON DUAL TEMP NATURAL LOT 2",
+        "coffee_url": "https://www.loveluminous.coffee/products/rwanda-red-bourbon-dual-temp-natural-lot-2",
+        "location": "Rwanda · Nyamasheke, Kamageri, Rwanda",
+        "varietal": "Red Bourbon",
+        "process": "Natural Dual Temp"
+      },
+      {
+        "roaster": "Marigold Coffee",
+        "coffee": "Zema Natural",
+        "coffee_url": "https://marigoldcoffee.com/products/zema-natural",
+        "location": "Ethiopia · Keffa, Ethiopia",
+        "varietal": "",
+        "process": "Natural"
+      },
+      {
+        "roaster": "Metropolis Coffee Company",
+        "coffee": "Colombia Los Rosales",
+        "coffee_url": "https://shop.metropoliscoffee.com/products/colombia-los-rosales",
+        "location": "Colombia",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Mill Creek Coffee Co",
+        "coffee": "Funky Monkey (Fractional Pacs)",
+        "coffee_url": "https://millcreekcoffeeco.com/products/funky-monkeyfracs",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Minmax",
+        "coffee": "(omni light) Habtamu Fikadu, Danche - Washed - 74110, 71458 - 200g (7.05oz) - Roasted 12/16/2026",
+        "coffee_url": "https://minmaxcoffee.com/products/habtamu-fikadu-danche-washed-200g-roasted-12-16-2026",
+        "location": "Ethiopia · Guji",
+        "varietal": "74110",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Minmax",
+        "coffee": "Anamorphic Coffee - Bnivaans AA – 250g (8.81oz) - Roasted 11/30/2026",
+        "coffee_url": "https://minmaxcoffee.com/products/anamorphic-bnivaans-aa-250g",
+        "location": "Kenya · Ndarugo Ward, Kiambu (Gatundu South) · Bnivaans Estate",
+        "varietal": "Batian, Ruiru 11, SL28, SL34",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Minmax",
+        "coffee": "Anamorphic Coffee - La Betania – 200g (7.05oz) - Roasted 11/30/2026",
+        "coffee_url": "https://minmaxcoffee.com/products/anamorphic-la-betania-200g",
+        "location": "Colombia · El Silencio, Palestina, Huila · Betania",
+        "varietal": "Pink Bourbon",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Minmax",
+        "coffee": "Basha Bekele, Badigalo - Natural - 200g (7.05oz) - Roasted 12/16/2026",
+        "coffee_url": "https://minmaxcoffee.com/products/basha-bekele-badigalo-natural-g1-lot04523-200g-7-05oz-roasted-12-16-2026",
+        "location": "Ethiopia · Badigalo, Bensa, Sidama",
+        "varietal": "74158",
+        "process": "Natural"
+      },
+      {
+        "roaster": "Minmax",
+        "coffee": "Habtamu Fikadu, Chelbesa - Washed - 74110, 71458 - 200g (7.05oz) - Roasted 12/16/2026",
+        "coffee_url": "https://minmaxcoffee.com/products/habtamu-fikadu-chelbesa-washed-74110-71458-200g-7-05oz-roasted-12-16-2026",
+        "location": "Ethiopia · Guji · Producer: Habtamu Fikadu",
+        "varietal": "74110",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Minmax",
+        "coffee": "Hacienda La Esmeralda - Geisha Honey, Buena Vista 4HC - 50g (1.76oz) - Roasted 12/16/2026",
+        "coffee_url": "https://minmaxcoffee.com/products/esmeralda-vista-4hc-50g-1-76oz-roasted-12-16-2026",
+        "location": "Panama · Chiriquí",
+        "varietal": "Gesha",
+        "process": "Honey + Climate Control Drying"
+      },
+      {
+        "roaster": "Minmax",
+        "coffee": "Jorge Rojas - Washed Gesha Lot 6 - 200g (7.05oz) - Roasted 12/16/2026",
+        "coffee_url": "https://minmaxcoffee.com/products/jorge-rojas-washed-gesha-lot-6-200g-7-05oz-roasted-12-16-2026",
+        "location": "Colombia · Planadas, Tolima, Altura: 1,850 Masl Farmsize: 7 Ha Lotsize: 2 Ha · La Roca State",
+        "varietal": "Gesha",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Minmax",
+        "coffee": "Kamwangi AA - Washed - Batian, Ruiru 11, SL28, SL34 - 200g (7.05oz) - Roasted 12/02/2026",
+        "coffee_url": "https://minmaxcoffee.com/products/kamwangi-aa-washed-batian-ruiru-11-sl28-sl34-200g-7-05oz-roasted-12-02-2026",
+        "location": "Kenya · Gichugu, Kirinyaga · Producer: Kamwangi",
+        "varietal": "Batian, Ruiru 11, SL28, SL34",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Mirra Coffee",
+        "coffee": "Colombia Inza Community",
+        "coffee_url": "https://mirracoffee.com/products/colombia-inza-community-copy",
+        "location": "Colombia",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Mirra Coffee",
+        "coffee": "Colombia Inza Community",
+        "coffee_url": "https://mirracoffee.com/products/colombia-inza-community",
+        "location": "Colombia",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Mirra Coffee",
+        "coffee": "Panama Ivan & Priscilla Gonzalez - Red Bourbon",
+        "coffee_url": "https://mirracoffee.com/products/panama-ivan-priscilla-gonzalez-red-bourbon-copy",
+        "location": "Panama",
+        "varietal": "Red Bourbon",
+        "process": ""
+      },
+      {
+        "roaster": "Mirra Coffee",
+        "coffee": "Panama Ivan & Priscilla Gonzalez - Red Bourbon",
+        "coffee_url": "https://mirracoffee.com/products/panama-ivan-priscilla-gonzalez-red-bourbon",
+        "location": "Panama",
+        "varietal": "Red Bourbon",
+        "process": ""
+      },
+      {
+        "roaster": "Monta",
+        "coffee": "Monta x Kinda Secret Coffee Club",
+        "coffee_url": "https://montacoffeeco.com/products/monta-x-kinda-secret-coffee-club",
+        "location": "Ecuador · Loja",
+        "varietal": "Gesha",
+        "process": "Light Anaerobic Washed"
+      },
+      {
+        "roaster": "Mukilteo Coffee Roasters",
+        "coffee": "Oak & Ember - Whiskey Infused Coffee",
+        "coffee_url": "https://www.mukilteocoffee.com/products/oak-ember-whiskey-infused-coffee",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "New England Coffee",
+        "coffee": "Candy Cane Bark",
+        "coffee_url": "https://www.newenglandcoffee.com/product/candy-cane-bark/",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Oblique Coffee Roasters",
+        "coffee": "Guatemala Asobagri Cafe Femenino",
+        "coffee_url": "https://obliquecoffeeroasters.com/product/guatemala-asobagri/",
+        "location": "Guatemala",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Octave Coffee Co",
+        "coffee": "Octave \"Choro\" Roast, Single-Origin Brazilian (Dark Roast)",
+        "coffee_url": "https://octavecoffee.com/products/choro-brazilian-coffee",
+        "location": "Brazil",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Olympia Coffee Roasting Co. - Capitol Boulevard",
+        "coffee": "Ethiopia Rumadamo Anaerobic Natural",
+        "coffee_url": "https://www.olympiacoffee.com/products/ethiopia-rumadamo-anaerobic-natural",
+        "location": "Ethiopia",
+        "varietal": "",
+        "process": "Anaerobic Natural"
+      },
+      {
+        "roaster": "One Line Coffee",
+        "coffee": "Single Origin Espresso-Ethiopia Bekele Kechara",
+        "coffee_url": "https://www.onelinecoffee.com/products/single-origin-espresso-ethiopia-bekele-kechara",
+        "location": "Ethiopia · Sidamo District (Woreda): Bensa",
+        "varietal": "74158",
+        "process": "Natural. Dried On Raised Beds For 16-22 Days"
+      },
+      {
+        "roaster": "Onyx",
+        "coffee": "Guatemala La Soledad Gesha",
+        "coffee_url": "https://onyxcoffeelab.com/products/guatemala-la-soledad-gesha",
+        "location": "Guatemala",
+        "varietal": "Gesha",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Orlando Coffee Roasters Inc.",
+        "coffee": "Organic Papua New Guinea Eastern Highlands",
+        "coffee_url": "https://www.orlandocoffeeroasters.com/products/organic-papua-new-guinea-eastern-highlands",
+        "location": "Papua New Guinea",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Ozo Coffee Co",
+        "coffee": "Colombia Finca Las Flores Gesha",
+        "coffee_url": "https://www.ozocoffee.com/products/colombia-finca-las-flores-gesha",
+        "location": "Colombia · Acevedo, Huila",
+        "varietal": "Gesha",
+        "process": ""
+      },
+      {
+        "roaster": "Pair Cupworks",
+        "coffee": "Decaffeinated Wash-Processed Coffee Beans from Mexico",
+        "coffee_url": "https://paircupworks.com/products/decaffeinated-wash-processed-coffee-beans-from-mexico",
+        "location": "Mexico · Veracruz",
+        "varietal": "Bourbon, Caturra, Typica",
+        "process": "Wash-Processed"
+      },
+      {
+        "roaster": "Pammel Park Coffee",
+        "coffee": "LIMITED RELEASE: Bolivia – La Paz",
+        "coffee_url": "https://pammelparkcoffee.com/product/limited-release-coffee-bolivia-la-paz-fresh-coffee-locally-roasted/",
+        "location": "Bolivia · Apolo, La Paz",
+        "varietal": "Red Catuai, Typica",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Paradise Coffee Roasters",
+        "coffee": "Kaʻū Geisha Anaerobic Natural — Miranda Farms",
+        "coffee_url": "https://paradiseroasters.com/products/ka-u-geisha-anaerobic-natural-miranda-farms",
+        "location": "KaʻŪ, HawaiʻI Island · Miranda Farms",
+        "varietal": "Gesha",
+        "process": "Anaerobic Natural"
+      },
+      {
+        "roaster": "Parisi Artisan Coffee Roasting Facility",
+        "coffee": "Nicaragua Natural - Los Pinos Estate",
+        "coffee_url": "https://parisicoffee.com/products/nicaragua-natural-los-pinos-estate-1",
+        "location": "Nicaragua",
+        "varietal": "",
+        "process": "Natural"
+      },
+      {
+        "roaster": "Partners",
+        "coffee": "Colombia - Yudi Carvajal",
+        "coffee_url": "https://www.partnerscoffee.com/products/colombia-yudi-carvajal",
+        "location": "Colombia · Santa María, Huila",
+        "varietal": "Pink Bourbon",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Path Coffee Roasters",
+        "coffee": "Coconut / Medium Roast Flavored Coffee",
+        "coffee_url": "https://pathcoffees.com/product/coconut-medium-roast-flavored-coffee/",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Path Coffee Roasters",
+        "coffee": "Hazelnut / Medium Roast Flavored Coffee",
+        "coffee_url": "https://pathcoffees.com/product/hazelnut-medium-roast-flavored-coffee/",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Path Coffee Roasters",
+        "coffee": "Salted Caramel / Medium Roast Flavored Coffee",
+        "coffee_url": "https://pathcoffees.com/product/salted-caramel-flavored-coffee/",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Path Coffee Roasters",
+        "coffee": "Vanilla Bean / Medium Roast Flavored Coffee",
+        "coffee_url": "https://pathcoffees.com/product/vanilla-bean-medium-roast-flavored-coffee/",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Perc",
+        "coffee": "Colombia El Vergel Adv Natural",
+        "coffee_url": "https://perccoffee.com/products/colombia-el-vergel-adv-natural",
+        "location": "Colombia · Fresno, Tolima",
+        "varietal": "Pink Bourbon",
+        "process": "Adv Natural"
+      },
+      {
+        "roaster": "Porch Culture Coffee Roasters",
+        "coffee": "Ethiopia Hirut Shallo Natural",
+        "coffee_url": "https://pc.coffee/product/ethiopia-hirut-shallo-natural/",
+        "location": "Ethiopia",
+        "varietal": "Heirloom. 74112. 74148",
+        "process": "Minimal Intervention Natural"
+      },
+      {
+        "roaster": "Porch Culture Coffee Roasters",
+        "coffee": "Sumatra Kampung Kenawat Inoculated Anaerobic Washed",
+        "coffee_url": "https://pc.coffee/product/sumatra-kampung-kenawat-inoculated-anaerobic-washed/",
+        "location": "",
+        "varietal": "Abyssinia, Catimor, Tim Tim, Typica",
+        "process": "Yeast Inoculated Anaerobic Washed"
+      },
+      {
+        "roaster": "Presta Coffee Roasters",
+        "coffee": "El Salvador, Angelino Landaverde, Finca El Cedro - Gesha Natural",
+        "coffee_url": "https://prestacoffee.com/products/el-salvador-angelino-landaverde-finca-el-cedro-gesha-natural",
+        "location": "El Salvador · El Cedro",
+        "varietal": "Gesha",
+        "process": "Natural"
+      },
+      {
+        "roaster": "Presta Coffee Roasters",
+        "coffee": "Panama - Finca Los Pozos, Creativa Coffee District, Anaerobic Natural Geisha  (cold-fermentation)",
+        "coffee_url": "https://prestacoffee.com/products/panama-finca-los-pozos-creativa-coffee-district-anaerobic-natural-geisha-cold-fermentation",
+        "location": "Panama · Tierras Atlas / Chiriquí · Los Pozos Processed At: Creativa Coffee District",
+        "varietal": "Gesha",
+        "process": "Extended Anaerobic Natural At Controlled Temperatures"
+      },
+      {
+        "roaster": "Presta Coffee Roasters",
+        "coffee": "Panama - Flying Pumas, Hummingbird 20.1, Geisha, Anaerobic Natural",
+        "coffee_url": "https://prestacoffee.com/products/panama-flying-pumas-hummingbird-20-1-geisha-anaerobic-natural",
+        "location": "Panama · Volcan / Chiriquí · Flying Pumas",
+        "varietal": "Gesha",
+        "process": "Anaerobic Natural"
+      },
+      {
+        "roaster": "Prodigal",
+        "coffee": "Finca La Roca V",
+        "coffee_url": "https://getprodigal.com/products/finca-la-roca-v",
+        "location": "Colombia · Huila, Colombia",
+        "varietal": "Gesha",
+        "process": "White Honey"
+      },
+      {
+        "roaster": "Prodigal",
+        "coffee": "Gesha Harmony",
+        "coffee_url": "https://getprodigal.com/products/gesha-harmony",
+        "location": "Colombia · Huila, Colombia",
+        "varietal": "Gesha",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Prodigal",
+        "coffee": "O Night Divine - Holiday Blend",
+        "coffee_url": "https://getprodigal.com/products/o-night-divine",
+        "location": "Colombia, Ethiopia · Ethiopia & Colombia",
+        "varietal": "Caturra, Heirloom, Pink Bourbon",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Promethium Coffee",
+        "coffee": "Mystery Coffees: Black Friday Fun",
+        "coffee_url": "https://promethiumcoffee.com/products/tea-time-at-7-white-honey-gesha",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Proud Mary",
+        "coffee": "LIMITED | GEISHA SALAD | PANAMA & HONDURAS | GEISHA BLEND",
+        "coffee_url": "https://proudmarycoffee.com/products/limited-geisha-salad-panama-honduras-geisha-blend",
+        "location": "Honduras, Panama",
+        "varietal": "Gesha",
+        "process": "Natural & Washed"
+      },
+      {
+        "roaster": "Queen City Collective Coffee",
+        "coffee": "Allan Campos - Anaerobic Milenio // Costa Rica",
+        "coffee_url": "https://queencitycollectivecoffee.com/products/allan-campos-anaerobic-milenio-costa-rica",
+        "location": "Costa Rica",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Queen City Collective Coffee",
+        "coffee": "El Cola Roja // Costa Rica",
+        "coffee_url": "https://queencitycollectivecoffee.com/products/el-cola-roja-costa-rica",
+        "location": "Costa Rica",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Queen City Collective Coffee",
+        "coffee": "Las Moritas ~ Pacamara // Guatemala",
+        "coffee_url": "https://queencitycollectivecoffee.com/products/las-moritas-pacamara-guatemala",
+        "location": "Guatemala",
+        "varietal": "Pacamara",
+        "process": ""
+      },
+      {
+        "roaster": "Quills Coffee",
+        "coffee": "Microlot | Gesha Auction Lot #1",
+        "coffee_url": "https://quillscoffee.com/products/microlot-gesha-auction-lot",
+        "location": "Colombia · Ortega",
+        "varietal": "Gesha",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Quills Coffee",
+        "coffee": "Microlot | Noble Geisha | Damarli Estate",
+        "coffee_url": "https://quillscoffee.com/products/microlot-noble-geisha",
+        "location": "Panama · Boquete",
+        "varietal": "Panama Gesha",
+        "process": ""
+      },
+      {
+        "roaster": "Ragamuffin Coffee Roasters",
+        "coffee": "BT Wedge Espresso Preparation Distribution Tool",
+        "coffee_url": "https://ragamuffinroasters.com/products/bt-wedge-espresso-preparation-distribution-tool",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Ramble Coffee",
+        "coffee": "Espresso Blend | Brazil Natural",
+        "coffee_url": "https://ramble.coffee/products/espresso-blend-brazil-natural",
+        "location": "Brazil · Eagle Mogiana",
+        "varietal": "",
+        "process": "Natural"
+      },
+      {
+        "roaster": "Reading Coffee Roasters",
+        "coffee": "Coffee Samples | 2 oz",
+        "coffee_url": "https://www.readingcoffee.com/products/coffee-samples-2-oz",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Reading Coffee Roasters",
+        "coffee": "Decaf Blends & Single Origins",
+        "coffee_url": "https://www.readingcoffee.com/products/decaf-blends-single-origins",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Reading Coffee Roasters",
+        "coffee": "Decaf Coffee Samples | 2 oz",
+        "coffee_url": "https://www.readingcoffee.com/products/decaf-coffee-samples-2-oz",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Reading Coffee Roasters",
+        "coffee": "Decaf Flavored Coffee",
+        "coffee_url": "https://www.readingcoffee.com/products/decaf-flavored-coffee",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Reading Coffee Roasters",
+        "coffee": "Decaf Jamaican Me Crazy Flavored Coffee",
+        "coffee_url": "https://www.readingcoffee.com/products/decaf-jamaican-me-crazy",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Reading Coffee Roasters",
+        "coffee": "Decaf Jazzy Java Flavored Coffee",
+        "coffee_url": "https://www.readingcoffee.com/products/decaf-jazzy-java",
+        "location": "",
+        "varietal": "Java",
+        "process": ""
+      },
+      {
+        "roaster": "Reading Coffee Roasters",
+        "coffee": "Special Order Flavored Coffee",
+        "coffee_url": "https://www.readingcoffee.com/products/special-order-flavored-coffee",
+        "location": "South America Central America",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "ReAnimator",
+        "coffee": "Peru Alto Pabellón",
+        "coffee_url": "https://www.reanimatorcoffee.com/products/peru-alto-pabellon",
+        "location": "Peru · Cusco",
+        "varietal": "Bourbon, Typica",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Regalia",
+        "coffee": "Alo Chilaka Village",
+        "coffee_url": "https://regaliacoffee.com/products/alo-chilaka-village",
+        "location": "Ethiopia · Bensa < Sidama < Ethiopia",
+        "varietal": "74158",
+        "process": "Natural, Anaerobic Fermentation"
+      },
+      {
+        "roaster": "Regalia",
+        "coffee": "Flor Celestial",
+        "coffee_url": "https://regaliacoffee.com/products/filter-template-copy",
+        "location": "Colombia · Las Toldas < La Argentina < Huila, Colombia",
+        "varietal": "Gesha",
+        "process": ""
+      },
+      {
+        "roaster": "Roastery of Cave Creek",
+        "coffee": "Organic Espresso",
+        "coffee_url": "https://www.roc2.coffee/products/organic-world-cup-espresso",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "RoosRoast Coffee",
+        "coffee": "Ethiopia Natural Anaerobic GERA",
+        "coffee_url": "https://www.roosroast.com/products/ethiopia-habtamu-fikadu-chelbesa-copy-1",
+        "location": "Ethiopia",
+        "varietal": "",
+        "process": "Natural Anaerobic"
+      },
+      {
+        "roaster": "Rothrock Coffee",
+        "coffee": "Downshift Decaf EA Sugarcane",
+        "coffee_url": "https://rothrockcoffee.com/products/downshift-decaf-ea-sugarcane",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Royal Coffee",
+        "coffee": "Class: Introduction to Coffee",
+        "coffee_url": "https://royalcoffee.com/products/class-introduction-to-coffee-2027-02-27",
+        "location": "The Crown, Oakland 2523 Broadway, Oakland",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Royal Coffee",
+        "coffee": "Class: Introduction to Coffee",
+        "coffee_url": "https://royalcoffee.com/products/class-introduction-to-coffee-2027-03-27",
+        "location": "The Crown, Oakland 2523 Broadway, Oakland",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Royal Coffee",
+        "coffee": "Class: Taste Coffees like a Professional",
+        "coffee_url": "https://royalcoffee.com/products/class-taste-coffees-like-a-professional-2027-02-13",
+        "location": "The Crown, Oakland 2523 Broadway, Oakland",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Royal Coffee",
+        "coffee": "Class: Taste Coffees like a Professional",
+        "coffee_url": "https://royalcoffee.com/products/class-taste-coffees-like-a-professional-2027-03-20",
+        "location": "The Crown, Oakland 2523 Broadway, Oakland",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Royal Coffee",
+        "coffee": "Class: Taste Coffees like a Professional",
+        "coffee_url": "https://royalcoffee.com/products/class-taste-coffees-like-a-professional-2027-04-17",
+        "location": "The Crown, Oakland 2523 Broadway, Oakland",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Royal Coffee",
+        "coffee": "Colombia Excelso EP - 43203 - March 2027 Shipment - DUPUYHOU",
+        "coffee_url": "https://royalcoffee.com/products/43203",
+        "location": "Colombia",
+        "varietal": "",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Royal Coffee",
+        "coffee": "Colombia Excelso EP - 43204 - March 2027 Shipment - RCWHSE",
+        "coffee_url": "https://royalcoffee.com/products/43204",
+        "location": "Colombia",
+        "varietal": "",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Royal Coffee",
+        "coffee": "Colombia Excelso EP - 43205 - March 2027 Shipment - RCWHSE",
+        "coffee_url": "https://royalcoffee.com/products/43205",
+        "location": "Colombia",
+        "varietal": "",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Royal Coffee",
+        "coffee": "Colombia Excelso EP - 43206 - April 2027 Shipment - RCWHSE",
+        "coffee_url": "https://royalcoffee.com/products/43206",
+        "location": "Colombia",
+        "varietal": "",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Royal Coffee",
+        "coffee": "Colombia Excelso EP - 43207 - April 2027 Shipment - RCWHSE",
+        "coffee_url": "https://royalcoffee.com/products/43207",
+        "location": "Colombia",
+        "varietal": "",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Royal Coffee",
+        "coffee": "Colombia Excelso EP - 43208 - May 2027 Shipment - COMIDWEST",
+        "coffee_url": "https://royalcoffee.com/products/43208",
+        "location": "Colombia",
+        "varietal": "",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Royal Coffee",
+        "coffee": "Colombia Excelso EP - 43209 - May 2027 Shipment - SEAFORTH",
+        "coffee_url": "https://royalcoffee.com/products/43209",
+        "location": "Colombia",
+        "varietal": "",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Royal Coffee",
+        "coffee": "Colombia Excelso EP - 43210 - May 2027 Shipment - COSEATAC",
+        "coffee_url": "https://royalcoffee.com/products/43210",
+        "location": "Colombia",
+        "varietal": "",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Royal Coffee",
+        "coffee": "Colombia Excelso EP - 43211 - May 2027 Shipment - RCWHSE",
+        "coffee_url": "https://royalcoffee.com/products/43211",
+        "location": "Colombia",
+        "varietal": "",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Royal Coffee",
+        "coffee": "Colombia Excelso EP - 43212 - May 2027 Shipment - RCWHSE",
+        "coffee_url": "https://royalcoffee.com/products/43212",
+        "location": "Colombia",
+        "varietal": "",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Royal Coffee",
+        "coffee": "COLOMBIA ORGANIC SMITHSONIAN BIRD FRIENDLY SIERRA NEVADA LA CABANA - 43139 - Ecotact Bags - January 2027 Shipment - RCWHSE",
+        "coffee_url": "https://royalcoffee.com/products/43139",
+        "location": "Colombia · Village Near The Vereda San Pedro In The Municipality Of Magdalena, Colombia",
+        "varietal": "Castillo, Caturra, Typica",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Royal Coffee",
+        "coffee": "Colombia Supremo 17/18 - 41125 - 70.1 kg Bags - SPOT RCWHSE",
+        "coffee_url": "https://royalcoffee.com/products/41125",
+        "location": "Colombia",
+        "varietal": "Castillo, Caturra, Colombia, Typica",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Royal Coffee",
+        "coffee": "Decaf Colombia Royal Select Swiss Water Process - 42053 - SEAFORTH",
+        "coffee_url": "https://royalcoffee.com/products/42053-1",
+        "location": "Colombia",
+        "varietal": "Castillo, Caturra, Colombia, Typica",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Royal Coffee",
+        "coffee": "DECAF KOMODO ORGANIC ROYAL SELECT SWISS WATER PROCESS - 43021-1 - February 2027 Delivery - RCWHSE",
+        "coffee_url": "https://royalcoffee.com/products/43021-1",
+        "location": "Varios Origins",
+        "varietal": "",
+        "process": "Natural | Washed | Wet Hulled"
+      },
+      {
+        "roaster": "Royal Coffee",
+        "coffee": "DECAF PERU FT-FLO ORGANIC NORTE ROYAL SELECT SWISS WATER PROCESS - 41459-1 - ETA: Jan 04, 2027 - RCWHSE",
+        "coffee_url": "https://royalcoffee.com/products/41459-1",
+        "location": "Peru · Cajamarca, Peru",
+        "varietal": "Bourbon, Catimor, Catuai, Caturra, Pache",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Royal Mile",
+        "coffee": "Colombia Strawberry Fruit Fermentation",
+        "coffee_url": "https://royalmilecoffee.com/products/untitled-sep12_07-17",
+        "location": "Colombia",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Royal Mile",
+        "coffee": "Ethiopia Anaerobic Natural Welisho",
+        "coffee_url": "https://royalmilecoffee.com/products/ethiopia-anaerobic-natural-welisho",
+        "location": "Ethiopia",
+        "varietal": "",
+        "process": "Anaerobic Natural"
+      },
+      {
+        "roaster": "Royal Mile",
+        "coffee": "Ethiopia Natural Buku Abel",
+        "coffee_url": "https://royalmilecoffee.com/products/ethiopia-natural-buku-abel",
+        "location": "Ethiopia",
+        "varietal": "",
+        "process": "Natural"
+      },
+      {
+        "roaster": "Royal Mile",
+        "coffee": "Guatemala Jojamart Natural",
+        "coffee_url": "https://royalmilecoffee.com/products/guatemala-jojamart-natural",
+        "location": "Guatemala",
+        "varietal": "",
+        "process": "Natural"
+      },
+      {
+        "roaster": "Royal Mile",
+        "coffee": "Nicaragua Los Medios Maracaturra",
+        "coffee_url": "https://royalmilecoffee.com/products/nicaragua-los-medios-maracaturra",
+        "location": "Nicaragua",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Royal Mile",
+        "coffee": "Trust The Process",
+        "coffee_url": "https://royalmilecoffee.com/products/three-point-jawn",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Ruby",
+        "coffee": "Costa Rica Don Joel Kenia",
+        "coffee_url": "https://rubycoffeeroasters.com/products/costa-rica-don-joel-kenia",
+        "location": "Costa Rica",
+        "varietal": "",
+        "process": "Honey"
+      },
+      {
+        "roaster": "Ruby",
+        "coffee": "Costa Rica Sumava De Lourdes",
+        "coffee_url": "https://rubycoffeeroasters.com/products/costa-rica-sumava-de-lourdes",
+        "location": "Costa Rica",
+        "varietal": "",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Sabbath Coffee Roasters",
+        "coffee": "Banana Yum",
+        "coffee_url": "https://sabbathcoffeeroasters.com/products/banana-yum",
+        "location": "Colombia",
+        "varietal": "Pink Bourbon",
+        "process": "Honey + Banana"
+      },
+      {
+        "roaster": "Sagebrush Coffee Roastery",
+        "coffee": "Huila Producers • Washed-Processed EA Decaf Field Blend",
+        "coffee_url": "https://sagebrushcoffee.com/products/huila-producers-ea-decaf-washed-processed",
+        "location": "Huila",
+        "varietal": "Castillo, Caturra",
+        "process": "Decaffeinated"
+      },
+      {
+        "roaster": "Sey",
+        "coffee": "2026 Kanzu; Lot #21 - Rwanda",
+        "coffee_url": "https://www.seycoffee.com/products/2026-kanzu-lot-21-rwanda",
+        "location": "Rwanda · Nyamasheke, Western Province",
+        "varietal": "Bourbon",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Sey",
+        "coffee": "2026 Paulino Quintero; Las Brisas, New Season - Colombia",
+        "coffee_url": "https://www.seycoffee.com/products/2026-paulino-quintero-las-brisas-new-season-colombia",
+        "location": "Colombia · Santa María, Huila · Gate (Local; Parchment) 4.5Mm Cop/Carga",
+        "varietal": "Chiroso",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Sey",
+        "coffee": "2026 Pepe & Family; Finca Soledad, Sidra Wave - Ecuador",
+        "coffee_url": "https://www.seycoffee.com/products/2026-pepe-family-finca-soledad-sidra-wave-ecuador",
+        "location": "Ecuador · Imbabura",
+        "varietal": "Sidra",
+        "process": ""
+      },
+      {
+        "roaster": "Sey",
+        "coffee": "2026 Pepe Jijon; Finca Soledad, TyOxy - Ecuador",
+        "coffee_url": "https://www.seycoffee.com/products/2026-pepe-jijon-finca-soledad-tyoxy-ecuador",
+        "location": "Ecuador · Imbabura",
+        "varietal": "Typica Mejorado",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Sey",
+        "coffee": "2026 William Cuellar; El Recreo, New Season - Colombia",
+        "coffee_url": "https://www.seycoffee.com/products/2026-william-cuellar-el-recreo-new-season-colombia",
+        "location": "Colombia · Santa María, Huila · Gate (Local; Parchment) 3.8Mm Cop/Carga",
+        "varietal": "Pink Bourbon",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Shavi Coffee Roasters",
+        "coffee": "El Embrujo · Colombia · Natural · Cacao & Passion Fruit",
+        "coffee_url": "https://shavicoffee.com/products/ignacio-rodriguez-embrujo-mr-hat",
+        "location": "Colombia · Caldas",
+        "varietal": "Castillo, Colombia",
+        "process": "Natural"
+      },
+      {
+        "roaster": "Shoebox Coffee",
+        "coffee": "Colombia Julio Calderón Gesha Washed",
+        "coffee_url": "https://shoebox.coffee/products/colombia-julio-calderon-gesha-washed",
+        "location": "Colombia · La Esperanza, Palestina, Huila, Colombia",
+        "varietal": "Gesha",
+        "process": "Washed: This Lot Underwent 24Hrs In-Cherry Fermentation Underwater In Sealed Containers Before Being Fully Depulped, Then Undergoing Another 48Hrs Bulk Dry Fermentation, Before Being Dried On Raised Beds"
+      },
+      {
+        "roaster": "Shoebox Coffee",
+        "coffee": "Panama Lerida Michela Estate Gesha Washed",
+        "coffee_url": "https://shoebox.coffee/products/panama-lerida-michela-estate-gesha-washed",
+        "location": "Panama · El Salto, Boquete, Panama",
+        "varietal": "Gesha",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Snowy Owl",
+        "coffee": "Cusco Peru: Yuracmayo",
+        "coffee_url": "https://socoffee.co/products/peru-yuracmayo",
+        "location": "Peru · Black Label",
+        "varietal": "",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Stone Creek Coffee Roasters",
+        "coffee": "MARZIPAN MELT RWANDA",
+        "coffee_url": "https://www.stonecreekcoffee.com/products/marzipan-melt-rwanda",
+        "location": "Rwanda · Bugesera · Ntarama Washing Station",
+        "varietal": "Mibirizi, Red Bourbon",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Sump Coffee",
+        "coffee": "**NEW** COLOMBIA Luis Calderon",
+        "coffee_url": "https://www.sumpcoffee.com/products/colombia-luis-calderon-2",
+        "location": "Colombia",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Tandem",
+        "coffee": "Faver Ninco: Honey Gesha - Colombia",
+        "coffee_url": "https://www.tandemcoffee.com/products/faver-ninco-honey-gesha-colombia",
+        "location": "Colombia",
+        "varietal": "Gesha",
+        "process": "Honey"
+      },
+      {
+        "roaster": "Tandem",
+        "coffee": "Kanzu Lot 14 - Rwanda",
+        "coffee_url": "https://www.tandemcoffee.com/products/kanzu-lot-14-rwanda",
+        "location": "Rwanda",
+        "varietal": "Bourbon",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Tandem",
+        "coffee": "Yesica Moreno - Colombia",
+        "coffee_url": "https://www.tandemcoffee.com/products/yesica-moreno-colombia-1",
+        "location": "Colombia",
+        "varietal": "Chiroso",
+        "process": "Washed"
+      },
+      {
+        "roaster": "The Boy & The Bear - Coffee Roastery",
+        "coffee": "Costa Rica - El Llano",
+        "coffee_url": "https://theboyandthebear.com/products/el-llano-draft",
+        "location": "Costa Rica · Tarrazu",
+        "varietal": "Catuai, Caturra",
+        "process": "Honey"
+      },
+      {
+        "roaster": "The Boy & The Bear - Coffee Roastery",
+        "coffee": "Portable PourOver - Sareni",
+        "coffee_url": "https://theboyandthebear.com/products/portable-pourover-sareni-draft",
+        "location": "Nariño, Buesaco",
+        "varietal": "Castillo, Caturra",
+        "process": "Natural"
+      },
+      {
+        "roaster": "The Conservatory for Coffee, Tea & Cocoa",
+        "coffee": "Organic Bali 'Blue Moon'",
+        "coffee_url": "https://conservatorycoffeeandtea.com/products/organic-bali-blue-moon",
+        "location": "Indonesia · Kintamani Highlands Of Central Bali, Indonesia",
+        "varietal": "Bourbon, Catimor, S795, Typica, USDA 762",
+        "process": "Hand-Picked, Wet-Hulled, Two-Step Sun Drying On Raised Beds"
+      },
+      {
+        "roaster": "Theta Ridge Coffee LLC",
+        "coffee": "Brazil - Bob O Link",
+        "coffee_url": "https://thetaridgecoffee.com/products/brazil-bob-o-link",
+        "location": "Brazil · Fazenda Ambiental Fortaleza (Faf)",
+        "varietal": "",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Theta Ridge Coffee LLC",
+        "coffee": "Daterra - Sweet Blue",
+        "coffee_url": "https://thetaridgecoffee.com/products/daterra-sweet-blue",
+        "location": "Brazil · Daterra",
+        "varietal": "",
+        "process": "Pulped (Semi-Washed), Natural, Pulped Raisin"
+      },
+      {
+        "roaster": "Thread Coffee Roasters",
+        "coffee": "COSURCA | Colombia",
+        "coffee_url": "https://threadcoffee.com/product/cosurca-colombia-medium-roast-organic/",
+        "location": "Colombia",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Thump Coffee",
+        "coffee": "El Turpial",
+        "coffee_url": "https://www.thumpcoffee.com/shop/p/el-turpial-colombia",
+        "location": "Nariño",
+        "varietal": "Gesha",
+        "process": "Anaerobic Washed"
+      },
+      {
+        "roaster": "Tiny Arms",
+        "coffee": "Colombia La Victoria",
+        "coffee_url": "https://tinyarms.co/products/colombia-la-victoria-1",
+        "location": "Colombia",
+        "varietal": "Alongside Castillo, Caturra, Chiroso, Colombia, Pink Bourbon, San Bernardo, Typica",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Tony's Coffee House",
+        "coffee": "Hand Warmer",
+        "coffee_url": "https://www.tonyscoffee.com/product/hand-warmer/",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Upper Left Roasters",
+        "coffee": "El Platanillo, Pura Fruta",
+        "coffee_url": "https://upperleftroasters.com/products/el-platanillo-pura-fruta-fellow-drops-1",
+        "location": "Guatemala · San Rafael Pie de La Cuesta, San Marcos",
+        "varietal": "Bourbon, Yellow Icat",
+        "process": "Natural"
+      },
+      {
+        "roaster": "Utopian Coffee Co.",
+        "coffee": "Mexico Cristian Jimenez",
+        "coffee_url": "https://utopiancoffee.com/products/mexico-cristian-jimenez",
+        "location": "Mexico · Pujchen Mumuntik, Chamula, Chiapas",
+        "varietal": "Pacamara",
+        "process": "Honey"
+      },
+      {
+        "roaster": "Variety Coffee Roasters",
+        "coffee": "El Potrero Espresso",
+        "coffee_url": "https://varietycoffeeroasters.com/products/el-potrero-espresso",
+        "location": "",
+        "varietal": "Anacafé 14, Bourbon, Caturra, Sarchimor",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Variety Coffee Roasters",
+        "coffee": "Ribang Gayo - Natural",
+        "coffee_url": "https://varietycoffeeroasters.com/products/ribang-gayo-natural",
+        "location": "",
+        "varietal": "Abyssinia, Ateng, Gayo 1, Gayo 2, Tim Tim",
+        "process": "Natural"
+      },
+      {
+        "roaster": "Vermont Artisan Coffee & Tea",
+        "coffee": "Ethiopia Edido Natural - Microlot",
+        "coffee_url": "https://vtartisan.com/products/la-macarena-red-microlot-copy",
+        "location": "Ethiopia",
+        "varietal": "",
+        "process": "Natural"
+      },
+      {
+        "roaster": "Victrola Coffee Roasters",
+        "coffee": "Peru Chirinos",
+        "coffee_url": "https://www.victrolacoffee.com/products/vietnam-dung-kno-anaerobic",
+        "location": "Peru · Cajamarca, San Ignacio Province",
+        "varietal": "",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Vigilante Coffee",
+        "coffee": "Guatemala La Senda Pache Mosto",
+        "coffee_url": "https://www.vigilantecoffee.com/products/guatemala-la-senda-pache-mosto",
+        "location": "Guatemala",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Wonderstate Coffee",
+        "coffee": "Burundi Gaharo Lot 10",
+        "coffee_url": "https://wonderstate.com/products/burundi-gaharo",
+        "location": "Burundi · Muramvya",
+        "varietal": "Bourbon",
+        "process": "Natural"
+      },
+      {
+        "roaster": "Wonderstate Coffee",
+        "coffee": "Colombia Guazcoloma",
+        "coffee_url": "https://wonderstate.com/products/colombia-guazcoloma",
+        "location": "Colombia · San Ignacio, Narino",
+        "varietal": "Caturra",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Wonderstate Coffee",
+        "coffee": "Decaf Ethiopia Abdo Aba Mecha",
+        "coffee_url": "https://wonderstate.com/products/decaf-ethiopia-abdo-aba-mecha",
+        "location": "Ethiopia · Illbu Kebele, Gomma Woreda, Jimma Zone",
+        "varietal": "Landrace",
+        "process": "Washed + Natural, Ea Decaf"
+      },
+      {
+        "roaster": "Wonderstate Coffee",
+        "coffee": "Ethiopia Alo Bombe",
+        "coffee_url": "https://wonderstate.com/products/ethiopia-alo-bombe",
+        "location": "Ethiopia · Bombe Village, Bensa",
+        "varietal": "74158",
+        "process": "Natural"
+      },
+      {
+        "roaster": "Wonderstate Coffee",
+        "coffee": "Ethiopia Chelbessa",
+        "coffee_url": "https://wonderstate.com/products/ethiopia-chelbessa",
+        "location": "Ethiopia · Gedeb Woreda, Gedeo Zone",
+        "varietal": "Landrace",
+        "process": "Double Washed Process"
+      },
+      {
+        "roaster": "Wonderstate Coffee",
+        "coffee": "Ethiopia Danche",
+        "coffee_url": "https://wonderstate.com/products/ethiopia-danche",
+        "location": "Ethiopia · Gedeb Woreda, Gedeo Zone",
+        "varietal": "Landrace",
+        "process": "Double Washed Process"
+      },
+      {
+        "roaster": "Wonderstate Coffee",
+        "coffee": "Guatemala Tojquia",
+        "coffee_url": "https://wonderstate.com/products/organic-guatemala-tojquia",
+        "location": "Guatemala · San Martin Cuchumatan, Huehuetenango",
+        "varietal": "Anacafe, Bourbon, Caturra, Sarchimor",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Wonderstate Coffee",
+        "coffee": "Kenya Kamavindi",
+        "coffee_url": "https://wonderstate.com/products/kenya-kamavindi-1",
+        "location": "Kenya · Embu County",
+        "varietal": "K7, Kent, SL28, SL34",
+        "process": "Double Washed Process"
+      },
+      {
+        "roaster": "Wonderstate Coffee",
+        "coffee": "Kenya Kamavindi Gesha",
+        "coffee_url": "https://wonderstate.com/products/kenya-kamavindi-gesha-1",
+        "location": "Kenya · Kibugu, Embu County",
+        "varietal": "Gesha",
+        "process": ""
+      },
+      {
+        "roaster": "Wonderstate Coffee",
+        "coffee": "Kenya Kirogo",
+        "coffee_url": "https://wonderstate.com/products/kenya-kirogo",
+        "location": "Kenya · Muranga County",
+        "varietal": "SL34",
+        "process": "Double Washed Process"
+      },
+      {
+        "roaster": "Wonderstate Coffee",
+        "coffee": "Last Light Half Caff",
+        "coffee_url": "https://wonderstate.com/products/last-light-half-caff",
+        "location": "",
+        "varietal": "",
+        "process": "Washed & Natural Process"
+      },
+      {
+        "roaster": "Wonderstate Coffee",
+        "coffee": "Organic Big Dipper",
+        "coffee_url": "https://wonderstate.com/products/big-dipper",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Wonderstate Coffee",
+        "coffee": "Organic Colombia Agua Blanca",
+        "coffee_url": "https://wonderstate.com/products/colombia-agua-blanca",
+        "location": "Colombia · Agua Blanca, Inza Municipality, Cauca Department",
+        "varietal": "Bourbon, Castilo, Caturra, Typica, Variety Colombia",
+        "process": "Classic Washed & Sun-Dried On Patios & Raised Beds"
+      },
+      {
+        "roaster": "Wonderstate Coffee",
+        "coffee": "Organic Driftless",
+        "coffee_url": "https://wonderstate.com/products/organic-driftless-3",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Wonderstate Coffee",
+        "coffee": "Organic Ethiopia Natural Process",
+        "coffee_url": "https://wonderstate.com/products/ethiopia-natural-process",
+        "location": "Ethiopia · Gedeo Zone",
+        "varietal": "Ethiopian Landrace",
+        "process": "Traditional Style Natural - Coffee Cherries Are Hand Sorted For Ripeness Before Being Moved To Raised Beds To Dry To Optimal Moisture Over The Course Of 2-4 Weeks"
+      },
+      {
+        "roaster": "Wonderstate Coffee",
+        "coffee": "Organic Flyway",
+        "coffee_url": "https://wonderstate.com/products/organic-flyway",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Wonderstate Coffee",
+        "coffee": "Organic Heartstrings",
+        "coffee_url": "https://wonderstate.com/products/organic-heartstrings",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Wonderstate Coffee",
+        "coffee": "Organic Mexico Santuario",
+        "coffee_url": "https://wonderstate.com/products/organic-mexico-santuario",
+        "location": "Mexico · Santuario, Chiapas",
+        "varietal": "Anacafe, Bourbon, Caturra, Pacamara, Typica",
+        "process": "Classic Washed & Sundried On Patios"
+      },
+      {
+        "roaster": "Wonderstate Coffee",
+        "coffee": "Organic Off Grid",
+        "coffee_url": "https://wonderstate.com/products/organic-off-grid-super-dark-roast",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Wonderstate Coffee",
+        "coffee": "Organic Peru San Fernando",
+        "coffee_url": "https://wonderstate.com/products/organic-peru-san-fernando",
+        "location": "Peru · I Nkawasi, La Convencion",
+        "varietal": "Bourbon, Caturra, Gesha, Typica",
+        "process": "24 Hour Dry Fermentation, Washed, Raised Bed Drying"
+      },
+      {
+        "roaster": "Wonderstate Coffee",
+        "coffee": "Organic Revelry",
+        "coffee_url": "https://wonderstate.com/products/organic-revelry-holiday-blend-1",
+        "location": "",
+        "varietal": "",
+        "process": "Natural & Washed"
+      },
+      {
+        "roaster": "Wonderstate Coffee",
+        "coffee": "Organic Star Valley Decaf",
+        "coffee_url": "https://wonderstate.com/products/organic-star-valley-decaf",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Wonderstate Coffee",
+        "coffee": "Organic Winter Solstice",
+        "coffee_url": "https://wonderstate.com/products/organic-winter-solstice-3",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Wonderstate Coffee",
+        "coffee": "Peru Llaqta Pata",
+        "coffee_url": "https://wonderstate.com/products/organic-peru-llaqta-pata",
+        "location": "Peru · Amaybamba, Cusco",
+        "varietal": "Gesha Inka, SL9",
+        "process": "Washed"
+      },
+      {
+        "roaster": "Wonderstate Coffee",
+        "coffee": "Peru Nueva Alianza Red Gesha",
+        "coffee_url": "https://wonderstate.com/products/peru-nueva-alianza-red-gesha",
+        "location": "Peru · Santa Teresa, Cusco",
+        "varietal": "Red Gesha",
+        "process": ""
+      },
+      {
+        "roaster": "Zanzibar's Coffee Adventure",
+        "coffee": "DECAF - House Blend",
+        "coffee_url": "https://zanzibarscoffee.com/products/house-blend-decaf",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Zanzibar's Coffee Adventure",
+        "coffee": "DECAF - Mexican - H2O",
+        "coffee_url": "https://zanzibarscoffee.com/products/decaf-mexican",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Zanzibar's Coffee Adventure",
+        "coffee": "Honduras COMSA",
+        "coffee_url": "https://zanzibarscoffee.com/products/honduras",
+        "location": "Honduras",
+        "varietal": "",
+        "process": "Natural"
+      },
+      {
+        "roaster": "Zanzibar's Coffee Adventure",
+        "coffee": "Java Taman Dadar",
+        "coffee_url": "https://zanzibarscoffee.com/products/java-taman-dadar",
+        "location": "",
+        "varietal": "Java",
+        "process": ""
+      },
+      {
+        "roaster": "Zanzibar's Coffee Adventure",
+        "coffee": "Papua New Guinea Purosa",
+        "coffee_url": "https://zanzibarscoffee.com/products/papua-new-guinea",
+        "location": "Papua New Guinea",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Zanzibar's Coffee Adventure",
+        "coffee": "Tanzania Finagro Estate AA",
+        "coffee_url": "https://zanzibarscoffee.com/products/tanzania-finagro-estate-aa",
+        "location": "Tanzania",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Zekes Coffee",
+        "coffee": "Brazil Yellow Catuai , 1 lb (16 oz)",
+        "coffee_url": "https://zekescoffee.com/products/burundi-gitwe-long-miles-peaberry-1-lb-16-oz-copy",
+        "location": "Brazil",
+        "varietal": "Catuai",
+        "process": ""
+      },
+      {
+        "roaster": "Zekes Coffee",
+        "coffee": "Hawaii Kona Grown - Rooster Farms, 12 oz bag",
+        "coffee_url": "https://zekescoffee.com/products/hawaii-kona-grown-rooster-farms-12-oz-bag",
+        "location": "",
+        "varietal": "",
+        "process": ""
+      },
+      {
+        "roaster": "Zoka Coffee Roaster & Tea Co",
+        "coffee": "Santa Felisa SL28",
+        "coffee_url": "https://www.zokacoffee.com/products/santa-felisa-sl28",
+        "location": "Guatemala · Santa Felisa",
+        "varietal": "SL28",
+        "process": "Orange Honey"
+      }
+    ],
+    "price_changes": 371,
+    "baseline": false,
+    "table_url": "https://mindful-math.github.io/coffee/"
+  },
+  {
     "id": "9881181c86c9b4215739",
     "date_fetched": "2026-12-16T19:01:27.557843+00:00",
     "title": "194 new coffees; 0 bag price changes",
