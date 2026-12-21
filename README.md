@@ -34,6 +34,8 @@ Nearby counts describe this catalog's imported, located roasters after filtering
 
 Preview with `python3 write.py serve` and open `/coffee/`. Sorting/filter checks run with `node --test tests/test_coffee.cjs`.
 
+The public `coffee/data.json` uses schema 4 dictionary columns to reduce repeated values and download size. `CoffeeTable.decodeOffers` reconstructs every offer field before filtering and also accepts the previous format. The downloadable CSV retains the complete readable table. Changes to the encoding must be deployed with the matching `coffee.js` reader; weekly exports in the sibling coffee repo generate this format automatically.
+
 ## Create something
 
 ```sh

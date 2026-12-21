@@ -6,6 +6,21 @@ const rows = [
   {roaster:'B', coffee:'Gesha', currency:'USD', bag_price:20, price_per_250g:null, varietal:'Gesha', process:'Washed', date_fetched:'2026-11-01T12:00:00Z'},
   {roaster:'C', coffee:'Coffee', currency:'CAD', bag_price:1, price_per_250g:1, varietal:'Pink Bourbon', process:'Honey'},
 ];
+test('dictionary catalogue decoding preserves values and accepts legacy data', () => {
+  const {decodeOffers} = require('../coffee/coffee.js');
+  const payload = {schema_version:4,offer_count:3,offer_columns:{
+    roaster:{values:['Café','Other'],indices:[0,0,1]},
+    value:{values:[null,true,1],indices:[0,1,2]},
+    varietals:{values:[['SL28','Batian'],[]],indices:[0,1,-1]},
+  }};
+  const expected = [{roaster:'Café',value:null,varietals:['SL28','Batian']},
+    {roaster:'Café',value:true,varietals:[]},{roaster:'Other',value:1}];
+  assert.deepEqual(decodeOffers(payload),expected);
+  assert.deepEqual(decodeOffers({offers:expected}),expected);
+  assert.deepEqual(decodeOffers({schema_version:4,offer_count:0,offer_columns:{}}),[]);
+  assert.throws(()=>decodeOffers({...payload,offer_count:2}),/Invalid catalogue column/);
+  assert.throws(()=>decodeOffers({...payload,offer_columns:{value:{values:[],indices:[0,0,0]}}}),/Invalid catalogue value index/);
+});
 test('roaster state follows price by default and extras follow a stable order', () => {
   assert.deepEqual(visibleColumns(new Set()), ['roaster','coffee','origin_country','varietal','process','price_per_250g','roaster_region']);
   assert.deepEqual(visibleColumns(new Set(['origin_farm','roast_level','invalid'])), [...defaultColumns,'roast_level','origin_farm']);
@@ -164,7 +179,7 @@ test('facet availability follows radius, metadata and other enums without erasin
 });
 
 test('every facet count matches independently filtering without that facet', () => {
-  const {offers} = require('../coffee/data.json');
+  const offers = require('../coffee/coffee.js').decodeOffers(require('../coffee/data.json'));
   const keys = ['roaster','varietal','process','origin_country','roaster_city'];
   const selected = Object.fromEntries(keys.map(key=>[key,new Set(offers.flatMap(row=>values(row,key)))]));
   const state = {currency:'USD',search:'',selected,...defaults,radiusEnabled:true,nearLat:38.9586,nearLon:-77.357,radiusKm:100};

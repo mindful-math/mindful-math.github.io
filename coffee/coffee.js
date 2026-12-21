@@ -2,6 +2,22 @@
 "use strict";
 
 const CoffeeTable = (() => {
+  function decodeOffers(data) {
+    if (Array.isArray(data.offers)) return data.offers;
+    if (data.schema_version !== 4 || !Number.isSafeInteger(data.offer_count) || data.offer_count < 0 ||
+        !data.offer_columns || typeof data.offer_columns !== 'object') throw new Error('Unsupported catalogue data format');
+    const rows = Array.from({length:data.offer_count}, () => ({}));
+    for (const [field, column] of Object.entries(data.offer_columns)) {
+      if (!Array.isArray(column.values) || !Array.isArray(column.indices) || column.indices.length !== rows.length)
+        throw new Error(`Invalid catalogue column: ${field}`);
+      column.indices.forEach((index, row) => {
+        if (!Number.isSafeInteger(index) || index < -1 || index >= column.values.length)
+          throw new Error(`Invalid catalogue value index: ${field}`);
+        if (index !== -1) rows[row][field] = column.values[index];
+      });
+    }
+    return rows;
+  }
   const numeric = new Set(["bag_price", "bag_quantity_g", "price_per_250g", "distance_km"]);
   const unknown = "Unknown";
   const label = value => value || unknown;
@@ -95,7 +111,7 @@ const CoffeeTable = (() => {
     return available;
   }
   return {compare, filter, label, values, hasUnknowns, distanceKm, requiredFields, restoreSelection, defaults, savedFilters, facetAvailability,
-    defaultColumns, additionalColumns, visibleColumns};
+    defaultColumns, additionalColumns, visibleColumns, decodeOffers};
 })();
 if (typeof module !== "undefined") module.exports = CoffeeTable;
 
@@ -319,7 +335,7 @@ if (typeof document !== "undefined") (async () => {
   try {
     const response = await fetch("data.json", {cache: "no-cache"});
     if (!response.ok) throw new Error("Data unavailable");
-    const data = await response.json(); offers = data.offers;
+    const data = await response.json(); offers = CoffeeTable.decodeOffers(data);
     const currencies = [...new Set(offers.map(row => row.currency))].sort();
     state.currency = currencies.includes("USD") ? "USD" : currencies[0] || "USD";
     if (currencies.includes(initialParams.get("currency"))) state.currency = initialParams.get("currency");
