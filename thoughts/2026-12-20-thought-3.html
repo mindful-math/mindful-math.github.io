@@ -1,0 +1,68 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>GNNs · thoughts · notebook</title>
+          <link rel="stylesheet" href="../assets/css/main.css">
+          <script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+
+        </head>
+        <body>
+        <div class="site-wrap">
+
+          <header>
+            <nav aria-label="Main navigation">
+  <a href="../index.html" class="site-title">ikigai</a>
+  <a href="../notebooks/index.html">notebooks</a>
+  <a href="../thoughts/index.html" class="active" aria-current="page">thoughts</a>
+  <a href="../quotes/index.html">quotes</a>
+  <a href="../books/index.html">books</a>
+  <a href="../papers/index.html">papers</a>
+  <a href="../photos/index.html">photos</a>
+  <a href="../coffee/index.html">coffee prices</a>
+</nav>
+          </header>
+
+          <main>
+            <div class="page-header">
+              <h1>GNNs</h1>
+              <p class="meta">2026-12-20</p>
+            </div>
+
+            <article class="prose">
+              <p>The GNN idea from the Nazrin paper is a mess and dead end.</p>
+
+      <p>Composing tactics and rewriting Mathlib and training GNNs over these proofs of atomic tactics is silly. NPAs are not capable of solving problems nor does this framework really help anyone. If someone needs to resolve a goal they know is true but don't want to prove, well they should use Aesop or another hammer then... If it's too complex for that, then odds are you do not want a hammer and instead need to decompose the problem into something these hammemrs can solve. There are two ideas introduced in the Nazrin paper and I believe the most useful one is rewriting the language to begin with to find compositional patterns like AlphaZero.</p>
+
+      <blockquote><p>The most critical annoyance with theorems is being able to zoom in and out of layers to places where people understand.</p></blockquote>
+
+      <p>We never prove things like ATPs do and fire off axioms or return SAT models back to humans (or shouldn't often).</p>
+
+      <p>Instead, the human has some context or preconception of their query (and goal) and you should explain the result with the least knowledge necessary or with the most style - this is the art of math. Some folk just want the working product and in that case, SAT/UNSAT suffices. Others need some convincing evidence you did the right thing and how - in this case, you need to speak their language (or they learn yours). As popular as Lean is, I really think the more fruitful approach is to use English/Spanish/etc. and expand/contract the subtrees within the proof to extract out only what I already do not know. This is much like a zero-knowledge proof and certs in general.</p>
+
+      <p>I'm a bit jaded by this space - how much can you improve search itself... Lean already enables this composable representation I talk of but we do not have a great interface for mathematicians to collapse/expand automatically bits that are relevant/irrelevant to them. This is where I think the field should focus on - albeit again, this is something that would take a few days or sprint to iron out I think.</p>
+
+
+
+            </article>
+
+            <div style="margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--rule);">
+              <a href="index.html" style="font-size:0.85rem;color:var(--ink-light);text-decoration:none;">← all thoughts</a>
+            </div>
+          </main>
+
+          <footer>
+            <a href="#">↑ top</a>
+          </footer>
+
+        </div>
+        <script src="../assets/js/main.js"></script>
+        </body>
+        </html>
