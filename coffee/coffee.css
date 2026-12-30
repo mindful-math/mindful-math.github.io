@@ -24,7 +24,19 @@ button:disabled { opacity: .4; cursor: default; }
 .price-selects, .price-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-bottom: .6rem; }
 .price-filter label { display: grid; gap: .3rem; min-width: 0; }
 .price-filter input, .price-filter select { width: 100%; min-width: 0; }
-.price-slider-label { margin-bottom: .6rem; }
+.price-range-panel + .price-range-panel { border-top: 1px solid var(--rule); margin-top: 1rem; padding-top: 1rem; }
+.price-range-heading { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.price-range-heading h2 { font-size: inherit; font-weight: 500; margin: 0; }
+.price-range-heading select { padding: .25rem; }
+.dual-range { --lower: 0%; --upper: 100%; position: relative; height: 2rem; margin: .35rem .6rem; touch-action: none; cursor: pointer; }
+.range-track { position: absolute; left: 0; right: 0; top: calc(50% - 2px); height: 4px; background: var(--rule); border-radius: 2px; }
+.range-selection { position: absolute; left: var(--lower); right: calc(100% - var(--upper)); height: 100%; background: #44634c; }
+.dual-range input[type="range"] { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; width: 100%; height: 2rem; margin: 0; padding: 0; border: 0; background: transparent; pointer-events: none; }
+.dual-range input::-webkit-slider-runnable-track { height: 4px; background: transparent; }
+.dual-range input::-moz-range-track { height: 4px; background: transparent; }
+.dual-range input::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7px; background: var(--paper); border: 2px solid #44634c; border-radius: 50%; pointer-events: auto; cursor: grab; }
+.dual-range input::-moz-range-thumb { width: 15px; height: 15px; background: var(--paper); border: 2px solid #44634c; border-radius: 50%; pointer-events: auto; cursor: grab; }
+.dual-range input:active::-webkit-slider-thumb { cursor: grabbing; }
 .required-data summary { cursor: pointer; }
 .required-data p { margin: .6rem 0; }
 .required-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .6rem; }
@@ -83,7 +95,7 @@ button:disabled { opacity: .4; cursor: default; }
 #coffee-table th, #coffee-table td { min-width: 100px; }
 #coffee-table [data-key="roaster"] { min-width: 170px; }
 #coffee-table [data-key="coffee"] { min-width: 220px; }
-#coffee-table [data-key="varietal"], #coffee-table [data-key="process"], #coffee-table [data-key="origin_farm"] { min-width: 150px; }
+#coffee-table [data-key="varietal"], #coffee-table [data-key="process"], #coffee-table [data-key="process_group"], #coffee-table [data-key="origin_farm"] { min-width: 150px; }
 #coffee-table [data-key="price_per_250g"] { min-width: 105px; }
 #coffee-table [data-key="roaster_region"] { min-width: 125px; }
 #coffee-table th { text-align: left; padding: 0; background: var(--paper-2); white-space: nowrap; }

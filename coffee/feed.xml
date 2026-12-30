@@ -1,5 +1,15 @@
 <?xml version='1.0' encoding='utf-8'?>
-<feed xmlns="http://www.w3.org/2005/Atom"><id>https://mindful-math.github.io/coffee/</id><title>Coffee prices · ikigai</title><link href="https://mindful-math.github.io/coffee/" /><link href="https://mindful-math.github.io/coffee/feed.xml" rel="self" /><author><name>mindful-math</name></author><updated>2026-12-30T02:44:54.258833+00:00</updated><entry><id>urn:coffee-update:ae82a52f807a7fe9d405</id><title>19 new coffees; 0 bag price changes</title><updated>2026-12-30T02:44:54.258833+00:00</updated><link href="https://mindful-math.github.io/coffee/" /><content type="text"># Coffee table update
+<feed xmlns="http://www.w3.org/2005/Atom"><id>https://mindful-math.github.io/coffee/</id><title>Coffee prices · ikigai</title><link href="https://mindful-math.github.io/coffee/" /><link href="https://mindful-math.github.io/coffee/feed.xml" rel="self" /><author><name>mindful-math</name></author><updated>2026-12-30T14:30:17.418796+00:00</updated><entry><id>urn:coffee-update:ed1c358145f23f37842b</id><title>0 new coffees; 16 bag price changes</title><updated>2026-12-30T14:30:17.418796+00:00</updated><link href="https://mindful-math.github.io/coffee/" /><content type="text"># Coffee table update
+
+0 new coffees; 16 bag price changes
+
+Latest catalog fetch: 2026-12-30T14:30:17.418796+00:00
+
+No newly listed coffees identified in this comparison.
+
+Summaries use disclosed catalog metadata. Shipping and taxes are excluded.
+Compare and filter coffees: https://mindful-math.github.io/coffee/
+</content></entry><entry><id>urn:coffee-update:ae82a52f807a7fe9d405</id><title>19 new coffees; 0 bag price changes</title><updated>2026-12-30T02:44:54.258833+00:00</updated><link href="https://mindful-math.github.io/coffee/" /><content type="text"># Coffee table update
 
 19 new coffees; 0 bag price changes
 
@@ -58,7 +68,7 @@ Latest catalog fetch: 2026-12-29T20:26:05.764715+00:00
   https://actualcoffee.com/products/colombia-el-nevado
 - Arcade Coffee Roasters — El Napoles Natural - Colombia: Castillo, Colombia; Natural; Colombia
   https://arcadecoffeeroasters.com/products/idido-ethiopia-copy
-- Arcade Coffee Roasters — Nensebo - Ethiopia: Selective Local Varieties; Washed; Ethiopia
+- Arcade Coffee Roasters — Nensebo - Ethiopia: Washed; Ethiopia
   https://arcadecoffeeroasters.com/products/san-andres-honduras-copy
 - Arcade Coffee Roasters — San Andres - Honduras: Catuai, Caturra, Pacas; Washed; Honduras
   https://arcadecoffeeroasters.com/products/idido-ethiopia-copy-1
@@ -158,7 +168,7 @@ Latest catalog fetch: 2026-12-29T20:26:05.764715+00:00
   https://www.casestudycoffee.com/products/decaf-honduras-organic-swp
 - Cat and Cloud — Costa Rica Francisca Chacón Natural: Natural; Costa Rica · / Central Valley Producer Name // Francisca And Oscar Chacón
   https://catandcloud.com/products/costa-rica-francisca-chacon-2026
-- Cat and Cloud — Ethiopia Tesfaye Bekele: Kurume, Welicho; Washed; Ethiopia · / Guji Producer Name // Tesfaye Bekele
+- Cat and Cloud — Ethiopia Tesfaye Bekele: Kurume, Wolisho; Washed; Ethiopia · / Guji Producer Name // Tesfaye Bekele
   https://catandcloud.com/products/ethiopia-tesfaye-bekele-2026
 - Cat and Cloud — Guatemala Santa Cruz: Bourbon, Caturra; Washed; Guatemala · / Antigua Producer Name // Luis Pedro Zelaya Zamora
   https://catandcloud.com/products/guatemala-santa-cruz-2026
@@ -406,7 +416,7 @@ Latest catalog fetch: 2026-12-29T20:26:05.764715+00:00
   https://shop.dunnbrothers.com/products/holiday-roasters-choice-1-lb
 - Elixr — Las Brumas Natural Geisha, El Salvador: Gesha; Natural; El Salvador · Santa Ana
   https://elixrcoffee.com/products/ernesto-menendez-finca-las-brumas-el-salvador
-- Equator Estate Coffees — Ethiopia Suke Quto Honey: Kurume, Welicho; Honey; Ethiopia · Guji Zone
+- Equator Estate Coffees — Ethiopia Suke Quto Honey: Kurume, Wolisho; Honey; Ethiopia · Guji Zone
   https://www.equatorcoffees.com/products/ethiopia-suke-quto-honey
 - Evermore Coffee Roasters — Meraki-Edition Colombia Tropical Splash: Pink Bourbon; Coconut Co-Ferment; Colombia · Tolima - Huila - Caldas
   https://evermorecoffee.com/products/meraki-edition-colombia-tropical-splash
@@ -964,7 +974,7 @@ Latest catalog fetch: 2026-12-20T18:40:35.946615+00:00
   https://coffeebydesign.com/products/hazelnut
 - Color Coffee Roasters — Artist Reserve: Colombia Marlon Bolaños - Extended Fermentation Washed Gesha: Gesha; Washed With Double Fermentation; Colombia · Acevedo, Huila · Into
   https://colorroasters.com/products/artist-reserve-colombia-marlon-bolanos-extended-fermentation-washed-gesha
-- Color Coffee Roasters — Artist Reserve: Colombia Yessica Parra - Bourbon Aji Honey MAIN HARVEST: Bourbon Ají; Honey; Colombia · Pitalito, Huila, Colombia
+- Color Coffee Roasters — Artist Reserve: Colombia Yessica Parra - Bourbon Aji Honey MAIN HARVEST: Bourbon Aji; Honey; Colombia · Pitalito, Huila, Colombia
   https://colorroasters.com/products/artist-reserve-colombia-yessica-parra-bourbon-aji-honey-main-harvest
 - Color Coffee Roasters — Artist Reserve: Colombia Yessica Parra - Papayo Extended Fermentation MAIN HARVEST: Yellow Papayo; Washed; 24-Hour Cherry Oxidation Followed By 60-Hour Fermentation After Depulping; Colombia · Pitalito, Huila
   https://colorroasters.com/products/artist-reserve-colombia-yessica-parra-papayo-extended-fermentation-main-harvest
@@ -1106,7 +1116,7 @@ Latest catalog fetch: 2026-12-20T18:40:35.946615+00:00
   https://www.domestiquecoffee.com/products/pink-bourbon-8-oz-colombia
 - Driftaway Coffee — Ethiopia Gesha Village Surma Natural Gesha 1931 Lot 26/139: Gesha; Natural (Dried Whole In The Cherry On Raised Beds In The Sun); Ethiopia · Bench Maji, West Omo, Ethiopia · Gesha Village, Surma Block
   https://store.driftaway.coffee/products/ethiopia-gesha-village-surma-natural-gesha-1931
-- Drum Coffee Roasting — Nicaragua Luis Alberto Balladarez Lot 14 - Catui Rojo: Catuai Rojo, Or Catimor, Pacamara; Natural; Nicaragua · Mozonte, Nueva Segovia
+- Drum Coffee Roasting — Nicaragua Luis Alberto Balladarez Lot 14 - Catui Rojo: Catimor, Catuai Rojo, Pacamara; Natural; Nicaragua · Mozonte, Nueva Segovia
   https://drumcoffeeroasting.com/products/nicaragua-luis-alberto-balladarez-lot-14-catui-rojo
 - Drum Coffee Roasting — Organic D.R. Congo Muungano Ferment Washed: Washed
   https://drumcoffeeroasting.com/products/organic-d-r-congo-muungano-natural-copy
@@ -1220,7 +1230,7 @@ Latest catalog fetch: 2026-12-20T18:40:35.946615+00:00
   https://roadmapcoffeeworks.com/products/costa-rica-las-lajas-calle-liles
 - Little Amps — Emiliano Lame Golondrino: Gesha; Washed; Colombia · La Plata, Huila · El Holguín
   https://littleampscoffee.com/products/emiliano-lame-golondrino
-- Little Goat Coffee Roasting Co. — Peru: Bourbon, Catimor, Ccaturra, Pache, Typica; Washed; Peru · Cajamarca
+- Little Goat Coffee Roasting Co. — Peru: Bourbon, Catimor, Caturra, Pache, Typica; Washed; Peru · Cajamarca
   https://www.littlegoatcoffeeroasting.com/shop/peruu
 - Little Wolf — Kathima AB: Ruiru 11, SL28, SL34; Washed; Kenya · Embu · Co-Op: Kathima
   https://littlewolf.coffee/products/kathima-ab
@@ -1434,11 +1444,11 @@ Latest catalog fetch: 2026-12-20T18:40:35.946615+00:00
   https://threadcoffee.com/product/cosurca-colombia-medium-roast-organic/
 - Thump Coffee — El Turpial: Gesha; Anaerobic Washed; Nariño
   https://www.thumpcoffee.com/shop/p/el-turpial-colombia
-- Tiny Arms — Colombia La Victoria: Alongside Castillo, Caturra, Chiroso, Colombia, Pink Bourbon, San Bernardo, Typica; Washed; Colombia
+- Tiny Arms — Colombia La Victoria: Castillo, Caturra, Chiroso, Colombia, Pink Bourbon, San Bernardo, Typica; Washed; Colombia
   https://tinyarms.co/products/colombia-la-victoria-1
 - Tony's Coffee House — Hand Warmer
   https://www.tonyscoffee.com/product/hand-warmer/
-- Upper Left Roasters — El Platanillo, Pura Fruta: Bourbon, Yellow Icat; Natural; Guatemala · San Rafael Pie de La Cuesta, San Marcos
+- Upper Left Roasters — El Platanillo, Pura Fruta: Bourbon, Yellow Icatu; Natural; Guatemala · San Rafael Pie de La Cuesta, San Marcos
   https://upperleftroasters.com/products/el-platanillo-pura-fruta-fellow-drops-1
 - Utopian Coffee Co. — Mexico Cristian Jimenez: Pacamara; Honey; Mexico · Pujchen Mumuntik, Chamula, Chiapas
   https://utopiancoffee.com/products/mexico-cristian-jimenez
@@ -1464,7 +1474,7 @@ Latest catalog fetch: 2026-12-20T18:40:35.946615+00:00
   https://wonderstate.com/products/ethiopia-chelbessa
 - Wonderstate Coffee — Ethiopia Danche: Landrace; Double Washed Process; Ethiopia · Gedeb Woreda, Gedeo Zone
   https://wonderstate.com/products/ethiopia-danche
-- Wonderstate Coffee — Guatemala Tojquia: Anacafe, Bourbon, Caturra, Sarchimor; Washed; Guatemala · San Martin Cuchumatan, Huehuetenango
+- Wonderstate Coffee — Guatemala Tojquia: Anacafé, Bourbon, Caturra, Sarchimor; Washed; Guatemala · San Martin Cuchumatan, Huehuetenango
   https://wonderstate.com/products/organic-guatemala-tojquia
 - Wonderstate Coffee — Kenya Kamavindi: K7, Kent, SL28, SL34; Double Washed Process; Kenya · Embu County
   https://wonderstate.com/products/kenya-kamavindi-1
@@ -1476,7 +1486,7 @@ Latest catalog fetch: 2026-12-20T18:40:35.946615+00:00
   https://wonderstate.com/products/last-light-half-caff
 - Wonderstate Coffee — Organic Big Dipper
   https://wonderstate.com/products/big-dipper
-- Wonderstate Coffee — Organic Colombia Agua Blanca: Bourbon, Castilo, Caturra, Typica, Variety Colombia; Classic Washed &amp; Sun-Dried On Patios &amp; Raised Beds; Colombia · Agua Blanca, Inza Municipality, Cauca Department
+- Wonderstate Coffee — Organic Colombia Agua Blanca: Bourbon, Castillo, Caturra, Colombia, Typica; Classic Washed &amp; Sun-Dried On Patios &amp; Raised Beds; Colombia · Agua Blanca, Inza Municipality, Cauca Department
   https://wonderstate.com/products/colombia-agua-blanca
 - Wonderstate Coffee — Organic Driftless
   https://wonderstate.com/products/organic-driftless-3
@@ -1486,7 +1496,7 @@ Latest catalog fetch: 2026-12-20T18:40:35.946615+00:00
   https://wonderstate.com/products/organic-flyway
 - Wonderstate Coffee — Organic Heartstrings
   https://wonderstate.com/products/organic-heartstrings
-- Wonderstate Coffee — Organic Mexico Santuario: Anacafe, Bourbon, Caturra, Pacamara, Typica; Classic Washed &amp; Sundried On Patios; Mexico · Santuario, Chiapas
+- Wonderstate Coffee — Organic Mexico Santuario: Anacafé, Bourbon, Caturra, Pacamara, Typica; Classic Washed &amp; Sundried On Patios; Mexico · Santuario, Chiapas
   https://wonderstate.com/products/organic-mexico-santuario
 - Wonderstate Coffee — Organic Off Grid
   https://wonderstate.com/products/organic-off-grid-super-dark-roast
@@ -12804,64 +12814,6 @@ Latest catalog fetch: 2026-12-16T18:45:38.182938+00:00
   https://coffearoasterie.com/products/qabballe
 - Coffea Roasterie and Espresso Bar — Reko
   https://coffearoasterie.com/products/reko-26
-- Coffee &amp; Tea Collective — Ampersand: Washed; Honduras, Tanzania
-  https://www.coffeeandteacollective.com/products/ampersand-2
-- Coffee &amp; Tea Collective — Ampersand: Washed; Honduras, Tanzania
-  https://www.coffeeandteacollective.com/products/ampersand-1
-- Coffee &amp; Tea Collective — Black Gold: China · Yunnan Province
-  https://www.coffeeandteacollective.com/products/yunnan-red-red
-- Coffee &amp; Tea Collective — Burundi Basambo: Red Bourbon; Natural; Burundi · Kayanza
-  https://www.coffeeandteacollective.com/products/burundi-basambo
-- Coffee &amp; Tea Collective — Burundi Busambo: Red Bourbon; Natural; Burundi · Kayanza
-  https://www.coffeeandteacollective.com/products/burundi-remera-copy
-- Coffee &amp; Tea Collective — Burundi Remera: Red Bourbon; Washed; Burundi · Kayanza
-  https://www.coffeeandteacollective.com/products/burundi-remera-1
-- Coffee &amp; Tea Collective — Burundi Remera: Red Bourbon; Washed; Burundi · Kayanza
-  https://www.coffeeandteacollective.com/products/burundi-remera
-- Coffee &amp; Tea Collective — Coffee Club
-  https://www.coffeeandteacollective.com/products/coffee-club-presale
-- Coffee &amp; Tea Collective — Easy Ride: Washed; Bolivia · Caranavi
-  https://www.coffeeandteacollective.com/products/amp
-- Coffee &amp; Tea Collective — Easy Ride: Washed; Mexico · Veracruz, Alititude: 1400- 1500 Masl
-  https://www.coffeeandteacollective.com/products/easy-ride
-- Coffee &amp; Tea Collective — Evil Dead | (Middle Of Beyond Exclusive)
-  https://www.coffeeandteacollective.com/products/evil-dead-middle-of-beyond-exclusive
-- Coffee &amp; Tea Collective — Flash Brew: Bourbon; Washed; Rwanda · Nyamasheke
-  https://www.coffeeandteacollective.com/products/flash-brew
-- Coffee &amp; Tea Collective — Golden Honey, Red: Honey; China · Yunnan Province
-  https://www.coffeeandteacollective.com/products/copy-of-honey-orchid-60-g
-- Coffee &amp; Tea Collective — Holiday Blend
-  https://www.coffeeandteacollective.com/products/holiday-blend-2025
-- Coffee &amp; Tea Collective — Mao Feng: China · Yunnan Province
-  https://www.coffeeandteacollective.com/products/mao-feng-1
-- Coffee &amp; Tea Collective — Private Label Roasting
-  https://www.coffeeandteacollective.com/products/privatelabel
-- Coffee &amp; Tea Collective — Re-Animator | (Middle Of Beyond Exclusive)
-  https://www.coffeeandteacollective.com/products/re-animator-middle-of-beyond-exclusive
-- Coffee &amp; Tea Collective — Silver Needles, White: China · Yunnan Province
-  https://www.coffeeandteacollective.com/products/silver-needles-white-1
-- Coffee &amp; Tea Collective — Steel Frame: Castillo, Catu, Caturra, Pache; Washed; Peru · Cajamarca
-  https://www.coffeeandteacollective.com/products/steel-frame-ws
-- Coffee &amp; Tea Collective — Steel Frame: Washed; Honduras · Santa Barbara Cortes
-  https://www.coffeeandteacollective.com/products/steel-frame
-- Coffee &amp; Tea Collective — Sugarcane Decaf: Castillo, Catimor; Sugarcane/Ethyl Acetate; Valle de Cauca
-  https://www.coffeeandteacollective.com/products/sugarcane-decaf-ws
-- Coffee &amp; Tea Collective — Sugarcane Decaf: Castillo, Caturra; Sugarcane/Ethyl Acetate; Colombia · Viejo Caldas
-  https://www.coffeeandteacollective.com/products/sugarcane-decaf
-- Coffee &amp; Tea Collective — Tandem
-  https://www.coffeeandteacollective.com/products/tandem-ws
-- Coffee &amp; Tea Collective — Tandem
-  https://www.coffeeandteacollective.com/products/tandem
-- Coffee &amp; Tea Collective — Tanzania Peaberry: Bourbon, Kent, Typica; Washed; Tanzania · Southern
-  https://www.coffeeandteacollective.com/products/tanzania-peaberry-1
-- Coffee &amp; Tea Collective — Tanzania Peaberry: Bourbon, Kent, Typica; Washed; Tanzania · Southern
-  https://www.coffeeandteacollective.com/products/tanzania-peaberry
-- Coffee &amp; Tea Collective — Toppers Blend | (Middle Of Beyond Exclusive)
-  https://www.coffeeandteacollective.com/products/toppers-blend-middle-of-beyond-exclusive
-- Coffee &amp; Tea Collective — Yunnan Black: China · Yunnan Province
-  https://www.coffeeandteacollective.com/products/yunnan-red-red-1
-- Coffee &amp; Tea Collective — Yunnan Cane Sonata: Purple Caturra; Washed; Xishuangbanna, Yunnan
-  https://www.coffeeandteacollective.com/products/yunnan-cane-sonata
 - Coffee Afficionado — Afficionado Aileron - Peanut, Caramel, Citrus Jam - 12oz: Caturra; Washed; Brazil, Honduras · D.R. Congo
   https://www.afficionadocoffee.com/products/aileron
 - Coffee Afficionado — Afficionado Guatemala Asiodett - Maple, Date, Marzipan - 12oz: Bourbon, Catuai, Caturra, Pache, Typica; De-Pulped &amp; Washed By Hand. Fermentation Is For ~24 Hours &amp; Dried On Patio For 10-12 Days; Guatemala · Caserio Tubiboch, Huehuetenango
@@ -14806,7 +14758,7 @@ Latest catalog fetch: 2026-12-16T18:45:38.182938+00:00
   https://colorroasters.com/products/bark-at-the-moon-our-tribute-to-aldo
 - Color Coffee Roasters — Colombia Carlos Ordoñez — Anaerobic Honey: Castillo, Caturra, Tabi; Multi-Stage Anaerobic Honey; Colombia · Naranjal Alto, Nariño
   https://colorroasters.com/products/colombia-carlos-ordonez-honey
-- Color Coffee Roasters — Colombia Estrellas de Aji - Nano-lot Varietal Blend (Fresh Harvest): Bourbon Ají; Anaerobic Fermentation Washed; Colombia · Huila, Colombia
+- Color Coffee Roasters — Colombia Estrellas de Aji - Nano-lot Varietal Blend (Fresh Harvest): Bourbon Aji; Anaerobic Fermentation Washed; Colombia · Huila, Colombia
   https://colorroasters.com/products/colombia-estrellas-de-aji-nano-lot-varietal-blend-fresh-harvest
 - Color Coffee Roasters — Colombia La Roca - Anaerobic Washed Pink Bourbon: Pink Bourbon; Anaerobic Washed; Colombia · Planadas, Tolima · La Roca
   https://colorroasters.com/products/colombia-la-roca-anaerobic-washed-pink-bourbon
@@ -17236,7 +17188,7 @@ Latest catalog fetch: 2026-12-16T18:45:38.182938+00:00
   https://www.dogwoodcoffee.com/products/ethiopia-bochessa-natural
 - Dogwood Coffee Co. (Non-Retail Location) — ETHIOPIA // KAYON MOUNTAIN HONEY: Heirloom; Honey; Ethiopia · Guji
   https://www.dogwoodcoffee.com/products/ethiopia-kayon-mountain-honey
-- Dogwood Coffee Co. (Non-Retail Location) — ETHIOPIA // WASHED SUKE QUTO: Kurume, Wolicho; Washed Processed Green Storage: Grain Pro; Ethiopia · Odo Shakisso, Guji Zone · Suke Quto And Small Landholders
+- Dogwood Coffee Co. (Non-Retail Location) — ETHIOPIA // WASHED SUKE QUTO: Kurume, Wolisho; Washed Processed Green Storage: Grain Pro; Ethiopia · Odo Shakisso, Guji Zone · Suke Quto And Small Landholders
   https://www.dogwoodcoffee.com/products/ethiopia-suke-quto-washed
 - Dogwood Coffee Co. (Non-Retail Location) — GUATEMALA // VIRGILIO MARTINEZ WASHED: Bourbon, Catimor, Caturra, Maragogipe, Pache; Washed; Guatemala · Huehuetenango · Virgilio Martinez
   https://www.dogwoodcoffee.com/products/guatemala-virgilio-martinez-washed
@@ -17518,7 +17470,7 @@ Latest catalog fetch: 2026-12-16T18:45:38.182938+00:00
   https://www.doubleshotcoffee.com/products/volcancitos-natural
 - Downtown Coffee Honolulu — 100% Kona Coffee: Typica; Washed; Kona, Big Island
   https://www.dtcoffee.com/shop/kona-fancy-8zswr-gmfr3
-- Downtown Coffee Honolulu — Dark Roast Blend: Typica, Yellow Catuaia; Raisin Natural, Washed; Waialua, Oahu, Hawaii
+- Downtown Coffee Honolulu — Dark Roast Blend: Typica, Yellow Catuai; Raisin Natural, Washed; Waialua, Oahu, Hawaii
   https://www.dtcoffee.com/shop/dark-roast-blend
 - Downtown Coffee Honolulu — Downtown Blend: Typica, Yellow Caturra; Washed, Raisin Natural; Kaanapali, Maui, Waialua Oahu, And Kau, Big Island
   https://www.dtcoffee.com/shop/downtown-blend
@@ -21640,7 +21592,7 @@ Latest catalog fetch: 2026-12-16T18:45:38.182938+00:00
   https://www.greatcirclecoffee.com/products/getachew-zekele-tero-farm
 - Great Circle Coffee Roasters — Hanan Million - Buku Natural: Natural
   https://www.greatcirclecoffee.com/products/hanan-getachew-hambella-buku-natural
-- Great Circle Coffee Roasters — La Josefina Sudán Rumé / Natural Extended Fermentation: Sudán Rumé; 120-Hour Anaerobic Fermentation In Cherry; Cayambe-Coca
+- Great Circle Coffee Roasters — La Josefina Sudán Rumé / Natural Extended Fermentation: Sudan Rume; 120-Hour Anaerobic Fermentation In Cherry; Cayambe-Coca
   https://www.greatcirclecoffee.com/products/la-josefina-sudan-rume
 - Great Circle Coffee Roasters — La Josefina Typica Mejorado: Typica Mejorado; 96-Hour Anaerobic Fermentation In Cherry; Ecuador
   https://www.greatcirclecoffee.com/products/copy-la-josefina-typica-mejorado
@@ -21650,7 +21602,7 @@ Latest catalog fetch: 2026-12-16T18:45:38.182938+00:00
   https://www.greatcirclecoffee.com/products/loma-bonita
 - Great Circle Coffee Roasters — Lugmapata Típica Mejorado Anaerobic Washed: Typica Mejorado; Anaerobic Washed; Ecuador · Chimborazo, Ecuador
   https://www.greatcirclecoffee.com/products/lugmapata-tipica-mejorado-anaerobic-washed
-- Great Circle Coffee Roasters — Marlon Bolaños Bourbon Ají: Bourbon Ají; Fermented &amp; Washed; Acevedo, Huila
+- Great Circle Coffee Roasters — Marlon Bolaños Bourbon Ají: Bourbon Aji; Fermented &amp; Washed; Acevedo, Huila
   https://www.greatcirclecoffee.com/products/marlon-bolanos-bourbon-aji
 - Great Circle Coffee Roasters — Oaxaca San Isidro Zoquiapam: Context
   https://www.greatcirclecoffee.com/products/oaxaca-san-isidro
@@ -25948,9 +25900,9 @@ Latest catalog fetch: 2026-12-16T18:45:38.182938+00:00
   https://jimmysjava.com/products/4oz-bag-of-kenya-kiplal-aa-dark-roast-coffee
 - Jimmy's Java — 4oz Bag of Kenya Kiplal AA Medium Roast Coffee: Batian, Ruiru 11, SL28, SL34; Washed; Kenya · Kericho County · Kiplal
   https://jimmysjava.com/products/4oz-bag-of-kenya-kiplal-aa-medium-roast
-- Jimmy's Java — 4oz Bag of Monsoon Malabar Dark Roast Coffee (Dr Bombay): Cauwery, Kent; Other Drying; India · Madikeri
+- Jimmy's Java — 4oz Bag of Monsoon Malabar Dark Roast Coffee (Dr Bombay): Cauvery, Kent; Other Drying; India · Madikeri
   https://jimmysjava.com/products/4oz-bag-of-monsoon-malabar-dark-roast-coffee-dr-bombay
-- Jimmy's Java — 4oz Bag of Monsoon Malabar Medium Roast Coffee: Cauwery, Kent; Other Drying; India · Madikeri
+- Jimmy's Java — 4oz Bag of Monsoon Malabar Medium Roast Coffee: Cauvery, Kent; Other Drying; India · Madikeri
   https://jimmysjava.com/products/4oz-bag-of-monsoon-malabar-medium-roast-coffee
 - Jimmy's Java — 4oz Bag of Sumatran Takengon KKGO Dark Roast Coffee: Bourbon, Catimor, S795, Typica; Wet Hulled; Takengon · Koperasi Kopi Gayo Organic Cooperative
   https://jimmysjava.com/products/4oz-bag-of-sumatran-takengon-kkgo-dark-roast-coffee
@@ -26044,7 +25996,7 @@ Latest catalog fetch: 2026-12-16T18:45:38.182938+00:00
   https://jimmysjava.com/products/smooth-coffee-matlacha-midnight
 - Jimmy's Java — Mexican Chipas Medium Roast Coffee: Bourbon, Garnica, Oro Azteca, Typica; Honey &amp; Natural; Mexico · Chipas · Bats’Il Maya
   https://jimmysjava.com/products/mex-org-chipas-a
-- Jimmy's Java — Monsoon Malabar Dark Roast Coffee (Dr Bombay): Cauwery, Kent; Other Drying; India · Madikeri
+- Jimmy's Java — Monsoon Malabar Dark Roast Coffee (Dr Bombay): Cauvery, Kent; Other Drying; India · Madikeri
   https://jimmysjava.com/products/monsooned-malabar-dark-roast-dr-bombay
 - Jimmy's Java — Monsoon Malabar Low Acid Light Roast Coffee
   https://jimmysjava.com/products/monsooned-malabar-light-roast
@@ -32656,7 +32608,7 @@ Latest catalog fetch: 2026-12-16T18:45:38.182938+00:00
   https://www.mothershipcoffee.com/products/guatemala-cafe-feminino
 - Mothership Coffee — Mexico Cafe Femenino: Bourbon, Mundo Novo, Typica; Washed; Mexico · Chiapas
   https://www.mothershipcoffee.com/products/mexico-union-majomut
-- Mothership Coffee — Mexico Decaf: Bourbon, Caturra, Márago, Marsellesa, Oro Azteca, Peñasco, Typica; Sugarcane Decaffeination (Ea); Mexico · Chiapas Co-Op: Smallholder Farms
+- Mothership Coffee — Mexico Decaf: Bourbon, Caturra, Marago, Marsellesa, Oro Azteca, Penasco, Typica; Sugarcane Decaffeination (Ea); Mexico · Chiapas Co-Op: Smallholder Farms
   https://www.mothershipcoffee.com/products/mexico-decaf
 - Mothership Coffee — Peru Penachi: Bourbon, Caturra, Pache, Typica; Washed; Peru · Amazonas
   https://www.mothershipcoffee.com/products/peruvian-coffee-beans
@@ -32700,7 +32652,7 @@ Latest catalog fetch: 2026-12-16T18:45:38.182938+00:00
   https://mountainbirdcoffee.com/product/costa-rica/
 - Mountain Bird Coffee Company — Dang Good Decaf: Swiss Water Processed Caffeine: 99.7% Caffeine-Free
   https://mountainbirdcoffee.com/product/dang-good-decaf/
-- Mountain Bird Coffee Company — Ethiopia: Heirloom, Kurume, Welicho; Ethiopia · Yirgacheffe Reko · Region: Yirgacheffe Reko
+- Mountain Bird Coffee Company — Ethiopia: Heirloom, Kurume, Wolisho; Ethiopia · Yirgacheffe Reko · Region: Yirgacheffe Reko
   https://mountainbirdcoffee.com/product/ethiopia/
 - Mountain Bird Coffee Company — Finca La Laja: Caturra, Garnica; Mexico · Huatusco • Mexico
   https://mountainbirdcoffee.com/product/finca-la-laja/
@@ -33852,7 +33804,7 @@ Latest catalog fetch: 2026-12-16T18:45:38.182938+00:00
   https://www.northerncoffeeworks.com/products/boundary-waters-mexico-comon-yaj-noptic-fto
 - Northern Coffeeworks — CABIN VIBES: Washed
   https://www.northerncoffeeworks.com/products/cabin-vibes-colombia-narino-fudam-fto
-- Northern Coffeeworks — COCA-COLA PROCESS ETHIOPIA: Heirloom, Kurume, Welicho; Ethiopia
+- Northern Coffeeworks — COCA-COLA PROCESS ETHIOPIA: Heirloom, Kurume, Wolisho; Ethiopia
   https://www.northerncoffeeworks.com/products/coca-cola-process-ethiopia
 - Northern Coffeeworks — DAYLIGHT SAVINGS BLEND: Castillo, Catuai, IHCAFE 90, Typica; Natural &amp; Washed
   https://www.northerncoffeeworks.com/products/daylight-savings-blend
@@ -33866,7 +33818,7 @@ Latest catalog fetch: 2026-12-16T18:45:38.182938+00:00
   https://www.northerncoffeeworks.com/products/honduras-natural-field-blend
 - Northern Coffeeworks — KENYA MUGAYA: SL28, SL34; Washed; Kenya
   https://www.northerncoffeeworks.com/products/kenya-mugaya
-- Northern Coffeeworks — LADY'S SLIPPER: Heirloom, Kurume, Welicho; Washed
+- Northern Coffeeworks — LADY'S SLIPPER: Heirloom, Kurume, Wolisho; Washed
   https://www.northerncoffeeworks.com/products/ladys-slipper
 - Northern Coffeeworks — MANOS JUNTAS COLOMBIA: Castillo, Colombia, F6; Natural; Colombia
   https://www.northerncoffeeworks.com/products/manos-juntas-colombia
@@ -34724,7 +34676,7 @@ Latest catalog fetch: 2026-12-16T18:45:38.182938+00:00
   https://www.onelinecoffee.com/products/colombia-el-puente-1
 - One Line Coffee — Colombia Finca Lote #2: Caturra, Pink Bourbon; Colombia · Santa Maria · Huila · Lote #2
   https://www.onelinecoffee.com/products/colombia-finca-lote-2
-- One Line Coffee — Colombia La Victoria: Bourbon, Castillo, Caturra, Chiroso, Pink Bourbon, San Bernando, Typica; Fully Washed. 24 Hours Of Fermentation In Cherry With Another 36-72 After Depulping. Patio Dried; Colombia · Huila Municipalities: Santa Maria &amp; Palermo Association: Productores Del Futuro
+- One Line Coffee — Colombia La Victoria: Bourbon, Castillo, Caturra, Chiroso, Pink Bourbon, San Bernardo, Typica; Fully Washed. 24 Hours Of Fermentation In Cherry With Another 36-72 After Depulping. Patio Dried; Colombia · Huila Municipalities: Santa Maria &amp; Palermo Association: Productores Del Futuro
   https://www.onelinecoffee.com/products/colombia-la-victoria
 - One Line Coffee — Costa Rica Sabana Redonda: Villa Sarchi; Costa Rica · Sabanilla de Alajuela, Central Valley Micromill: Las Lajas · Sabana Redonda
   https://www.onelinecoffee.com/products/costa-rica-sabana-redonda
@@ -44140,7 +44092,7 @@ Latest catalog fetch: 2026-12-16T18:45:38.182938+00:00
   https://millcoffee.com/products/good-life-blend
 - The Mill Coffee and Tea — Good Life Blend - Fundraising
   https://millcoffee.com/products/good-life-blend-fundraising-coffee
-- The Mill Coffee and Tea — Guatemalan: Anacafé 14, Catimor, Sarchimo; Washed; Guatemala · San Mateo Ixtatán, Huehuetenango, Guatemala
+- The Mill Coffee and Tea — Guatemalan: Anacafé 14, Catimor, Sarchimor; Washed; Guatemala · San Mateo Ixtatán, Huehuetenango, Guatemala
   https://millcoffee.com/products/guatemalan
 - The Mill Coffee and Tea — Hawaiian Kona: Bourbon, Caturra, Kona Typica; Washed; Kona District, Hawaii
   https://millcoffee.com/products/hawaiian-kona
@@ -44624,7 +44576,7 @@ Latest catalog fetch: 2026-12-16T18:45:38.182938+00:00
   https://www.ticoroasters.com/products/tico-coffee-roasters-stainless-steel-water-bottle-with-a-straw-lid
 - Tico Coffee Roasters — Tico Coffee Roasters Team Member Apron
   https://www.ticoroasters.com/products/tico-coffee-roasters-team-member-apron
-- Tico Coffee Roasters — Wake Up Call: Acaiá, Acauã, Castillo, Catiguá Mg1, Caturra, Colombia, Mundo Novo, Paraiso, Red Catuai, Topazio, Typica, Yellow Catuai; Fully Washed, Natural; Brazil, Colombia · Various Farms
+- Tico Coffee Roasters — Wake Up Call: Acaiá, Acauã, Castillo, Catigua Mg1, Caturra, Colombia, Mundo Novo, Paraiso, Red Catuai, Topazio, Typica, Yellow Catuai; Fully Washed, Natural; Brazil, Colombia · Various Farms
   https://www.ticoroasters.com/products/wake-up-call
 - Timeless Coffee Roasters — BADTOWN BLEND: Washed
   https://timelesscoffee.com/products/badtown-blend
@@ -44632,7 +44584,7 @@ Latest catalog fetch: 2026-12-16T18:45:38.182938+00:00
   https://timelesscoffee.com/products/black-sails-dark-roast
 - Timeless Coffee Roasters — Coffee Subscriptions
   https://timelesscoffee.com/products/coffee-subscriptions
-- Timeless Coffee Roasters — DECAF DOOWUTCHYALIKE SWISS WATER PROCESS: Swiss Water Process
+- Timeless Coffee Roasters — DECAF DOOWUTCHYALIKE SWISS WATER PROCESS: Swiss Water
   https://timelesscoffee.com/products/decaf-colombia-organic-swiss-water-process
 - Timeless Coffee Roasters — HONDURAS COPAN CAFESCOR - ORGANIC: Bourbon, Caturra; Honduras
   https://timelesscoffee.com/products/honduras-ocotepeque-copy
@@ -44684,7 +44636,7 @@ Latest catalog fetch: 2026-12-16T18:45:38.182938+00:00
   https://www.tinyfootprintcoffee.com/products/cold-press-elixir-cold-brew-coffee-blend
 - Tiny Footprint Coffee — Decent Espresso Digital Thermometer
   https://www.tinyfootprintcoffee.com/products/decent-therm
-- Tiny Footprint Coffee — Ethiopia - Guji | Suke Quto Grade 1 | Fully Washed | Light Roast: Kurume, Welicho; Washed; Ethiopia · Oromia, Guji Zone Roast: Light
+- Tiny Footprint Coffee — Ethiopia - Guji | Suke Quto Grade 1 | Fully Washed | Light Roast: Kurume, Wolisho; Washed; Ethiopia · Oromia, Guji Zone Roast: Light
   https://www.tinyfootprintcoffee.com/products/ethiopia-guji-suke-quto-grade-1-fully-washed-light-roast
 - Tiny Footprint Coffee — Ethiopia Yirgacheffe | Bedhatu Jibicho | Natural Process - Dark Roast: Heirloom; Natural; Ethiopia · Gedeb District, Gedeo Zone, Southern Nations, Nationalities, And Peoples' Region, (Historically Referred To As Yirgacheffe In The Coffee Trade)
   https://www.tinyfootprintcoffee.com/products/ethiopia-yirgacheffe-bedhatu-jibicho-dark-roast
@@ -45090,7 +45042,7 @@ Latest catalog fetch: 2026-12-16T18:45:38.182938+00:00
   https://www.trailheadcoffeeroasters.com/coffee-shop/p/diner-deluxe-coffee
 - Trailhead Coffee Roasters — GUATEMALA | #1 since 2009 | harvested by women | supporting women: Guatemala
   https://www.trailheadcoffeeroasters.com/coffee-shop/p/guatemala
-- Trailhead Coffee Roasters — MORNING BLEND | reliable + dependable + unbreakable.: Bourbon, Catimos, Catuai, Typica, Villalobos; Washed
+- Trailhead Coffee Roasters — MORNING BLEND | reliable + dependable + unbreakable.: Bourbon, Catimor, Catuai, Typica, Villalobos; Washed
   https://www.trailheadcoffeeroasters.com/coffee-shop/p/morning-blend
 - Trailhead Coffee Roasters — PINK BOURBON | aroma of fallen apples | on warm grass: Pink Bourbon; Natural, Fermented, Sun Dried; Colombia · Quindio, Colombia 1400Masl
   https://www.trailheadcoffeeroasters.com/coffee-shop/p/pink-bourbon-super-light-roast
@@ -46470,7 +46422,7 @@ Latest catalog fetch: 2026-12-16T18:45:38.182938+00:00
   https://vividcoffee.com/shop/la-soledad
 - Vivid Coffee Roasters — Gakuyuini AA, Kenya: SL28, SL34; Washed; Kenya · Kirinyaga
   https://vividcoffee.com/shop/gakuyuini
-- Vivid Coffee Roasters — Gamaliel Ríos Ortíz, Mexico - Natural Process Peñasco: Peñasco; Natural; Mexico
+- Vivid Coffee Roasters — Gamaliel Ríos Ortíz, Mexico - Natural Process Peñasco: Penasco; Natural; Mexico
   https://vividcoffee.com/shop/gamaliel-natural
 - Vivid Coffee Roasters — Gesha, Nidia Enríquez, Colombia: Gesha; Colombia
   https://vividcoffee.com/shop/gesha-nidia-enrquez-colombia
@@ -47400,7 +47352,7 @@ Latest catalog fetch: 2026-12-16T18:45:38.182938+00:00
   https://wateravenuecoffee.com/products/colombia-bochica
 - Water Avenue Coffee — Early Bird Blend
   https://wateravenuecoffee.com/products/early-bird-blend
-- Water Avenue Coffee — El Salvador Ayutepeque: Bourbon, Castillo, Pache San Ramón; Washed; El Salvador · Apaneca-Illamatepec, Santa Ana Department
+- Water Avenue Coffee — El Salvador Ayutepeque: Bourbon, Castillo, Pache San Ramon; Washed; El Salvador · Apaneca-Illamatepec, Santa Ana Department
   https://wateravenuecoffee.com/products/12oz-el-salvador-cuatro-m
 - Water Avenue Coffee — Ethiopia Limmu Kossa: Ethiopia
   https://wateravenuecoffee.com/products/ethiopia-limmu-kossa

@@ -24,15 +24,15 @@ const CoffeeTable = (() => {
   const required = ['roaster', 'roaster_location', 'coffee', 'date_fetched', 'bag_price', 'bag_quantity_g',
     'price_per_250g', 'origin_country', 'origin_city', 'origin_region', 'origin_farm', 'varietal', 'process', 'roast_level', 'blend'];
   const missingModes = {all:[], comparison:['bag_price','bag_quantity_g','price_per_250g'],
-    metadata:['origin_country','varietal','process'], complete:required};
+    metadata:['origin_country','varietal','process_group'], complete:required};
   const requiredFields = (mode, displayed = required) => mode === 'complete' ? displayed.filter(key => key !== 'distance_km') : missingModes[mode] || [];
-  const defaultColumns = Object.freeze(['roaster','coffee','origin_country','varietal','process','price_per_250g','roaster_region']);
+  const defaultColumns = Object.freeze(['roaster','coffee','origin_country','varietal','process_group','price_per_250g','roaster_region']);
   const additionalColumns = Object.freeze([
     ['origin_farm','Farm'],
     ['roast_level','Roast level'], ['origin_city','Origin city'], ['bag_price','Bag price'],
     ['bag_quantity_g','Bag grams'], ['roaster_location','Roaster location'], ['distance_km','Distance'],
     ['date_fetched','Date fetched'], ['harvest','Harvest'], ['origin_region','Region / locality'],
-    ['blend','Blend?'], ['process_group','Process group'], ['multiple_varieties','Multiple varieties?'],
+    ['blend','Blend?'], ['process','Process detail'], ['multiple_varieties','Multiple varieties?'],
     ['coffee_type','Coffee type'],
     ['roaster_city','Roaster city'],
   ]);
@@ -63,6 +63,31 @@ const CoffeeTable = (() => {
     return key === 'distance_km'
       ? distanceKm(state.nearLat, state.nearLon, row.roaster_latitude, row.roaster_longitude) == null
       : hasUnknowns(row, [key]);
+  }
+  function savedPriceRanges(params) {
+    const read = key => {
+      const value = params.get(key);
+      return value != null && value !== '' && Number.isFinite(Number(value)) && Number(value) >= 0 ? value : '';
+    };
+    const result = {priceMin:read('price_min'), priceMax:read('price_max'),
+      bagPriceMin:read('bag_min'), bagPriceMax:read('bag_max')};
+    // Older shared links used one range whose scale depended on a dropdown.
+    if (params.get('price_ranges') !== '2' && params.get('price_field') === 'bag_price') {
+      result.bagPriceMin = result.bagPriceMin || result.priceMin;
+      result.bagPriceMax = result.bagPriceMax || result.priceMax;
+      result.priceMin = ''; result.priceMax = '';
+    }
+    return result;
+  }
+  // Put ordinary coffee prices within easy reach while preserving the full
+  // catalogue range. Numeric inputs still accept any exact dollar amount.
+  function pricePosition(value, ceiling, focus) {
+    return 1000 * (value / (value + focus)) / (ceiling / (ceiling + focus));
+  }
+  function positionPrice(position, ceiling, focus) {
+    if (position >= 1000) return ceiling;
+    const fraction = Math.max(0,position) / 1000 * (ceiling / (ceiling + focus));
+    return focus * fraction / (1 - fraction);
   }
   const facetKey = value => String(value).toLocaleLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').trim();
   function restoreSelection(saved, available, aliases={}) {
@@ -97,12 +122,14 @@ const CoffeeTable = (() => {
       const missingMode = state.unknownMode || (state.hideUnknowns ? 'complete' : 'all');
       const required = state.requiredFields ?? requiredFields(missingMode, state.visibleFields);
       if (required.some(key => missingField(row, key, state))) return false;
-      const priceKey = state.priceField === 'bag_price' ? 'bag_price' : 'price_per_250g';
-      for (const [bound, direction] of [[state.priceMin, 1], [state.priceMax, -1]]) {
-        if (bound == null || bound === '') continue;
-        const value = Number(bound);
-        if (!Number.isFinite(value) || value < 0 || !Number.isFinite(row[priceKey]) ||
-            (row[priceKey] - value) * direction < 0) return false;
+      for (const [priceKey, minimum, maximum] of [
+          ['price_per_250g', state.priceMin, state.priceMax], ['bag_price', state.bagPriceMin, state.bagPriceMax]]) {
+        for (const [bound, direction] of [[minimum, 1], [maximum, -1]]) {
+          if (bound == null || bound === '') continue;
+          const value = Number(bound);
+          if (!Number.isFinite(value) || value < 0 || !Number.isFinite(row[priceKey]) ||
+              (row[priceKey] - value) * direction < 0) return false;
+        }
       }
       if (state.radiusEnabled) {
         const distance = distanceKm(state.nearLat, state.nearLon, row.roaster_latitude, row.roaster_longitude);
@@ -119,7 +146,7 @@ const CoffeeTable = (() => {
         const age = now - Date.parse(row.date_fetched), recentDays = Number(state.recentDays ?? 7);
         if (!(recentDays > 0 && Number.isFinite(recentDays) && age >= 0 && age <= recentDays * 86400000)) return false;
       }
-      if (query && ![row.roaster, row.roaster_location, row.coffee, row.location, row.varietal, row.process, row.roast_level, row.harvest].join(" ")
+      if (query && ![row.roaster, row.roaster_location, row.coffee, row.location, row.varietal, row.process, row.process_group, row.roast_level, row.harvest].join(" ")
         .toLocaleLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").includes(query)) return false;
       return Object.entries(state.selected).every(([key, selected]) => values(row,key).some(value => selected.has(value)));
     });
@@ -140,23 +167,23 @@ const CoffeeTable = (() => {
     return available;
   }
   return {compare, filter, label, values, hasUnknowns, distanceKm, requiredFields, restoreSelection, defaults, savedFilters, facetAvailability,
-    defaultColumns, additionalColumns, visibleColumns, decodeOffers, savedRequiredFields, missingField};
+    defaultColumns, additionalColumns, visibleColumns, decodeOffers, savedRequiredFields, missingField, savedPriceRanges, pricePosition, positionPrice};
 })();
 if (typeof module !== "undefined") module.exports = CoffeeTable;
 
 if (typeof document !== "undefined") (async () => {
   const $ = id => document.getElementById(id);
-  const fields = [["roaster", "Roaster"], ["origin_country", "Country"], ["varietal", "Varietal(s)"], ["process", "Process"],
-    ["process_group", "Process group"], ["harvest", "Harvest"], ["origin_city", "Origin city"],
+  const fields = [["roaster", "Roaster"], ["origin_country", "Country"], ["varietal", "Varietal(s)"], ["process_group", "Process group"],
+    ["process", "Process detail"], ["harvest", "Harvest"], ["origin_city", "Origin city"],
     ["origin_region", "Region / locality"], ["origin_farm", "Farm"], ["roast_level", "Roast level"],
     ["blend", "Blend?"], ["multiple_varieties", "Multiple varieties?"], ["coffee_type", "Coffee type"], ["roaster_region", "Roaster state"], ["roaster_city", "Roaster city"]];
   const headers = [...document.querySelectorAll('#coffee-table th[data-key]')];
   const allKeys = headers.map(th => th.dataset.key);
-  const basicFacets = new Set(['roaster','origin_country','varietal','process','roaster_region','roaster_city']);
+  const basicFacets = new Set(['roaster','origin_country','varietal','process_group','roaster_region']);
   const additional = new Set();
   let keys = [...CoffeeTable.defaultColumns];
   const state = {search: "", currency: "USD", recent: false, recentDays:7, ...CoffeeTable.defaults, radiusEnabled:false,
-    priceField:'price_per_250g', priceMin:'', priceMax:'', nearLat:null, nearLon:null, radiusKm:null, selected: {}, sort: "price_per_250g", direction: 1, page: 0};
+    priceMin:'', priceMax:'', bagPriceMin:'', bagPriceMax:'', nearLat:null, nearLon:null, radiusKm:null, selected: {}, sort: "price_per_250g", direction: 1, page: 0};
   const facetControls = new Map();
   const pageSize = 50;
   let offers = [];
@@ -168,9 +195,11 @@ if (typeof document !== "undefined") (async () => {
     if (state.recent) params.set("recent", "1");
     if (state.recentDays !== 7) params.set('recent_days',String(state.recentDays));
     params.set('required', JSON.stringify(state.requiredFields));
-    if (state.priceField !== 'price_per_250g') params.set('price_field', state.priceField);
+    params.set('price_ranges','2');
     if (state.priceMin !== '') params.set('price_min', state.priceMin);
     if (state.priceMax !== '') params.set('price_max', state.priceMax);
+    if (state.bagPriceMin !== '') params.set('bag_min', state.bagPriceMin);
+    if (state.bagPriceMax !== '') params.set('bag_max', state.bagPriceMax);
     if (state.sort !== 'distance_km') params.set("sort", state.sort);
     params.set("direction", String(state.direction));
     if (additional.size) params.set('columns', JSON.stringify(CoffeeTable.additionalColumns.map(([key])=>key).filter(key=>additional.has(key))));
@@ -204,6 +233,7 @@ if (typeof document !== "undefined") (async () => {
         if (input.checked) additional.add(key);
         else {
           additional.delete(key);
+          if (key === 'bag_price') {state.bagPriceMin = ''; state.bagPriceMax = '';}
           const control = facetControls.get(key);
           if (control && !basicFacets.has(key)) state.selected[key] = new Set(control.values);
           if (state.sort === key) {state.sort = 'price_per_250g'; state.direction = 1;}
@@ -311,17 +341,77 @@ if (typeof document !== "undefined") (async () => {
       $(id).addEventListener('click', () => {state.requiredFields = [...fields]; state.page = 0; render();});
     }
   }
+  const priceControls = [
+    {prefix:'price', field:'price_per_250g', minKey:'priceMin', maxKey:'priceMax'},
+    {prefix:'bag-price', field:'bag_price', minKey:'bagPriceMin', maxKey:'bagPriceMax'},
+  ];
+  const priceScales = new Map();
   function updatePriceControls() {
-    $('price-field').value = state.priceField;
-    $('price-sort').value = state.sort === state.priceField ? String(state.direction) : 'table';
-    $('price-min').value = state.priceMin; $('price-max').value = state.priceMax;
-    const maximum = offers.reduce((max, row) => Number.isFinite(row[state.priceField]) ? Math.max(max, row[state.priceField]) : max, 0);
-    const slider = $('price-slider');
-    slider.max = Math.max(1, Math.ceil(maximum), Number(state.priceMax) || 0);
-    slider.value = state.priceMax === '' ? slider.max : state.priceMax;
-    $('price-status').textContent = state.priceMin === '' && state.priceMax === '' ? 'No price limit applied.' :
-      Number(state.priceMin) > Number(state.priceMax) && state.priceMax !== '' ? 'Minimum exceeds maximum.' :
-      `${state.priceMin === '' ? 'No minimum' : '$' + state.priceMin} – ${state.priceMax === '' ? 'no maximum' : '$' + state.priceMax} (${state.priceField === 'bag_price' ? 'bag price' : 'per 250g'}).`;
+    $('bag-price-filter').hidden = !additional.has('bag_price');
+    for (const {prefix,field,minKey,maxKey} of priceControls) {
+      const minimum = state[minKey], maximum = state[maxKey];
+      $(prefix+'-min').value = minimum; $(prefix+'-max').value = maximum;
+      $(prefix+'-sort').value = state.sort === field ? String(state.direction) : 'table';
+      if (!priceScales.has(field)) {
+        const prices=offers.map(row=>row[field]).filter(value=>Number.isFinite(value) && value>0).sort((a,b)=>a-b);
+        priceScales.set(field,{maximum:prices.at(-1)||1, focus:prices[Math.floor(prices.length/2)]||1});
+      }
+      const {maximum:catalogMax,focus}=priceScales.get(field);
+      const ceiling = Math.max(1,Math.ceil(catalogMax),Number(minimum)||0,Number(maximum)||0);
+      const low = minimum === '' ? 0 : Math.max(0,Number(minimum));
+      const high = maximum === '' ? ceiling : Math.max(0,Number(maximum));
+      const lower = $(prefix+'-lower'), upper = $(prefix+'-upper'), range = $(prefix+'-range');
+      lower.max = 1000; upper.max = 1000;
+      const lowPoint=CoffeeTable.pricePosition(Math.min(low,high),ceiling,focus),highPoint=CoffeeTable.pricePosition(Math.max(low,high),ceiling,focus);
+      lower.value=lowPoint;upper.value=highPoint;
+      range.dataset.ceiling=ceiling;range.dataset.focus=focus;
+      lower.setAttribute('aria-valuemax',String(highPoint)); upper.setAttribute('aria-valuemin',String(lowPoint));
+      lower.setAttribute('aria-valuetext',minimum === '' ? 'No minimum' : '$'+minimum);
+      upper.setAttribute('aria-valuetext',maximum === '' ? 'No maximum' : '$'+maximum);
+      range.style.setProperty('--lower',`${lowPoint/10}%`);
+      range.style.setProperty('--upper',`${highPoint/10}%`);
+      lower.style.zIndex = low === ceiling ? '3' : '2';
+      $(prefix+'-status').textContent = minimum === '' && maximum === '' ? 'No price limits applied.' :
+        low > high ? 'Minimum exceeds maximum.' :
+        `${minimum === '' ? 'No minimum' : '$'+minimum} – ${maximum === '' ? 'no maximum' : '$'+maximum}.`;
+    }
+  }
+  function bindPriceControls() {
+    for (const {prefix,field,minKey,maxKey} of priceControls) {
+      $(prefix+'-sort').addEventListener('change', e => {
+        if (e.target.value === 'table') return;
+        state.sort=field; state.direction=Number(e.target.value); state.page=0; render();
+      });
+      for (const [suffix,key] of [['min',minKey],['max',maxKey]]) {
+        $(prefix+'-'+suffix).addEventListener('input',e=>{state[key]=e.target.value;state.page=0;render();});
+      }
+      const move = (side,value) => {
+        const low=Number(state[minKey])||0,high=state[maxKey]===''?Number($(prefix+'-range').dataset.ceiling):Number(state[maxKey]);
+        state[side === 'lower' ? minKey : maxKey]=String(side === 'lower' ? Math.min(value,high) : Math.max(value,low));
+        state.page=0;render();
+      };
+      for (const side of ['lower','upper']) $(prefix+'-'+side).addEventListener('input',e=>{
+        const range=$(prefix+'-range');
+        move(side,Math.round(CoffeeTable.positionPrice(Number(e.target.value),Number(range.dataset.ceiling),Number(range.dataset.focus))*100)/100);
+      });
+      // Both native range thumbs share one visual track. Track clicks/drags
+      // select the nearer endpoint; keyboard input uses the native controls.
+      const range=$(prefix+'-range');let dragSide;
+      const pointValue=e=>{
+        const box=range.getBoundingClientRect(),position=Math.max(0,Math.min(1,(e.clientX-box.left)/box.width))*1000;
+        return Math.round(CoffeeTable.positionPrice(position,Number(range.dataset.ceiling),Number(range.dataset.focus))*100)/100;
+      };
+      range.addEventListener('pointerdown',e=>{
+        if(e.target.tagName==='INPUT')return;
+        const value=pointValue(e);
+        const position=CoffeeTable.pricePosition(value,Number(range.dataset.ceiling),Number(range.dataset.focus));
+        dragSide=Math.abs(position-Number($(prefix+'-lower').value))<=Math.abs(position-Number($(prefix+'-upper').value))?'lower':'upper';
+        range.setPointerCapture(e.pointerId);move(dragSide,value);
+      });
+      range.addEventListener('pointermove',e=>{if(dragSide)move(dragSide,pointValue(e));});
+      range.addEventListener('pointerup',()=>{dragSide=undefined;});
+      range.addEventListener('pointercancel',()=>{dragSide=undefined;});
+    }
   }
   function render() {
     updatePriceControls();
@@ -368,7 +458,7 @@ if (typeof document !== "undefined") (async () => {
             td.title = row.metadata_review || row.varietal_source || 'No variety extracted';
             if (row.metadata_review) { const warning=make('span','Source conflict · name used');warning.className='date-note metadata-warning';td.append(warning); }
           }
-          if (key === 'process') td.title = row.process_source || 'No processing method disclosed';
+          if (key === 'process' || key === 'process_group') td.title = row.process_source || 'No processing method disclosed';
           if (key === 'harvest') td.title = value ? 'Green coffee harvest as published by the roaster; omitted date details remain unknown' : 'No harvest date or window disclosed';
           if (key === 'blend') td.title = [row.blend_kind, row.blend_evidence].filter(Boolean).join(': ');
           if (key === 'roast_level') td.title = row.roast_level_source || 'No roast level extracted; roaster labels are not calibrated across companies';
@@ -427,11 +517,8 @@ if (typeof document !== "undefined") (async () => {
       if ((!basicFacets.has(key) && initialParams.has(key)) || initialParams.get('sort') === key) additional.add(key);
     }
     state.requiredFields = CoffeeTable.savedRequiredFields(initialParams, CoffeeTable.visibleColumns(additional));
-    state.priceField = initialParams.get('price_field') === 'bag_price' ? 'bag_price' : 'price_per_250g';
-    for (const [key, param] of [['priceMin','price_min'],['priceMax','price_max']]) {
-      const saved = initialParams.get(param);
-      state[key] = saved != null && saved !== '' && Number.isFinite(Number(saved)) && Number(saved) >= 0 ? saved : '';
-    }
+    Object.assign(state,CoffeeTable.savedPriceRanges(initialParams));
+    if (state.bagPriceMin !== '' || state.bagPriceMax !== '') additional.add('bag_price');
     if (allKeys.includes(initialParams.get("sort"))) state.sort = initialParams.get("sort");
     if (initialParams.get("direction") === "-1") state.direction = -1;
     $("search").value = state.search; $("recent").checked = state.recent;
@@ -477,18 +564,7 @@ if (typeof document !== "undefined") (async () => {
     $("search").addEventListener("input", e => {state.search = e.target.value; state.page = 0; clearTimeout(searchTimer); searchTimer=setTimeout(render,120);});
     $("recent").addEventListener("change", e => {state.recent = e.target.checked; state.page = 0; render();});
     $('recent-days').addEventListener('input', e => {state.recentDays=Number(e.target.value);state.page=0;render();});
-    $('price-field').addEventListener('change', e => {
-      state.priceField = e.target.value; state.sort = state.priceField; state.direction = 1;
-      if (state.priceField === 'bag_price') additional.add('bag_price');
-      state.page = 0; render();
-    });
-    $('price-sort').addEventListener('change', e => {
-      if (e.target.value === 'table') return;
-      state.sort = state.priceField; state.direction = Number(e.target.value); state.page = 0; render();
-    });
-    for (const [id, key] of [['price-min','priceMin'],['price-max','priceMax'],['price-slider','priceMax']]) {
-      $(id).addEventListener('input', e => {state[key] = e.target.value; state.page = 0; render();});
-    }
+    bindPriceControls();
     $('weight-op').addEventListener('change', e => {state.weightOp=e.target.value; $('weight-g').disabled=state.weightOp==='any'; state.page=0;render();});
     $('weight-g').addEventListener('input', e => {state.weightG=e.target.value;state.page=0;render();});
     $("reset").addEventListener("click", () => {
@@ -497,7 +573,7 @@ if (typeof document !== "undefined") (async () => {
       state.sort = 'price_per_250g'; state.direction = 1;
       Object.assign(state, CoffeeTable.defaults);
       state.requiredFields = [...CoffeeTable.requiredFields('metadata')];
-      state.priceField = 'price_per_250g'; state.priceMin = ''; state.priceMax = '';
+      state.priceMin = ''; state.priceMax = ''; state.bagPriceMin = ''; state.bagPriceMax = '';
       clearNearby();
       $('weight-op').value=state.weightOp;$('weight-g').value=state.weightG;$('weight-g').disabled=state.weightOp==='any';
       $("search").value = ""; $("recent").checked = false;

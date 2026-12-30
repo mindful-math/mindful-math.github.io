@@ -2,9 +2,9 @@ const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const {compare, filter, hasUnknowns, distanceKm, restoreSelection, defaults, savedFilters, facetAvailability, values, defaultColumns, visibleColumns} = require('../coffee/coffee.js');
 const rows = [
-  {roaster:'A', coffee:'El Diviso', currency:'USD', bag_price:100, price_per_250g:10, varietal:'Pink Bourbon', process:'Honey', location:'Colombia', date_fetched:'2026-12-13T12:00:00Z'},
-  {roaster:'B', coffee:'Gesha', currency:'USD', bag_price:20, price_per_250g:null, varietal:'Gesha', process:'Washed', date_fetched:'2026-11-01T12:00:00Z'},
-  {roaster:'C', coffee:'Coffee', currency:'CAD', bag_price:1, price_per_250g:1, varietal:'Pink Bourbon', process:'Honey'},
+  {roaster:'A', coffee:'El Diviso', currency:'USD', bag_price:100, price_per_250g:10, varietal:'Pink Bourbon', process:'Honey',process_group:'Honey', location:'Colombia', date_fetched:'2026-12-13T12:00:00Z'},
+  {roaster:'B', coffee:'Gesha', currency:'USD', bag_price:20, price_per_250g:null, varietal:'Gesha', process:'Washed',process_group:'Washed', date_fetched:'2026-11-01T12:00:00Z'},
+  {roaster:'C', coffee:'Coffee', currency:'CAD', bag_price:1, price_per_250g:1, varietal:'Pink Bourbon', process:'Honey',process_group:'Honey'},
 ];
 test('dictionary catalogue decoding preserves values and accepts legacy data', () => {
   const {decodeOffers} = require('../coffee/coffee.js');
@@ -22,11 +22,11 @@ test('dictionary catalogue decoding preserves values and accepts legacy data', (
   assert.throws(()=>decodeOffers({...payload,offer_columns:{value:{values:[],indices:[0,0,0]}}}),/Invalid catalogue value index/);
 });
 test('farm is optional and extra columns follow a stable order', () => {
-  assert.deepEqual(visibleColumns(new Set()), ['roaster','coffee','origin_country','varietal','process','price_per_250g','roaster_region']);
-  assert.deepEqual(visibleColumns(new Set(['origin_farm','roast_level','invalid'])), ['roaster','coffee','origin_country','varietal','process','price_per_250g','origin_farm','roaster_region','roast_level']);
+  assert.deepEqual(visibleColumns(new Set()), ['roaster','coffee','origin_country','varietal','process_group','price_per_250g','roaster_region']);
+  assert.deepEqual(visibleColumns(new Set(['origin_farm','roast_level','invalid'])), ['roaster','coffee','origin_country','varietal','process_group','price_per_250g','origin_farm','roaster_region','roast_level']);
 });
 test('complete mode requires only displayed fields while metadata defaults remain active', () => {
-  const row = {origin_farm:'El Diviso',roaster:'A',roaster_region:'New York',coffee:'Coffee',currency:'USD',origin_country:'Brazil',varietal:'Bourbon',process:'Natural',price_per_250g:20};
+  const row = {origin_farm:'El Diviso',roaster:'A',roaster_region:'New York',coffee:'Coffee',currency:'USD',origin_country:'Brazil',varietal:'Bourbon',process:'Natural',process_group:'Natural',price_per_250g:20};
   const state = {currency:'USD',search:'',selected:{},unknownMode:'complete',visibleFields:visibleColumns(new Set(['distance_km']))};
   assert.equal(filter([row],state).length,1);
   state.visibleFields = visibleColumns(new Set(['origin_city']));
@@ -34,7 +34,7 @@ test('complete mode requires only displayed fields while metadata defaults remai
   assert.equal(filter([{...row,origin_city:'Pitalito'}],state).length,1);
   state.unknownMode = 'metadata';
   assert.equal(filter([row],state).length,1);
-  assert.equal(filter([{...row,process:'Unknown'}],state).length,0);
+  assert.equal(filter([{...row,process_group:'Unknown'}],state).length,0);
 });
 test('harvest is optional, searchable and filterable at its published precision', () => {
   const offers = ['March 2025','2025','March',''].map(harvest => ({currency:'USD',harvest}));
@@ -84,7 +84,7 @@ test('weight comparisons exclude bulk and unknown weights and combine with other
 test('roast and blend filters combine; hiding unknown fields is opt-in', () => {
   const complete={roaster:'A',roaster_location:'Raleigh, NC',coffee:'Coffee',date_fetched:'2026-12-13T12:00:00Z',currency:'USD',
     bag_price:20,bag_quantity_g:250,price_per_250g:20,origin_country:'Colombia',origin_city:'Pitalito',origin_region:'Huila',
-    origin_farm:'El Diviso',varietal:'Pink Bourbon',process:'Washed',roast_level:'Light',blend:'No'};
+    origin_farm:'El Diviso',varietal:'Pink Bourbon',process:'Washed',process_group:'Washed',roast_level:'Light',blend:'No'};
   const missing={...complete,coffee:'Unknown farm',origin_farm:''};
   const blend={...complete,coffee:'Blend',blend:'Yes',roast_level:'Medium'};
   const state={currency:'USD',search:'',selected:{},hideUnknowns:false};
@@ -109,14 +109,14 @@ test('distance uses city coordinates and only excludes unlocated roasters when e
 });
 test('missing-data modes separate useful comparisons from every-field completeness', () => {
   const row={currency:'USD',coffee:'Coffee',bag_price:20,bag_quantity_g:250,price_per_250g:20,
-    origin_country:'Brazil',varietal:'Yellow Bourbon',process:'Natural',origin_city:'',origin_farm:''};
+    origin_country:'Brazil',varietal:'Yellow Bourbon',process:'Natural',process_group:'Natural',origin_city:'',origin_farm:''};
   const state={currency:'USD',search:'',selected:{},unknownMode:'all'};
   assert.equal(filter([row],state).length,1);
   state.unknownMode='comparison';assert.equal(filter([row],state).length,1);
   state.unknownMode='metadata';assert.equal(filter([row],state).length,1);
   state.unknownMode='complete';assert.equal(filter([row],state).length,0);
   state.unknownMode='comparison';assert.equal(filter([{...row,bag_quantity_g:null}],state).length,0);
-  state.unknownMode='metadata';assert.equal(filter([{...row,process:''}],state).length,0);
+  state.unknownMode='metadata';assert.equal(filter([{...row,process_group:''}],state).length,0);
 });
 test('region facets match the disclosed region or address state independently', () => {
   const row={currency:'USD',origin_regions:['Campos das Vertentes','Minas Gerais']};
@@ -134,11 +134,11 @@ test('saved facet selections survive canonical spelling and address corrections'
 test('default views keep all bag sizes and saved filters preserve explicit choices', () => {
   assert.deepEqual(savedFilters(new URLSearchParams()), defaults);
   const offers = [
-    {currency:'USD',bag_quantity_g:454,origin_country:'Colombia',varietal:'Caturra',process:'Washed'},
-    {currency:'USD',bag_quantity_g:500,origin_country:'Brazil',varietal:'Bourbon',process:'Natural'},
-    {currency:'USD',bag_quantity_g:1000,origin_country:'Brazil',varietal:'Bourbon',process:'Natural'},
-    {currency:'USD',bag_quantity_g:250,origin_country:'Unknown',varietal:'Bourbon',process:'Natural'},
-    {currency:'USD',bag_quantity_g:null,origin_country:'Brazil',varietal:'Bourbon',process:'Natural'},
+    {currency:'USD',bag_quantity_g:454,origin_country:'Colombia',varietal:'Caturra',process:'Washed',process_group:'Washed'},
+    {currency:'USD',bag_quantity_g:500,origin_country:'Brazil',varietal:'Bourbon',process:'Natural',process_group:'Natural'},
+    {currency:'USD',bag_quantity_g:1000,origin_country:'Brazil',varietal:'Bourbon',process:'Natural',process_group:'Natural'},
+    {currency:'USD',bag_quantity_g:250,origin_country:'Unknown',varietal:'Bourbon',process:'Natural',process_group:'Natural'},
+    {currency:'USD',bag_quantity_g:null,origin_country:'Brazil',varietal:'Bourbon',process:'Natural',process_group:'Natural'},
   ];
   const state = {currency:'USD',search:'',selected:{},...defaults};
   assert.deepEqual(filter(offers,state).map(r=>r.bag_quantity_g),[454,500,1000,null]);
@@ -151,10 +151,10 @@ test('default views keep all bag sizes and saved filters preserve explicit choic
 
 test('facet availability follows radius, metadata and other enums without erasing selections', () => {
   const offers = [
-    {roaster:'Reston A',currency:'USD',bag_quantity_g:250,origin_country:'Colombia',varietals:['Caturra','Bourbon'],varietal:'Caturra, Bourbon',process:'Washed',roaster_latitude:38.9586,roaster_longitude:-77.3570},
-    {roaster:'Reston B',currency:'USD',bag_quantity_g:500,origin_country:'Brazil',varietals:['Bourbon'],varietal:'Bourbon',process:'Natural',roaster_latitude:38.96,roaster_longitude:-77.35},
-    {roaster:'Far away',currency:'USD',bag_quantity_g:250,origin_country:'Brazil',varietals:['Gesha'],varietal:'Gesha',process:'Washed',roaster_latitude:45,roaster_longitude:-74},
-    {roaster:'Bulk only',currency:'USD',bag_quantity_g:1000,origin_country:'Brazil',varietals:['Gesha'],varietal:'Gesha',process:'Washed',roaster_latitude:38.96,roaster_longitude:-77.35},
+    {roaster:'Reston A',currency:'USD',bag_quantity_g:250,origin_country:'Colombia',varietals:['Caturra','Bourbon'],varietal:'Caturra, Bourbon',process:'Washed',process_group:'Washed',roaster_latitude:38.9586,roaster_longitude:-77.3570},
+    {roaster:'Reston B',currency:'USD',bag_quantity_g:500,origin_country:'Brazil',varietals:['Bourbon'],varietal:'Bourbon',process:'Natural',process_group:'Natural',roaster_latitude:38.96,roaster_longitude:-77.35},
+    {roaster:'Far away',currency:'USD',bag_quantity_g:250,origin_country:'Brazil',varietals:['Gesha'],varietal:'Gesha',process:'Washed',process_group:'Washed',roaster_latitude:45,roaster_longitude:-74},
+    {roaster:'Bulk only',currency:'USD',bag_quantity_g:1000,origin_country:'Brazil',varietals:['Gesha'],varietal:'Gesha',process:'Washed',process_group:'Washed',roaster_latitude:38.96,roaster_longitude:-77.35},
     {roaster:'Missing process',currency:'USD',bag_quantity_g:250,origin_country:'Brazil',varietals:['Gesha'],varietal:'Gesha',process:'Unknown',roaster_latitude:38.96,roaster_longitude:-77.35},
   ];
   const selected = Object.fromEntries(['roaster','varietal','process','origin_country'].map(key=>[key,new Set(offers.flatMap(row=>values(row,key)))]));
@@ -214,10 +214,10 @@ test('fetch-age filter is opt-in, editable and excludes unknown or future dates'
 
 test('explicit missing-data requirements span hidden columns and preserve empty saved selections', () => {
   const {savedRequiredFields} = require('../coffee/coffee.js');
-  assert.deepEqual(savedRequiredFields(new URLSearchParams()), ['origin_country','varietal','process']);
+  assert.deepEqual(savedRequiredFields(new URLSearchParams()), ['origin_country','varietal','process_group']);
   assert.deepEqual(savedRequiredFields(new URLSearchParams({required:'[]'})), []);
   assert.deepEqual(savedRequiredFields(new URLSearchParams({required:'["origin_farm","harvest","bogus","harvest"]'})), ['origin_farm','harvest']);
-  const row={currency:'USD',origin_country:'Brazil',varietal:'Bourbon',process:'Natural',harvest:'2026'};
+  const row={currency:'USD',origin_country:'Brazil',varietal:'Bourbon',process:'Natural',process_group:'Natural',harvest:'2026'};
   const state={currency:'USD',search:'',selected:{},unknownMode:'metadata',requiredFields:['harvest']};
   assert.equal(filter([row],state).length,1);
   assert.equal(filter([{...row,harvest:''}],state).length,0);
@@ -227,12 +227,28 @@ test('explicit missing-data requirements span hidden columns and preserve empty 
   assert.equal(filter([{...row,roaster_latitude:38,roaster_longitude:-77}],{...state,requiredFields:['distance_km'],nearLat:38,nearLon:-77}).length,1);
 });
 test('price limits are opt-in and operate on the selected scale with inclusive endpoints', () => {
-  const state={currency:'USD',search:'',selected:{},requiredFields:[],priceField:'price_per_250g',priceMin:'',priceMax:''};
+  const state={currency:'USD',search:'',selected:{},requiredFields:[],priceMin:'',priceMax:'',bagPriceMin:'',bagPriceMax:''};
   const offers=[{currency:'USD',bag_price:20,price_per_250g:10},{currency:'USD',bag_price:40,price_per_250g:20},
     {currency:'USD',bag_price:5,price_per_250g:null}];
   assert.equal(filter(offers,state).length,3);
   assert.deepEqual(filter(offers,{...state,priceMin:'10',priceMax:'10'}),[offers[0]]);
-  assert.deepEqual(filter(offers,{...state,priceField:'bag_price',priceMax:'20'}),[offers[0],offers[2]]);
+  assert.deepEqual(filter(offers,{...state,bagPriceMax:'20'}),[offers[0],offers[2]]);
   assert.equal(filter(offers,{...state,priceMin:'30',priceMax:'20'}).length,0);
   assert.equal(filter(offers,{...state,priceMin:'invalid'}).length,0);
+  assert.deepEqual(filter(offers,{...state,priceMin:'5',priceMax:'15',bagPriceMin:'15',bagPriceMax:'25'}),[offers[0]]);
+  assert.equal(filter(offers,{...state,priceMin:'15',bagPriceMax:'20'}).length,0);
+  const {savedPriceRanges}=require('../coffee/coffee.js');
+  assert.deepEqual(savedPriceRanges(new URLSearchParams({price_ranges:'2',price_min:'10',price_max:'30',bag_min:'12',bag_max:'40'})),
+    {priceMin:'10',priceMax:'30',bagPriceMin:'12',bagPriceMax:'40'});
+  assert.deepEqual(savedPriceRanges(new URLSearchParams({price_field:'bag_price',price_min:'10',price_max:'20'})),
+    {priceMin:'',priceMax:'',bagPriceMin:'10',bagPriceMax:'20'});
+  assert.deepEqual(savedPriceRanges(new URLSearchParams()),{priceMin:'',priceMax:'',bagPriceMin:'',bagPriceMax:''});
+});
+
+test('two-handle slider scale preserves endpoints and exact price positions', () => {
+  const {pricePosition,positionPrice}=require('../coffee/coffee.js');
+  for(const maximum of [100,3500000])for(const value of [0,10,20,maximum]) {
+    assert.ok(Math.abs(positionPrice(pricePosition(value,maximum,20),maximum,20)-value)<.001);
+  }
+  assert.ok(pricePosition(20,3500000,20)-pricePosition(10,3500000,20)>100);
 });

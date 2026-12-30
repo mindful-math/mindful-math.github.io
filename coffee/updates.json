@@ -1,5 +1,14 @@
 [
   {
+    "id": "ed1c358145f23f37842b",
+    "date_fetched": "2026-12-30T14:30:17.418796+00:00",
+    "title": "0 new coffees; 16 bag price changes",
+    "new_coffees": [],
+    "price_changes": 16,
+    "baseline": false,
+    "table_url": "https://mindful-math.github.io/coffee/"
+  },
+  {
     "id": "ae82a52f807a7fe9d405",
     "date_fetched": "2026-12-30T02:44:54.258833+00:00",
     "title": "19 new coffees; 0 bag price changes",
@@ -195,7 +204,7 @@
         "coffee": "Nensebo - Ethiopia",
         "coffee_url": "https://arcadecoffeeroasters.com/products/san-andres-honduras-copy",
         "location": "Ethiopia",
-        "varietal": "Selective Local Varieties",
+        "varietal": "",
         "process": "Washed"
       },
       {
@@ -595,7 +604,7 @@
         "coffee": "Ethiopia Tesfaye Bekele",
         "coffee_url": "https://catandcloud.com/products/ethiopia-tesfaye-bekele-2026",
         "location": "Ethiopia · / Guji Producer Name // Tesfaye Bekele",
-        "varietal": "Kurume, Welicho",
+        "varietal": "Kurume, Wolisho",
         "process": "Washed"
       },
       {
@@ -1587,7 +1596,7 @@
         "coffee": "Ethiopia Suke Quto Honey",
         "coffee_url": "https://www.equatorcoffees.com/products/ethiopia-suke-quto-honey",
         "location": "Ethiopia · Guji Zone",
-        "varietal": "Kurume, Welicho",
+        "varietal": "Kurume, Wolisho",
         "process": "Honey"
       },
       {
@@ -3767,7 +3776,7 @@
         "coffee": "Artist Reserve: Colombia Yessica Parra - Bourbon Aji Honey MAIN HARVEST",
         "coffee_url": "https://colorroasters.com/products/artist-reserve-colombia-yessica-parra-bourbon-aji-honey-main-harvest",
         "location": "Colombia · Pitalito, Huila, Colombia",
-        "varietal": "Bourbon Ají",
+        "varietal": "Bourbon Aji",
         "process": "Honey"
       },
       {
@@ -4335,7 +4344,7 @@
         "coffee": "Nicaragua Luis Alberto Balladarez Lot 14 - Catui Rojo",
         "coffee_url": "https://drumcoffeeroasting.com/products/nicaragua-luis-alberto-balladarez-lot-14-catui-rojo",
         "location": "Nicaragua · Mozonte, Nueva Segovia",
-        "varietal": "Catuai Rojo, Or Catimor, Pacamara",
+        "varietal": "Catimor, Catuai Rojo, Pacamara",
         "process": "Natural"
       },
       {
@@ -4791,7 +4800,7 @@
         "coffee": "Peru",
         "coffee_url": "https://www.littlegoatcoffeeroasting.com/shop/peruu",
         "location": "Peru · Cajamarca",
-        "varietal": "Bourbon, Catimor, Ccaturra, Pache, Typica",
+        "varietal": "Bourbon, Catimor, Caturra, Pache, Typica",
         "process": "Washed"
       },
       {
@@ -5647,7 +5656,7 @@
         "coffee": "Colombia La Victoria",
         "coffee_url": "https://tinyarms.co/products/colombia-la-victoria-1",
         "location": "Colombia",
-        "varietal": "Alongside Castillo, Caturra, Chiroso, Colombia, Pink Bourbon, San Bernardo, Typica",
+        "varietal": "Castillo, Caturra, Chiroso, Colombia, Pink Bourbon, San Bernardo, Typica",
         "process": "Washed"
       },
       {
@@ -5663,7 +5672,7 @@
         "coffee": "El Platanillo, Pura Fruta",
         "coffee_url": "https://upperleftroasters.com/products/el-platanillo-pura-fruta-fellow-drops-1",
         "location": "Guatemala · San Rafael Pie de La Cuesta, San Marcos",
-        "varietal": "Bourbon, Yellow Icat",
+        "varietal": "Bourbon, Yellow Icatu",
         "process": "Natural"
       },
       {
@@ -5767,7 +5776,7 @@
         "coffee": "Guatemala Tojquia",
         "coffee_url": "https://wonderstate.com/products/organic-guatemala-tojquia",
         "location": "Guatemala · San Martin Cuchumatan, Huehuetenango",
-        "varietal": "Anacafe, Bourbon, Caturra, Sarchimor",
+        "varietal": "Anacafé, Bourbon, Caturra, Sarchimor",
         "process": "Washed"
       },
       {
@@ -5815,7 +5824,7 @@
         "coffee": "Organic Colombia Agua Blanca",
         "coffee_url": "https://wonderstate.com/products/colombia-agua-blanca",
         "location": "Colombia · Agua Blanca, Inza Municipality, Cauca Department",
-        "varietal": "Bourbon, Castilo, Caturra, Typica, Variety Colombia",
+        "varietal": "Bourbon, Castillo, Caturra, Colombia, Typica",
         "process": "Classic Washed & Sun-Dried On Patios & Raised Beds"
       },
       {
@@ -5855,7 +5864,7 @@
         "coffee": "Organic Mexico Santuario",
         "coffee_url": "https://wonderstate.com/products/organic-mexico-santuario",
         "location": "Mexico · Santuario, Chiapas",
-        "varietal": "Anacafe, Bourbon, Caturra, Pacamara, Typica",
+        "varietal": "Anacafé, Bourbon, Caturra, Pacamara, Typica",
         "process": "Classic Washed & Sundried On Patios"
       },
       {
@@ -51071,238 +51080,6 @@
         "process": ""
       },
       {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Ampersand",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/ampersand-2",
-        "location": "Honduras, Tanzania",
-        "varietal": "",
-        "process": "Washed"
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Ampersand",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/ampersand-1",
-        "location": "Honduras, Tanzania",
-        "varietal": "",
-        "process": "Washed"
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Black Gold",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/yunnan-red-red",
-        "location": "China · Yunnan Province",
-        "varietal": "",
-        "process": ""
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Burundi Basambo",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/burundi-basambo",
-        "location": "Burundi · Kayanza",
-        "varietal": "Red Bourbon",
-        "process": "Natural"
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Burundi Busambo",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/burundi-remera-copy",
-        "location": "Burundi · Kayanza",
-        "varietal": "Red Bourbon",
-        "process": "Natural"
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Burundi Remera",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/burundi-remera-1",
-        "location": "Burundi · Kayanza",
-        "varietal": "Red Bourbon",
-        "process": "Washed"
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Burundi Remera",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/burundi-remera",
-        "location": "Burundi · Kayanza",
-        "varietal": "Red Bourbon",
-        "process": "Washed"
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Coffee Club",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/coffee-club-presale",
-        "location": "",
-        "varietal": "",
-        "process": ""
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Easy Ride",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/amp",
-        "location": "Bolivia · Caranavi",
-        "varietal": "",
-        "process": "Washed"
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Easy Ride",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/easy-ride",
-        "location": "Mexico · Veracruz, Alititude: 1400- 1500 Masl",
-        "varietal": "",
-        "process": "Washed"
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Evil Dead | (Middle Of Beyond Exclusive)",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/evil-dead-middle-of-beyond-exclusive",
-        "location": "",
-        "varietal": "",
-        "process": ""
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Flash Brew",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/flash-brew",
-        "location": "Rwanda · Nyamasheke",
-        "varietal": "Bourbon",
-        "process": "Washed"
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Golden Honey, Red",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/copy-of-honey-orchid-60-g",
-        "location": "China · Yunnan Province",
-        "varietal": "",
-        "process": "Honey"
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Holiday Blend",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/holiday-blend-2025",
-        "location": "",
-        "varietal": "",
-        "process": ""
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Mao Feng",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/mao-feng-1",
-        "location": "China · Yunnan Province",
-        "varietal": "",
-        "process": ""
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Private Label Roasting",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/privatelabel",
-        "location": "",
-        "varietal": "",
-        "process": ""
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Re-Animator | (Middle Of Beyond Exclusive)",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/re-animator-middle-of-beyond-exclusive",
-        "location": "",
-        "varietal": "",
-        "process": ""
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Silver Needles, White",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/silver-needles-white-1",
-        "location": "China · Yunnan Province",
-        "varietal": "",
-        "process": ""
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Steel Frame",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/steel-frame-ws",
-        "location": "Peru · Cajamarca",
-        "varietal": "Castillo, Catu, Caturra, Pache",
-        "process": "Washed"
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Steel Frame",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/steel-frame",
-        "location": "Honduras · Santa Barbara Cortes",
-        "varietal": "",
-        "process": "Washed"
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Sugarcane Decaf",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/sugarcane-decaf-ws",
-        "location": "Valle de Cauca",
-        "varietal": "Castillo, Catimor",
-        "process": "Sugarcane/Ethyl Acetate"
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Sugarcane Decaf",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/sugarcane-decaf",
-        "location": "Colombia · Viejo Caldas",
-        "varietal": "Castillo, Caturra",
-        "process": "Sugarcane/Ethyl Acetate"
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Tandem",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/tandem-ws",
-        "location": "",
-        "varietal": "",
-        "process": ""
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Tandem",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/tandem",
-        "location": "",
-        "varietal": "",
-        "process": ""
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Tanzania Peaberry",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/tanzania-peaberry-1",
-        "location": "Tanzania · Southern",
-        "varietal": "Bourbon, Kent, Typica",
-        "process": "Washed"
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Tanzania Peaberry",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/tanzania-peaberry",
-        "location": "Tanzania · Southern",
-        "varietal": "Bourbon, Kent, Typica",
-        "process": "Washed"
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Toppers Blend | (Middle Of Beyond Exclusive)",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/toppers-blend-middle-of-beyond-exclusive",
-        "location": "",
-        "varietal": "",
-        "process": ""
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Yunnan Black",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/yunnan-red-red-1",
-        "location": "China · Yunnan Province",
-        "varietal": "",
-        "process": ""
-      },
-      {
-        "roaster": "Coffee & Tea Collective",
-        "coffee": "Yunnan Cane Sonata",
-        "coffee_url": "https://www.coffeeandteacollective.com/products/yunnan-cane-sonata",
-        "location": "Xishuangbanna, Yunnan",
-        "varietal": "Purple Caturra",
-        "process": "Washed"
-      },
-      {
         "roaster": "Coffee Afficionado",
         "coffee": "Afficionado Aileron - Peanut, Caramel, Citrus Jam - 12oz",
         "coffee_url": "https://www.afficionadocoffee.com/products/aileron",
@@ -59083,7 +58860,7 @@
         "coffee": "Colombia Estrellas de Aji - Nano-lot Varietal Blend (Fresh Harvest)",
         "coffee_url": "https://colorroasters.com/products/colombia-estrellas-de-aji-nano-lot-varietal-blend-fresh-harvest",
         "location": "Colombia · Huila, Colombia",
-        "varietal": "Bourbon Ají",
+        "varietal": "Bourbon Aji",
         "process": "Anaerobic Fermentation Washed"
       },
       {
@@ -68803,7 +68580,7 @@
         "coffee": "ETHIOPIA // WASHED SUKE QUTO",
         "coffee_url": "https://www.dogwoodcoffee.com/products/ethiopia-suke-quto-washed",
         "location": "Ethiopia · Odo Shakisso, Guji Zone · Suke Quto And Small Landholders",
-        "varietal": "Kurume, Wolicho",
+        "varietal": "Kurume, Wolisho",
         "process": "Washed Processed Green Storage: Grain Pro"
       },
       {
@@ -69931,7 +69708,7 @@
         "coffee": "Dark Roast Blend",
         "coffee_url": "https://www.dtcoffee.com/shop/dark-roast-blend",
         "location": "Waialua, Oahu, Hawaii",
-        "varietal": "Typica, Yellow Catuaia",
+        "varietal": "Typica, Yellow Catuai",
         "process": "Raisin Natural, Washed"
       },
       {
@@ -86419,7 +86196,7 @@
         "coffee": "La Josefina Sudán Rumé / Natural Extended Fermentation",
         "coffee_url": "https://www.greatcirclecoffee.com/products/la-josefina-sudan-rume",
         "location": "Cayambe-Coca",
-        "varietal": "Sudán Rumé",
+        "varietal": "Sudan Rume",
         "process": "120-Hour Anaerobic Fermentation In Cherry"
       },
       {
@@ -86459,7 +86236,7 @@
         "coffee": "Marlon Bolaños Bourbon Ají",
         "coffee_url": "https://www.greatcirclecoffee.com/products/marlon-bolanos-bourbon-aji",
         "location": "Acevedo, Huila",
-        "varietal": "Bourbon Ají",
+        "varietal": "Bourbon Aji",
         "process": "Fermented & Washed"
       },
       {
@@ -103651,7 +103428,7 @@
         "coffee": "4oz Bag of Monsoon Malabar Dark Roast Coffee (Dr Bombay)",
         "coffee_url": "https://jimmysjava.com/products/4oz-bag-of-monsoon-malabar-dark-roast-coffee-dr-bombay",
         "location": "India · Madikeri",
-        "varietal": "Cauwery, Kent",
+        "varietal": "Cauvery, Kent",
         "process": "Other Drying"
       },
       {
@@ -103659,7 +103436,7 @@
         "coffee": "4oz Bag of Monsoon Malabar Medium Roast Coffee",
         "coffee_url": "https://jimmysjava.com/products/4oz-bag-of-monsoon-malabar-medium-roast-coffee",
         "location": "India · Madikeri",
-        "varietal": "Cauwery, Kent",
+        "varietal": "Cauvery, Kent",
         "process": "Other Drying"
       },
       {
@@ -104035,7 +103812,7 @@
         "coffee": "Monsoon Malabar Dark Roast Coffee (Dr Bombay)",
         "coffee_url": "https://jimmysjava.com/products/monsooned-malabar-dark-roast-dr-bombay",
         "location": "India · Madikeri",
-        "varietal": "Cauwery, Kent",
+        "varietal": "Cauvery, Kent",
         "process": "Other Drying"
       },
       {
@@ -130483,7 +130260,7 @@
         "coffee": "Mexico Decaf",
         "coffee_url": "https://www.mothershipcoffee.com/products/mexico-decaf",
         "location": "Mexico · Chiapas Co-Op: Smallholder Farms",
-        "varietal": "Bourbon, Caturra, Márago, Marsellesa, Oro Azteca, Peñasco, Typica",
+        "varietal": "Bourbon, Caturra, Marago, Marsellesa, Oro Azteca, Penasco, Typica",
         "process": "Sugarcane Decaffeination (Ea)"
       },
       {
@@ -130659,7 +130436,7 @@
         "coffee": "Ethiopia",
         "coffee_url": "https://mountainbirdcoffee.com/product/ethiopia/",
         "location": "Ethiopia · Yirgacheffe Reko · Region: Yirgacheffe Reko",
-        "varietal": "Heirloom, Kurume, Welicho",
+        "varietal": "Heirloom, Kurume, Wolisho",
         "process": ""
       },
       {
@@ -135267,7 +135044,7 @@
         "coffee": "COCA-COLA PROCESS ETHIOPIA",
         "coffee_url": "https://www.northerncoffeeworks.com/products/coca-cola-process-ethiopia",
         "location": "Ethiopia",
-        "varietal": "Heirloom, Kurume, Welicho",
+        "varietal": "Heirloom, Kurume, Wolisho",
         "process": ""
       },
       {
@@ -135323,7 +135100,7 @@
         "coffee": "LADY'S SLIPPER",
         "coffee_url": "https://www.northerncoffeeworks.com/products/ladys-slipper",
         "location": "",
-        "varietal": "Heirloom, Kurume, Welicho",
+        "varietal": "Heirloom, Kurume, Wolisho",
         "process": "Washed"
       },
       {
@@ -138755,7 +138532,7 @@
         "coffee": "Colombia La Victoria",
         "coffee_url": "https://www.onelinecoffee.com/products/colombia-la-victoria",
         "location": "Colombia · Huila Municipalities: Santa Maria & Palermo Association: Productores Del Futuro",
-        "varietal": "Bourbon, Castillo, Caturra, Chiroso, Pink Bourbon, San Bernando, Typica",
+        "varietal": "Bourbon, Castillo, Caturra, Chiroso, Pink Bourbon, San Bernardo, Typica",
         "process": "Fully Washed. 24 Hours Of Fermentation In Cherry With Another 36-72 After Depulping. Patio Dried"
       },
       {
@@ -176419,7 +176196,7 @@
         "coffee": "Guatemalan",
         "coffee_url": "https://millcoffee.com/products/guatemalan",
         "location": "Guatemala · San Mateo Ixtatán, Huehuetenango, Guatemala",
-        "varietal": "Anacafé 14, Catimor, Sarchimo",
+        "varietal": "Anacafé 14, Catimor, Sarchimor",
         "process": "Washed"
       },
       {
@@ -178355,7 +178132,7 @@
         "coffee": "Wake Up Call",
         "coffee_url": "https://www.ticoroasters.com/products/wake-up-call",
         "location": "Brazil, Colombia · Various Farms",
-        "varietal": "Acaiá, Acauã, Castillo, Catiguá Mg1, Caturra, Colombia, Mundo Novo, Paraiso, Red Catuai, Topazio, Typica, Yellow Catuai",
+        "varietal": "Acaiá, Acauã, Castillo, Catigua Mg1, Caturra, Colombia, Mundo Novo, Paraiso, Red Catuai, Topazio, Typica, Yellow Catuai",
         "process": "Fully Washed, Natural"
       },
       {
@@ -178387,7 +178164,7 @@
         "coffee": "DECAF DOOWUTCHYALIKE SWISS WATER PROCESS",
         "coffee_url": "https://timelesscoffee.com/products/decaf-colombia-organic-swiss-water-process",
         "location": "",
-        "varietal": "Swiss Water Process",
+        "varietal": "Swiss Water",
         "process": ""
       },
       {
@@ -178595,7 +178372,7 @@
         "coffee": "Ethiopia - Guji | Suke Quto Grade 1 | Fully Washed | Light Roast",
         "coffee_url": "https://www.tinyfootprintcoffee.com/products/ethiopia-guji-suke-quto-grade-1-fully-washed-light-roast",
         "location": "Ethiopia · Oromia, Guji Zone Roast: Light",
-        "varietal": "Kurume, Welicho",
+        "varietal": "Kurume, Wolisho",
         "process": "Washed"
       },
       {
@@ -180219,7 +179996,7 @@
         "coffee": "MORNING BLEND | reliable + dependable + unbreakable.",
         "coffee_url": "https://www.trailheadcoffeeroasters.com/coffee-shop/p/morning-blend",
         "location": "",
-        "varietal": "Bourbon, Catimos, Catuai, Typica, Villalobos",
+        "varietal": "Bourbon, Catimor, Catuai, Typica, Villalobos",
         "process": "Washed"
       },
       {
@@ -185739,7 +185516,7 @@
         "coffee": "Gamaliel Ríos Ortíz, Mexico - Natural Process Peñasco",
         "coffee_url": "https://vividcoffee.com/shop/gamaliel-natural",
         "location": "Mexico",
-        "varietal": "Peñasco",
+        "varietal": "Penasco",
         "process": "Natural"
       },
       {
@@ -189459,7 +189236,7 @@
         "coffee": "El Salvador Ayutepeque",
         "coffee_url": "https://wateravenuecoffee.com/products/12oz-el-salvador-cuatro-m",
         "location": "El Salvador · Apaneca-Illamatepec, Santa Ana Department",
-        "varietal": "Bourbon, Castillo, Pache San Ramón",
+        "varietal": "Bourbon, Castillo, Pache San Ramon",
         "process": "Washed"
       },
       {

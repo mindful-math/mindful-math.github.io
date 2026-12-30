@@ -6,8 +6,8 @@
   <meta name="description" content="Compare coffee bag prices, sizes, varieties and processes across roasters, normalized to 250 grams.">
   <title>Comparing Roasters | ikigai</title>
   <link rel="stylesheet" href="../assets/css/main.css">
-  <link rel="stylesheet" href="coffee.css?v=3">
-  <script src="coffee.js?v=9" defer></script>
+  <link rel="stylesheet" href="coffee.css?v=4">
+  <script src="coffee.js?v=11" defer></script>
   <script src="bag-calculator.js" defer></script>
   <script src="analytics.js" defer></script>
 </head>
@@ -63,16 +63,36 @@
           </div>
           </fieldset>
           <fieldset class="filter-panel price-filter"><legend>Price</legend>
-            <div class="price-selects">
-              <label>Compare <select id="price-field"><option value="price_per_250g">Per 250g</option><option value="bag_price">Bag price</option></select></label>
-              <label>Sort <select id="price-sort"><option value="1">Low to high</option><option value="-1">High to low</option><option value="table" disabled>Table column</option></select></label>
-            </div>
-            <div class="price-inputs">
-              <label>Minimum <input id="price-min" type="number" min="0" step="0.01" placeholder="No minimum"></label>
-              <label>Maximum <input id="price-max" type="number" min="0" step="0.01" placeholder="No maximum"></label>
-            </div>
-            <label class="price-slider-label">Maximum price slider <input id="price-slider" type="range" min="0" max="100" step="0.5" value="100"></label>
-            <small id="price-status">No price limit applied.</small>
+            <section id="price-filter" class="price-range-panel" aria-labelledby="price-title">
+              <div class="price-range-heading"><h2 id="price-title">Per 250g</h2>
+                <label><span class="sr-only">Sort per 250g</span><select id="price-sort"><option value="1">Low to high</option><option value="-1">High to low</option><option value="table" disabled>Table column</option></select></label>
+              </div>
+              <div id="price-range" class="dual-range" role="group" aria-label="Per 250g range">
+                <div class="range-track"><div class="range-selection"></div></div>
+                <input id="price-lower" type="range" min="0" max="100" step="1" value="0" aria-label="Minimum price per 250g">
+                <input id="price-upper" type="range" min="0" max="100" step="1" value="100" aria-label="Maximum price per 250g">
+              </div>
+              <div class="price-inputs">
+                <label>Minimum <input id="price-min" type="number" min="0" step="0.01" placeholder="No minimum" aria-label="Minimum per 250g amount"></label>
+                <label>Maximum <input id="price-max" type="number" min="0" step="0.01" placeholder="No maximum" aria-label="Maximum per 250g amount"></label>
+              </div>
+              <small id="price-status">No price limits applied.</small>
+            </section>
+            <section id="bag-price-filter" class="price-range-panel" aria-labelledby="bag-price-title" hidden>
+              <div class="price-range-heading"><h2 id="bag-price-title">Bag price</h2>
+                <label><span class="sr-only">Sort bag price</span><select id="bag-price-sort"><option value="1">Low to high</option><option value="-1">High to low</option><option value="table" disabled>Table column</option></select></label>
+              </div>
+              <div id="bag-price-range" class="dual-range" role="group" aria-label="Bag price range">
+                <div class="range-track"><div class="range-selection"></div></div>
+                <input id="bag-price-lower" type="range" min="0" max="100" step="1" value="0" aria-label="Minimum price bag price">
+                <input id="bag-price-upper" type="range" min="0" max="100" step="1" value="100" aria-label="Maximum price bag price">
+              </div>
+              <div class="price-inputs">
+                <label>Minimum <input id="bag-price-min" type="number" min="0" step="0.01" placeholder="No minimum" aria-label="Minimum bag price amount"></label>
+                <label>Maximum <input id="bag-price-max" type="number" min="0" step="0.01" placeholder="No maximum" aria-label="Maximum bag price amount"></label>
+              </div>
+              <small id="bag-price-status">No price limits applied.</small>
+            </section>
           </fieldset>
           <fieldset class="filter-panel"><legend>Missing data</legend>
             <details id="required-data" class="required-data">
@@ -124,7 +144,7 @@
           <th scope="col" data-key="coffee"><button>Coffee</button></th>
           <th scope="col" data-key="origin_country"><button>Country</button></th>
           <th scope="col" data-key="varietal"><button>Varietal(s)</button></th>
-          <th scope="col" data-key="process"><button>Process</button></th>
+          <th scope="col" data-key="process_group"><button>Process group</button></th>
           <th scope="col" data-key="price_per_250g" class="numeric"><button>Per 250g</button></th>
           <th scope="col" data-key="origin_farm" hidden><button>Farm</button></th>
           <th scope="col" data-key="roaster_region"><button>Roaster state</button></th>
@@ -138,7 +158,7 @@
           <th scope="col" data-key="harvest" hidden><button>Harvest</button></th>
           <th scope="col" data-key="origin_region" hidden><button>Region / locality</button></th>
           <th scope="col" data-key="blend" hidden><button>Blend?</button></th>
-          <th scope="col" data-key="process_group" hidden><button>Process group</button></th>
+          <th scope="col" data-key="process" hidden><button>Process detail</button></th>
           <th scope="col" data-key="multiple_varieties" hidden><button>Multiple varieties?</button></th>
           <th scope="col" data-key="coffee_type" hidden><button>Coffee type</button></th>
           <th scope="col" data-key="roaster_city" hidden><button>Roaster city</button></th>
