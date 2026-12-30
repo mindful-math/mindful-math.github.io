@@ -252,3 +252,13 @@ test('two-handle slider scale preserves endpoints and exact price positions', ()
   }
   assert.ok(pricePosition(20,3500000,20)-pricePosition(10,3500000,20)>100);
 });
+
+test('coverage sorts counts numerically, dates chronologically and triage by remaining work', () => {
+  const {coverageCompare}=require('../coffee/coffee.js');
+  const rows=[{roaster:'Complete',available_coffees:100,pages_checked:100,missing_listings:0,triage_priority:4,catalog_fetched_at:'2026-12-30T00:00:00Z'},
+    {roaster:'Missing',available_coffees:9,pages_checked:2,missing_listings:12,triage_priority:2,catalog_fetched_at:'2026-12-01T00:00:00Z'},
+    {roaster:'Unimported',available_coffees:null,pages_checked:null,missing_listings:null,triage_priority:1,catalog_fetched_at:''}];
+  assert.deepEqual([...rows].sort((a,b)=>coverageCompare(a,b,'available_coffees')).map(r=>r.roaster),['Missing','Complete','Unimported']);
+  assert.deepEqual([...rows].sort((a,b)=>coverageCompare(a,b,'available_coffees',-1)).map(r=>r.roaster),['Complete','Missing','Unimported']);
+  assert.deepEqual([...rows].sort((a,b)=>coverageCompare(a,b)).map(r=>r.roaster),['Unimported','Missing','Complete']);
+});

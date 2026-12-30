@@ -89,6 +89,19 @@ const CoffeeTable = (() => {
     const fraction = Math.max(0,position) / 1000 * (ceiling / (ceiling + focus));
     return focus * fraction / (1 - fraction);
   }
+  function coverageCompare(a,b,key='triage_priority',direction=1) {
+    if(key==='triage_priority')return (a.triage_priority??1)-(b.triage_priority??1)
+      || (b.missing_listings??-1)-(a.missing_listings??-1)
+      || (b.pages_unchecked??-1)-(a.pages_unchecked??-1)
+      || compare(a,b,'catalog_fetched_at') || compare(a,b,'roaster');
+    const numeric=new Set(['available_coffees','pages_checked','missing_listings']);
+    const x=a[key],y=b[key];
+    if(x==null||x==='')return y==null||y===''?0:1;
+    if(y==null||y==='')return -1;
+    if(numeric.has(key))return (Number(x)-Number(y))*direction || compare(a,b,'roaster');
+    if(key==='catalog_fetched_at')return (Date.parse(x)-Date.parse(y))*direction || compare(a,b,'roaster');
+    return compare(a,b,key,direction);
+  }
   const facetKey = value => String(value).toLocaleLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').trim();
   function restoreSelection(saved, available, aliases={}) {
     const byKey=new Map(available.map(value=>[facetKey(value),value]));
@@ -167,7 +180,7 @@ const CoffeeTable = (() => {
     return available;
   }
   return {compare, filter, label, values, hasUnknowns, distanceKm, requiredFields, restoreSelection, defaults, savedFilters, facetAvailability,
-    defaultColumns, additionalColumns, visibleColumns, decodeOffers, savedRequiredFields, missingField, savedPriceRanges, pricePosition, positionPrice};
+    defaultColumns, additionalColumns, visibleColumns, decodeOffers, savedRequiredFields, missingField, savedPriceRanges, pricePosition, positionPrice, coverageCompare};
 })();
 if (typeof module !== "undefined") module.exports = CoffeeTable;
 
@@ -233,6 +246,7 @@ if (typeof document !== "undefined") (async () => {
         if (input.checked) additional.add(key);
         else {
           additional.delete(key);
+          state.requiredFields=state.requiredFields.filter(field=>field!==key);
           if (key === 'bag_price') {state.bagPriceMin = ''; state.bagPriceMax = '';}
           const control = facetControls.get(key);
           if (control && !basicFacets.has(key)) state.selected[key] = new Set(control.values);
@@ -414,6 +428,9 @@ if (typeof document !== "undefined") (async () => {
     }
   }
   function render() {
+    let revealed=false;
+    for (const [key] of CoffeeTable.additionalColumns) if (state.requiredFields.includes(key) && !additional.has(key)) {additional.add(key);revealed=true;}
+    if(revealed)$('additional-data').open=true;
     updatePriceControls();
     $('required-summary').textContent = `Require known fields (${state.requiredFields.length})`;
     for (const input of $('required-fields').querySelectorAll('input')) input.checked = state.requiredFields.includes(input.value);
@@ -470,12 +487,11 @@ if (typeof document !== "undefined") (async () => {
     }
     if (!rows.length) { const td = make("td", "No coffees match these filters."); td.colSpan = keys.length; const tr = make("tr"); tr.append(td); fragment.append(tr); }
     $("rows").replaceChildren(fragment);
-    $("count").textContent = `${rows.length.toLocaleString()} bag offers | ${new Set(rows.map(r => r.roaster)).size} roasters in this catalog.`;
+    $("count").textContent = `${rows.length.toLocaleString()} matching offers.`;
     if (state.recent) $('count').textContent += state.recentDays>0 && Number.isFinite(state.recentDays)
       ? ` Fetched within ${state.recentDays} days.` : ' Enter a positive fetch age in days.';
     if (state.weightOp !== 'any' && !(Number(state.weightG) > 0)) $('count').textContent='Enter a positive bag weight in grams to apply this comparison.';
-    if (state.requiredFields.length > 0) $('count').textContent += ' Missing-data filter is on.';
-    $('missing-summary').textContent='';
+
     if (state.requiredFields.length > 0) {
       const before=CoffeeTable.filter(offers,{...state,requiredFields:[],unknownMode:'all',hideUnknowns:false});
       const labels={origin_city:'origin city',origin_farm:'farm',origin_region:'region / locality',roast_level:'roast level',
@@ -483,13 +499,13 @@ if (typeof document !== "undefined") (async () => {
         bag_quantity_g:'bag grams',bag_price:'bag price',price_per_250g:'price per 250g',date_fetched:'fetch date'};
       const gaps=state.requiredFields.map(key=>({key,count:before.filter(row=>CoffeeTable.missingField(row,key,state)).length}))
         .filter(x=>x.count).sort((a,b)=>b.count-a.count).slice(0,3);
-      $('missing-summary').textContent=`${rows.length.toLocaleString()} of ${before.length.toLocaleString()} otherwise matching offers have the required fields. `+
+      $('count').textContent=`${rows.length.toLocaleString()} of ${before.length.toLocaleString()} matching offers have the selected fields. `+
         (gaps.length?'Most often missing: '+gaps.map(x=>`${labels[x.key] || fieldTitle(x.key)} (${x.count.toLocaleString()})`).join(', ')+'.':'');
     }
     if (state.radiusEnabled) $('count').textContent += ' Radius filter is on. Coverage is incomplete; unlocated roasters are excluded.';
     $("page-info").textContent = `Page ${state.page + 1} of ${pages}`;
     $("prev").disabled = state.page === 0; $("next").disabled = state.page === pages - 1;
-    document.querySelectorAll("th[data-key]").forEach(th => {
+    document.querySelectorAll("#coffee-table th[data-key]").forEach(th => {
       th.removeAttribute("aria-sort");
       if (th.dataset.key === state.sort) th.setAttribute("aria-sort", state.direction === 1 ? "ascending" : "descending");
     });
@@ -522,20 +538,35 @@ if (typeof document !== "undefined") (async () => {
     if (allKeys.includes(initialParams.get("sort"))) state.sort = initialParams.get("sort");
     if (initialParams.get("direction") === "-1") state.direction = -1;
     $("search").value = state.search; $("recent").checked = state.recent;
-    const ratio = (known, total) => known == null || total == null ? '—' : `${known}/${total}`;
-    const coverage=data.coverage || [];let coveragePage=0;
+    const coverage=data.coverage || [];let coveragePage=0,coverageSort='triage_priority',coverageDirection=1;
     function renderCoverage() {
+      const ordered=[...coverage].sort((a,b)=>CoffeeTable.coverageCompare(a,b,coverageSort,coverageDirection));
       const fragment=document.createDocumentFragment();
-      for(const row of coverage.slice(coveragePage*100,(coveragePage+1)*100)) {
-        const tr=make('tr'),roaster=make('td');roaster.append(link(row.roaster,row.roaster_url));tr.append(roaster);
-        for(const value of [row.coverage_status,row.checked_at || 'Unknown',row.catalog_fetched_at || 'Not imported',
-          ratio(row.pages_checked,row.available_coffees),row.available_offers ?? '—',ratio(row.country_known_offers,row.available_offers),row.excluded_coffees ?? '—'])tr.append(make('td',value));
-        fragment.append(tr);
+      for(const row of ordered.slice(coveragePage*100,(coveragePage+1)*100)) {
+        const tr=make('tr'),roaster=make('td');roaster.append(link(row.roaster,row.roaster_url));
+        const note=make('span',row.triage_status || row.coverage_status);note.className='date-note';
+        note.title=row.coverage_status || '';roaster.append(note);tr.append(roaster);
+        for(const [key,value] of [['available_coffees',row.available_coffees],['pages_checked',row.pages_checked],['missing_listings',row.missing_listings]]) {
+          const td=make('td',value==null?'—':Number(value).toLocaleString());td.className='numeric';
+          td.title=key==='missing_listings'?'Available coffee URLs seen in the fetched catalog but absent from this table. Unseen listings cannot be counted.':key==='pages_checked'?`${value??'Unknown'} pages checked; ${row.pages_unchecked??'unknown'} available product pages remain unchecked.`:'';
+          tr.append(td);
+        }
+        const date=make('td',row.catalog_fetched_at?row.catalog_fetched_at.slice(0,10):'Not fetched');
+        date.title=row.catalog_fetched_at || 'No successful catalog fetch recorded';tr.append(date);fragment.append(tr);
       }
       $('coverage-rows').replaceChildren(fragment);
       $('coverage-page').textContent=`${coverage.length?coveragePage*100+1:0}–${Math.min((coveragePage+1)*100,coverage.length)} of ${coverage.length.toLocaleString()} roasters`;
       $('coverage-prev').disabled=coveragePage===0;$('coverage-next').disabled=(coveragePage+1)*100>=coverage.length;
+      for(const th of document.querySelectorAll('#coverage-table th[data-key]')) {
+        th.removeAttribute('aria-sort');
+        if(th.dataset.key===coverageSort)th.setAttribute('aria-sort',coverageDirection===1?'ascending':'descending');
+      }
     }
+    $('coverage-sort').addEventListener('change',e=>{coverageSort=e.target.value;coverageDirection=1;coveragePage=0;renderCoverage();});
+    for(const th of document.querySelectorAll('#coverage-table th[data-key]')) th.querySelector('button').addEventListener('click',()=>{
+      if(coverageSort===th.dataset.key)coverageDirection*=-1;else{coverageSort=th.dataset.key;coverageDirection=1;}
+      $('coverage-sort').value=coverageSort;coveragePage=0;renderCoverage();
+    });
     $('coverage-prev').addEventListener('click',()=>{coveragePage--;renderCoverage();});
     $('coverage-next').addEventListener('click',()=>{coveragePage++;renderCoverage();});
     renderCoverage();
@@ -628,7 +659,7 @@ if (typeof document !== "undefined") (async () => {
         if(sequence===nearSequence)chooseLocation(position.coords.latitude,position.coords.longitude,'Your device location');
       },()=>{if(sequence===nearSequence)$('near-status').textContent='Device location was unavailable or declined. Search for a city instead.';},{enableHighAccuracy:false,timeout:10000,maximumAge:300000});
     });
-    document.querySelectorAll("th[data-key]").forEach(th => th.querySelector("button").addEventListener("click", () => {
+    document.querySelectorAll("#coffee-table th[data-key]").forEach(th => th.querySelector("button").addEventListener("click", () => {
       if (state.sort === th.dataset.key) state.direction *= -1; else {state.sort = th.dataset.key; state.direction = 1;}
       state.page = 0; render();
     }));

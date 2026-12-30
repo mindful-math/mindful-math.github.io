@@ -74,3 +74,12 @@ From the site repository, run `../coffee/coffee triage` to inspect saved catalog
 
 
 Process group is the primary column and filter. Raw normalized processing descriptions remain available as **Process detail** under Show additional data, with source wording in tooltips and exports. The country vocabulary covers all 249 ISO country/territory codes and their names; the dropdown shows only origins present after the other active filters, not every supported country. Origin matching prefers explicitly disclosed origin over an ambiguous locality name.
+
+
+## Coverage queue and Loffee Labs discovery
+
+Coverage shows sortable **Roaster, Available beans, Pages checked, Missing listings and Date fetched** columns. Work remaining prioritizes failed fetches, missing catalogs/adapters, known gaps and unchecked pages. Available beans counts distinct coffees, not bag-size variants. Missing listings counts eligible available URLs seen in fetched catalogs but absent from the table; unknown/unseen listings cannot be counted and are not shown as zero. Errors and remaining tasks appear beneath roaster names.
+
+[Loﬀee Labs' US roaster directory](https://loffeelabs.com/bean-base/search?f1=AND%3Aroaster-country%3AUSA) provides discovery leads, with prices/stock obtained directly from each storefront. The sibling coffee repository's `./coffee import-loffee` collects and checks missing stores; unsupported or failed stores stay in the queue with actual failure reasons.
+
+Selecting a missing-data requirement also selects and shows its table column. Hiding that additional column clears its requirement. The result line combines matching-offer counts with completeness and the main missing fields.

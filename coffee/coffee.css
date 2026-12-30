@@ -147,3 +147,10 @@ button:disabled { opacity: .4; cursor: default; }
 .recent-filter { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
 .recent-filter label { display: flex; align-items: center; gap: .4rem; }
 .recent-filter input[type="number"] { width: 5rem; }
+
+.coverage-sort { display: flex; align-items: center; gap: .5rem; font-size: .78rem; margin: .8rem 0; }
+#coverage-table { min-width: 750px; }
+#coverage-table td:nth-child(2) { min-width: 90px; }
+#coverage-table th button { border: 0; background: transparent; padding: 0; font-weight: 600; text-align: inherit; }
+#coverage-table th[aria-sort="ascending"] button::after { content: ' ↑'; }
+#coverage-table th[aria-sort="descending"] button::after { content: ' ↓'; }

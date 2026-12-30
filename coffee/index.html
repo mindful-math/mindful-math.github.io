@@ -7,7 +7,7 @@
   <title>Comparing Roasters | ikigai</title>
   <link rel="stylesheet" href="../assets/css/main.css">
   <link rel="stylesheet" href="coffee.css?v=4">
-  <script src="coffee.js?v=11" defer></script>
+  <script src="coffee.js?v=12" defer></script>
   <script src="bag-calculator.js" defer></script>
   <script src="analytics.js" defer></script>
 </head>
@@ -135,7 +135,7 @@
       </div>
     </details>
     <p id="count" role="status" aria-live="polite">Loading coffees…</p>
-    <p id="missing-summary" class="meta" role="status" aria-live="polite"></p>
+
     <div class="table-scroll" tabindex="0" role="region" aria-label="Coffee comparison table; scroll horizontally for all fields">
       <table id="coffee-table">
         <caption class="sr-only">Available coffee bag offers. Select a column heading to sort.</caption>
@@ -174,9 +174,10 @@
     </div>
     <section class="roaster-coverage" aria-labelledby="coverage-title">
       <h2 id="coverage-title">Roaster coverage</h2>
+      <label class="coverage-sort">Sort by <select id="coverage-sort"><option value="triage_priority">Work remaining</option><option value="roaster">Roaster</option><option value="available_coffees">Available beans</option><option value="pages_checked">Pages checked</option><option value="missing_listings">Missing listings</option><option value="catalog_fetched_at">Date fetched</option></select></label>
       <div class="table-scroll coverage-scroll" tabindex="0" role="region" aria-label="Roaster coverage table">
         <table id="coverage-table">
-          <thead><tr><th scope="col">Roaster</th><th scope="col">Coverage / status</th><th scope="col">Last checked (UTC)</th><th scope="col">Catalog fetched (UTC)</th><th scope="col">Product pages checked</th><th scope="col">Available offers</th><th scope="col">Country known</th><th scope="col">Non-current / inaccessible listings excluded</th></tr></thead>
+          <thead><tr><th scope="col" data-key="roaster"><button type="button">Roaster</button></th><th scope="col" data-key="available_coffees"><button type="button">Available beans</button></th><th scope="col" data-key="pages_checked"><button type="button">Pages checked</button></th><th scope="col" data-key="missing_listings"><button type="button">Missing listings</button></th><th scope="col" data-key="catalog_fetched_at"><button type="button">Date fetched</button></th></tr></thead>
           <tbody id="coverage-rows"></tbody>
         </table>
       </div>
@@ -185,7 +186,7 @@
         <span id="coverage-page"></span>
         <button id="coverage-next" type="button">More roasters →</button>
       </div>
-      <p class="table-links"><a href="coverage.csv" download>Download coverage CSV</a> | <a href="README.md">Sources &amp; comparison notes (README)</a></p>
+      <p class="table-links"><a href="coverage.csv" download>Download coverage CSV</a> | <a href="README.md">Sources &amp; comparison notes (README)</a> | Roaster discovery: <a href="https://loffeelabs.com/bean-base/roasters" target="_blank" rel="noopener">Loffee Labs</a></p>
     </section>
     <section id="updates" class="updates">
       <h2>Subscribe for changes</h2>
