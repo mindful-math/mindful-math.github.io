@@ -21,9 +21,9 @@ test('dictionary catalogue decoding preserves values and accepts legacy data', (
   assert.throws(()=>decodeOffers({...payload,offer_count:2}),/Invalid catalogue column/);
   assert.throws(()=>decodeOffers({...payload,offer_columns:{value:{values:[],indices:[0,0,0]}}}),/Invalid catalogue value index/);
 });
-test('farm precedes roaster state by default and extras follow a stable order', () => {
-  assert.deepEqual(visibleColumns(new Set()), ['roaster','coffee','origin_country','varietal','process','price_per_250g','origin_farm','roaster_region']);
-  assert.deepEqual(visibleColumns(new Set(['origin_farm','roast_level','invalid'])), [...defaultColumns,'roast_level']);
+test('farm is optional and extra columns follow a stable order', () => {
+  assert.deepEqual(visibleColumns(new Set()), ['roaster','coffee','origin_country','varietal','process','price_per_250g','roaster_region']);
+  assert.deepEqual(visibleColumns(new Set(['origin_farm','roast_level','invalid'])), ['roaster','coffee','origin_country','varietal','process','price_per_250g','origin_farm','roaster_region','roast_level']);
 });
 test('complete mode requires only displayed fields while metadata defaults remain active', () => {
   const row = {origin_farm:'El Diviso',roaster:'A',roaster_region:'New York',coffee:'Coffee',currency:'USD',origin_country:'Brazil',varietal:'Bourbon',process:'Natural',price_per_250g:20};
@@ -210,4 +210,29 @@ test('fetch-age filter is opt-in, editable and excludes unknown or future dates'
   for(const invalid of [0,-1,NaN,Infinity]) {
     state.recentDays=invalid;assert.equal(filter(offers,state,now).length,0);
   }
+});
+
+test('explicit missing-data requirements span hidden columns and preserve empty saved selections', () => {
+  const {savedRequiredFields} = require('../coffee/coffee.js');
+  assert.deepEqual(savedRequiredFields(new URLSearchParams()), ['origin_country','varietal','process']);
+  assert.deepEqual(savedRequiredFields(new URLSearchParams({required:'[]'})), []);
+  assert.deepEqual(savedRequiredFields(new URLSearchParams({required:'["origin_farm","harvest","bogus","harvest"]'})), ['origin_farm','harvest']);
+  const row={currency:'USD',origin_country:'Brazil',varietal:'Bourbon',process:'Natural',harvest:'2026'};
+  const state={currency:'USD',search:'',selected:{},unknownMode:'metadata',requiredFields:['harvest']};
+  assert.equal(filter([row],state).length,1);
+  assert.equal(filter([{...row,harvest:''}],state).length,0);
+  assert.equal(filter([{...row,origin_country:''}],state).length,1);
+  assert.equal(filter([{...row,harvest:''}],{...state,requiredFields:[]}).length,1);
+  assert.equal(filter([row],{...state,requiredFields:['distance_km']}).length,0);
+  assert.equal(filter([{...row,roaster_latitude:38,roaster_longitude:-77}],{...state,requiredFields:['distance_km'],nearLat:38,nearLon:-77}).length,1);
+});
+test('price limits are opt-in and operate on the selected scale with inclusive endpoints', () => {
+  const state={currency:'USD',search:'',selected:{},requiredFields:[],priceField:'price_per_250g',priceMin:'',priceMax:''};
+  const offers=[{currency:'USD',bag_price:20,price_per_250g:10},{currency:'USD',bag_price:40,price_per_250g:20},
+    {currency:'USD',bag_price:5,price_per_250g:null}];
+  assert.equal(filter(offers,state).length,3);
+  assert.deepEqual(filter(offers,{...state,priceMin:'10',priceMax:'10'}),[offers[0]]);
+  assert.deepEqual(filter(offers,{...state,priceField:'bag_price',priceMax:'20'}),[offers[0],offers[2]]);
+  assert.equal(filter(offers,{...state,priceMin:'30',priceMax:'20'}).length,0);
+  assert.equal(filter(offers,{...state,priceMin:'invalid'}).length,0);
 });

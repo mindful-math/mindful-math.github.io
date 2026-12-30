@@ -15,7 +15,22 @@ button:disabled { opacity: .4; cursor: default; }
 .controls { border: 1px solid var(--rule); border-radius: 3px; background: var(--paper-2); font-size: .78rem; }
 .controls > summary { padding: .8rem 1.1rem; cursor: pointer; font-size: .85rem; font-weight: 500; }
 .controls-body { display: grid; gap: 1rem; padding: 1.1rem; border-top: 1px solid var(--rule); }
-.controls-primary { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 1rem; align-items: end; }
+.filter-toolbar { display: flex; justify-content: flex-end; margin-bottom: .6rem; font-size: .78rem; }
+.controls-primary { display: block; }
+.controls-primary input { width: 100%; }
+.filter-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+.filter-panel { margin: 0; padding: .8rem; min-width: 0; border: 1px solid var(--rule); border-radius: 3px; }
+.filter-panel legend { padding: 0 .3rem; font-weight: 500; }
+.price-selects, .price-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-bottom: .6rem; }
+.price-filter label { display: grid; gap: .3rem; min-width: 0; }
+.price-filter input, .price-filter select { width: 100%; min-width: 0; }
+.price-slider-label { margin-bottom: .6rem; }
+.required-data summary { cursor: pointer; }
+.required-data p { margin: .6rem 0; }
+.required-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .6rem; }
+.required-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; max-height: 16rem; overflow: auto; }
+.required-fields label { display: flex; align-items: center; gap: .35rem; }
+.required-fields input { flex-shrink: 0; }
 .controls-primary > label, .controls-secondary > label:not(.recent-label) { display: grid; gap: .3rem; min-width: 0; }
 .controls-secondary { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
 .controls-secondary > label { max-width: 100%; }
@@ -28,9 +43,7 @@ button:disabled { opacity: .4; cursor: default; }
 .additional-content { display: grid; gap: 1rem; padding-top: .8rem; }
 .additional-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .4rem 1rem; }
 .additional-fields label { display: flex; align-items: center; gap: .45rem; line-height: 1.5; }
-.additional-controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
-.additional-controls .currency-filter { display: flex; gap: .5rem; align-items: center; }
-.facets:empty, .additional-controls:empty { display: none; }
+.facets:empty { display: none; }
 .nearby-filter { width: 100%; }
 .nearby-filter summary { cursor: pointer; }
 .nearby-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .7rem; padding: .8rem 0; }
@@ -73,7 +86,6 @@ button:disabled { opacity: .4; cursor: default; }
 #coffee-table [data-key="varietal"], #coffee-table [data-key="process"], #coffee-table [data-key="origin_farm"] { min-width: 150px; }
 #coffee-table [data-key="price_per_250g"] { min-width: 105px; }
 #coffee-table [data-key="roaster_region"] { min-width: 125px; }
-#coffee-table .currency-label { display: block; font-size: .65rem; font-weight: 400; }
 #coffee-table th { text-align: left; padding: 0; background: var(--paper-2); white-space: nowrap; }
 #coffee-table th button { border: none; background: transparent; width: 100%; text-align: inherit; padding: .85rem .6rem; font-weight: 600; }
 #coffee-table th[aria-sort="ascending"] button::after { content: ' ↑'; }
@@ -106,16 +118,12 @@ button:disabled { opacity: .4; cursor: default; }
 .updates li { margin: .5rem 0; }
 .subscribe-button { display: inline-block; margin: .7rem 0; border: 1px solid var(--ink); padding: .45rem .85rem; background: var(--ink); color: var(--paper); border-radius: 3px; text-decoration: none; }
 @media (max-width: 900px) {
-  .controls-primary { grid-template-columns: minmax(0, 1fr) auto; }
-  .search-label { grid-column: 1 / -1; }
-  #reset { grid-column: 2; grid-row: 2; }
-  .weight-filter { grid-column: 1; grid-row: 2; }
+  .filter-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filter-panel:last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
   .controls-body { padding: .75rem; }
-  .controls-primary { gap: .65rem; }
-  .weight-filter { grid-column: 1 / -1; }
-  #reset { grid-row: 3; }
+  .filter-columns { grid-template-columns: minmax(0, 1fr); }
   .bag-calculator { padding: .75rem; }
   .calculator-inputs { gap: .5rem; }
   .facets { position: relative; }
