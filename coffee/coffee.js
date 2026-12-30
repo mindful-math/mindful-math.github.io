@@ -156,7 +156,6 @@ if (typeof document !== "undefined") (async () => {
     state.visibleFields = keys;
     for (const th of headers) th.hidden = !keys.includes(th.dataset.key);
     $('coffee-table').classList.toggle('has-additional', additional.size > 0);
-    $('coffee-table').style.minWidth = `${920 + additional.size * 140}px`;
     for (const [key, control] of facetControls) control.details.hidden = !basicFacets.has(key) && !additional.has(key);
     for (const input of $('additional-fields').querySelectorAll('input')) input.checked = additional.has(input.value);
   }
