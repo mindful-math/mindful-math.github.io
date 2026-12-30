@@ -1,5 +1,831 @@
 <?xml version='1.0' encoding='utf-8'?>
-<feed xmlns="http://www.w3.org/2005/Atom"><id>https://mindful-math.github.io/coffee/</id><title>Coffee prices · ikigai</title><link href="https://mindful-math.github.io/coffee/" /><link href="https://mindful-math.github.io/coffee/feed.xml" rel="self" /><author><name>mindful-math</name></author><updated>2026-12-20T18:40:35.946615+00:00</updated><entry><id>urn:coffee-update:336a7068c8379bff1145</id><title>359 new coffees; 371 bag price changes</title><updated>2026-12-20T18:40:35.946615+00:00</updated><link href="https://mindful-math.github.io/coffee/" /><content type="text"># Coffee table update
+<feed xmlns="http://www.w3.org/2005/Atom"><id>https://mindful-math.github.io/coffee/</id><title>Coffee prices · ikigai</title><link href="https://mindful-math.github.io/coffee/" /><link href="https://mindful-math.github.io/coffee/feed.xml" rel="self" /><author><name>mindful-math</name></author><updated>2026-12-29T20:26:05.764715+00:00</updated><entry><id>urn:coffee-update:ff55fc570469519150e7</id><title>399 new coffees; 579 bag price changes</title><updated>2026-12-29T20:26:05.764715+00:00</updated><link href="https://mindful-math.github.io/coffee/" /><content type="text"># Coffee table update
+
+399 new coffees; 579 bag price changes
+
+Latest catalog fetch: 2026-12-29T20:26:05.764715+00:00
+
+- A Hill of Beans Coffee Roasters — Kona Extra Fancy: Washed
+  https://www.ahillofbeans.com/products/kona
+- Actual Coffee — Colombia El Nevado: Colombia
+  https://actualcoffee.com/products/colombia-el-nevado
+- Arcade Coffee Roasters — El Napoles Natural - Colombia: Castillo, Colombia; Natural; Colombia
+  https://arcadecoffeeroasters.com/products/idido-ethiopia-copy
+- Arcade Coffee Roasters — Nensebo - Ethiopia: Selective Local Varieties; Washed; Ethiopia
+  https://arcadecoffeeroasters.com/products/san-andres-honduras-copy
+- Arcade Coffee Roasters — San Andres - Honduras: Catuai, Caturra, Pacas; Washed; Honduras
+  https://arcadecoffeeroasters.com/products/idido-ethiopia-copy-1
+- Atomic — Coffee Tasting Fundamentals
+  https://atomicroastery.com/products/coffee-tasting-fundamentals
+- B&amp;W — Luis Anibal - Pink Bourbon Washed: Pink Bourbon; Washed; Colombia · Acevedo, Huila · Villa Betulia
+  https://www.blackwhiteroasters.com/products/r-luis-anibal-pink-bourbon-washed
+- B&amp;W — Sebastian Ramirez - Red Fruits Decaf: Castillo; Co-Ferment; Colombia · Quindío · El Placer
+  https://www.blackwhiteroasters.com/products/r-sebastian-ramirez-red-fruits-decaf
+- Bad Ass Coffee — 100% Kona Coffee Dark (12oz)
+  https://badasscoffee.com/products/100-kona-coffee-dark-12oz
+- Baker Mountain Roastery — Colombia Huila BCT Select: Bourbon, Castillo, Caturra, Colombia, F8, Gesha, Tabi; Washed; Colombia · Huila
+  https://bakermountainroastery.com/products/colombia-huila-bct-select
+- Baker Mountain Roastery — Ethiopia Guji Hambela: Ethiopian Heirloom; Ethiopia · Guji – Hambela
+  https://bakermountainroastery.com/products/ethiopia-guji-hambela
+- Bantam Coffee Roasters (formerly Eighty-Two Cafe) — Ethiopian: Heirloom; Washed; Sun-Dried On Raised Beds 7–10 Days; Ethiopia · Yirgacheffe, Ethiopia (Agaro Dry Mill)
+  https://bantamroasters.com/products/ethiopian
+- Bantam Coffee Roasters (formerly Eighty-Two Cafe) — Little Ground Top
+  https://bantamroasters.com/products/little-ground-top
+- Barking Dog Roasters — Nicaragua La Bastilla Anaerobic: Catuai, Caturra; Anaerobic Fermentation; Nicaragua · Jinotega, Nicaragua
+  https://www.barkingdogroasters.com/products/nicaragua-la-bastilla-anaerobic
+- Beacon Coffee Company — Barista Training (Private Session)
+  https://www.beaconcoffee.com/products/barista-training
+- Beacon Coffee Company — La Minita: Catuai, Caturra; Hydro-Washed Special Prep; Costa Rica · Tarrazu, Costa Rica
+  https://www.beaconcoffee.com/products/las-rosas-java
+- Beanetics Coffee Roasters — Bali Kintamani Natural | Beanetics Reserve: Natural, Patio-Dried As Whole Coffee Cherries; Indonesia · Kintamani, Bali
+  https://beaneticscoffee.com/products/bali-kintamani-natural-beanetics-reserve
+- Beanetics Coffee Roasters — Java - Organically Grown: Java
+  https://beaneticscoffee.com/products/java-organically-grown
+- Beanetics Coffee Roasters — Peruvian Organic: Peru
+  https://beaneticscoffee.com/products/peruvian-organic
+- Beanetics Coffee Roasters — Tanzania Peaberry — Lyamungo APK Estate | Beanetics Reserve: Bourbon, Kent, N39; Fully Washed; Raised-Bed Dried; Tanzania · Lyamungo Apk Estate, Kilimanjaro · Beanetics Reserve $26.00
+  https://beaneticscoffee.com/products/tanzania-peabody
+- Beanstock Coffee Roasters — Peru Organic Decaf: Peru
+  https://beanstockcoffee.com/products/peru-organic-decaf
+- Bent Tree Coffee Roasters — Colombia Juan Puerta Peach Co-Ferment: Castillo; Honey; Colombia · La Sirena
+  https://www.benttreecoffee.com/products/colombia-blueberry
+- Bindle Coffee — Comfort &amp; Joy Holiday Blend: Caturra, Heirloom, Typica; Washed
+  https://bindlecoffee.com/products/comfort-joy-holiday-blend
+- Birch Coffee — Birch Coffee Surplus: Indonesia · Profile/Notes
+  https://www.birchcoffee.com/products/copy-of-birch-blend
+- Black Coffee Roasting Company — Rwanda: Rwanda
+  https://www.blackcoffeeroastingco.com/product/africa-washed/
+- Black Oak Coffee Roasters — Big River - Certified Organic Half Caf
+  https://blackoakcoffee.com/products/big-river-certified-organic-half-caf
+- Black Sheep Coffee Roasters — French Roast – Direct Trade: Central And South America, Direct Trade
+  https://blacksheepcoffeeroasters.com/coffee/french-roast/
+- Black Sheep Coffee Roasters — Sunrise Blend – Dark Roast
+  https://blacksheepcoffeeroasters.com/coffee/sunrise-blend_dark-roast/
+- Blanchard's Coffee Roasting Co. — Agua Colorada: Pluma; Washed; Mexico · Oaxaca, Mexico
+  https://blanchardscoffee.com/products/agua-colorada
+- Blanchard's Coffee Roasting Co. — Finca Delicias: Pink Bourbon; Natural; Colombia · Huila, Colombia
+  https://blanchardscoffee.com/products/finca-delicias
+- BlendIn Coffee Club — Alo Morke Mini: 74158 Mini; Natural; Sidama
+  https://blendincoffeeclub.com/products/alo-morke-mini
+- BlendIn Coffee Club — Esmeralda Vista 3FB: Gesha; Washed; Quiel
+  https://blendincoffeeclub.com/products/esmeralda-vista-3fb
+- BlendIn Coffee Club — Janson Los Alpes Geisha Washed Lot 246: Gesha; Washed; Volcan
+  https://blendincoffeeclub.com/products/janson-los-alpes-geisha-washed-lot-246
+- BlendIn Coffee Club — La Josefina Typica Mejorado Honey: Typica Mejorado; Honey Oxy; Napo
+  https://blendincoffeeclub.com/products/la-josefina-typica-mejorado-honey
+- Bluebeard Coffee Roasters — Los Dos Socios | Huehuetenango, Guatemala: Bourbon, Caturra; Washed; Guatemala · El Chalum, La Libertad, Huehuetenango · Los dos Socios
+  https://bluebeardcoffee.com/products/los-dos-socios-huehuetenango-guatemala
+- Bold Bean Coffee Roasters — Guatemala - El Platanillo SL-28: SL28; Carbonic Maceration Washed; Guatemala · San Rafael Pie de La Cuesta, San Marcos, Guatemala
+  https://boldbeancoffee.com/products/guatemala-el-platanillo-sl-28
+- Brandywine — Co-Ferment Coffee Carol 2026
+  https://www.brandywinecoffeeroasters.com/products/co-ferment-coffee-carol-2026
+- Brandywine — Costa Rica - Las Lajas - Alma - Natural: Caturra; Natural / Patio &amp; Solar Dried Machine; Costa Rica
+  https://www.brandywinecoffeeroasters.com/products/costa-rica-las-lajas-alma-natural
+- Brio Coffeeworks — Burundi Rumanda: Natural; Burundi
+  https://briocoffeeworks.com/products/burundi-rumanda
+- Brioso Roastery &amp; Coffee Bar — Ethiopia Shakiso Kayon Mountain - Natural Process: Ethiopian Heirloom; Natural; Ethiopia · Shakiso, Guji · Kayon Mountain
+  https://briosocoffee.com/products/ethiopia-shakiso-kayon-mountain-natural-process
+- Broadcast Coffee — Nicaragua Pacamara Collab: Pacamara; Washed; Nicaragua · Jinotega And Matagalpa
+  https://broadcastcoffeeroasters.com/products/nicaragua-pacamara-collab
+- Buena Vista Roastery — BRAZIL ORGANIC: Brazil
+  https://bvroastery.com/products/organic-brazilian-coffee
+- Caffe Pacori — Tanzania Peaberry (Light Roast): Tanzania
+  https://www.caffepacori.com/shop/holiday-special
+- Caffé Vita Coffee — Linger: Kenya Northern Rift Valley: Kenya
+  https://www.caffevita.com/products/linger-kenya-northern-rift-valley
+- Camano Island Coffee Roasters — South American – Signature Blend – 2lb
+  https://camanoislandcoffee.com/shop-for-coffee-and-gifts/coffees-by-roast/dark-roast/south-american-signature-blend-2/
+- Camp Coffee Roasters — Resolution Blend
+  https://camproast.com/products/resolution-blend
+- Carabello Coffee — Cinnamon Creamed Honey: Honey
+  https://www.carabellocoffee.com/products/cinnamon-creamed-honey
+- Carabello Coffee — Who Dey Blend
+  https://www.carabellocoffee.com/products/who-dey-blend
+- Carolina Coffee Co — JURA Smart Connect
+  https://carolinacoffeecompany.com/products/jura-smart-connect
+- Carrabassett Coffee Company — Organic Big Carry
+  https://shop.carrabassettcoffee.com/products/organic-big-carry
+- Carrabassett Coffee Company — Organic Guatemala SHB San Marcos Entre Rios Special: Guatemala
+  https://shop.carrabassettcoffee.com/products/organic-guatemala-shb-special
+- Case Study Coffee Roasters — Decaf Honduras Organic (SWP): Bourbon, Catuai, Caturra, Typica; Process: Washed, Sun-Dried, Swiss Water; Honduras · Honduras, Multiple Regions
+  https://www.casestudycoffee.com/products/decaf-honduras-organic-swp
+- Cat and Cloud — Costa Rica Francisca Chacón Natural: Natural; Costa Rica · / Central Valley Producer Name // Francisca And Oscar Chacón
+  https://catandcloud.com/products/costa-rica-francisca-chacon-2026
+- Cat and Cloud — Ethiopia Tesfaye Bekele: Kurume, Welicho; Washed; Ethiopia · / Guji Producer Name // Tesfaye Bekele
+  https://catandcloud.com/products/ethiopia-tesfaye-bekele-2026
+- Cat and Cloud — Guatemala Santa Cruz: Bourbon, Caturra; Washed; Guatemala · / Antigua Producer Name // Luis Pedro Zelaya Zamora
+  https://catandcloud.com/products/guatemala-santa-cruz-2026
+- Cat and Cloud — Mexico Las Tejedoras: Bourbon, Typica; Washed; Mexico · / Chiapas Producer Name // Elia Angel Morales &amp; Elizabeth Gomez Sanchez
+  https://catandcloud.com/products/mexico-las-tejedoras-2026
+- CETO — Colombia Edwin Norena Peach: Caturra; Colombia · Huila, Colombia
+  https://ceto.coffee/products/colombia-edwin-norena-peach
+- CETO — Colombia La Primavera Chiroso: Chiroso; Colombia · Santa María, Huila
+  https://ceto.coffee/products/colombia-la-primavera-chiroso
+- CETO — Kenya Gathaithi AA: SL28, SL34; Kenya · Nyeri , Kenya
+  https://ceto.coffee/products/kenya-gathaithi-aa
+- CETO — Kenya Kathakwa AB: Kenya · Kibugu Farmers Cooperative Society, Embu, Kenya
+  https://ceto.coffee/products/kenya-kathakwa-ab
+- CETO — Kenya Mugaya AA: Batian, Ruiru 11, SL28, SL34; Kenya · Mutira Farmers’ Cooperative Society, Kirinyaga, Kenya
+  https://ceto.coffee/products/kenya-mugaya-aa
+- CETO — Kigezi Valley Natural: Natural; Uganda · Kigezi, South Western Uganda
+  https://ceto.coffee/products/kigezi-valley-natural
+- CETO — La Reb Pikudo Tabi: Colombia · Palestina, Huila, Colombia
+  https://ceto.coffee/products/la-reb-pikudo-tabi
+- Chrome Yellow Trading Co. — Indonesia – Java Mandiri Kopi: Sigarar Utang; Giling Basah, Semi Washed; Indonesia · West Java
+  https://chrome-yellow.com/products/indonesia-java-mandiri-kopi
+- Chrome Yellow Trading Co. — Martha Cartagena Chiroso - Colombia: Chiroso; Washed; Colombia
+  https://chrome-yellow.com/products/huxley-copy
+- Coastal Coffee Roasters Inc. — Brasilian Decaf (City+ Roast)
+  https://www.coastalcoffeeroasters.com/coffee/p/brasilian-decaf-city-roast
+- Coastal Coffee Roasters Inc. — Colombian (City+) [Organic]: Castillo, Caturra; Washed. 80% Sun Dried &amp; 20% Mechanical Drying (Due To Rainfall); Colombia · Huila Cooperative – Cooperativa de Caficultores Del Sur Del Tolima Number Of Coffee Growers - 259 Average
+  https://www.coastalcoffeeroasters.com/coffee/p/colombian-city-organic
+- Coastal Coffee Roasters Inc. — Colombian (Vienna) [Organic]: Castillo, Caturra; Washed. 80% Sun Dried &amp; 20% Mechanical Drying (Due To Rainfall); Colombia · Huila Cooperative – Cooperativa de Caficultores Del Sur Del Tolima Number Of Coffee Growers - 259 Average
+  https://www.coastalcoffeeroasters.com/coffee/p/colombian-vienna-organic
+- Coffee Beanery — Candy Cane Kisses Flavored Coffee | December 2026
+  https://www.coffeebeanery.com/products/candy-cane-kisses-flavored-coffee-december-2026
+- Coffee Beanery — Chestnut Fireside Flavored Coffee | December 2026
+  https://www.coffeebeanery.com/products/chestnut-fireside-flavored-coffee-december-2026
+- Coffee Beanery — Cranberry Frost Flavored Coffee | December 2026
+  https://www.coffeebeanery.com/products/cranberry-frost-flavored-coffee-december-2026
+- Coffee Beanery — Half Caff Hazelnut Flavored Coffee
+  https://www.coffeebeanery.com/products/half-caff-hazelnut-flavored-coffee
+- Coffee Beanery — Sun Dappled Apricot Flavored Coffee | July 2026
+  https://www.coffeebeanery.com/products/sun-dappled-apricot-flavored-coffee-july-2026
+- Coffee by Gillespie LLC — Uganda Gibuzale Buginyanya: Catuai, Costa Rica 95, SL14, SL28; Washed; Uganda · Buginyanya, Gibuzale
+  https://gillespie.coffee/products/uganda-gibuzale-buginyanya
+- Coffee Kind — Eggnog Flavored Coffee [HOLIDAY EDITION]
+  https://www.blackoutcoffee.com/products/eggnog-flavored-coffee-holiday-edition
+- Coffee King — 100% Colombian 0150
+  https://coffeekinginc.com/products/100-colombian-0150
+- Coffee King — 100% Colombian Dark 0151
+  https://coffeekinginc.com/products/100-colombian-dark-0151
+- Coffee King — Brazil French Roast: Brazil
+  https://coffeekinginc.com/products/french-roast-1362
+- Coffee King — Brazil Santos 0050: Brazil
+  https://coffeekinginc.com/products/brazil-santos-0050
+- Coffee King — Brazil Santos Dark 0051: Brazil
+  https://coffeekinginc.com/products/brazil-santos-dark-0051
+- Coffee King — Breakfast Blend 1090
+  https://coffeekinginc.com/products/breakfast-blend-1090
+- Coffee King — Breakfast Blend Decaf 2090
+  https://coffeekinginc.com/products/breakfast-blend-decaf-2090
+- Coffee King — Cake Batter BT0560 3.5 LB Bulk Blended
+  https://coffeekinginc.com/products/cake-batter-bt0-3-5-lb-bulk-blended
+- Coffee King — Cake Batter BT0560 3.5 LB Bulk Blended &lt;B&gt;Case Qty 5&lt;/B&gt;
+  https://coffeekinginc.com/products/cake-batter-bt0-3-5-lb-bulk-blended-case-qty-5
+- Coffee King — Colombian Decaf 2150
+  https://coffeekinginc.com/products/colombian-decaf-2150
+- Coffee King — Colombian Decaf Dark 2151
+  https://coffeekinginc.com/products/colombian-decaf-dark-2151
+- Coffee King — Cookies 'n Crème BT0613 3.5 LB Bulk Blended
+  https://coffeekinginc.com/products/cookies-n-creme-bt0-3-5-lb-bulk-blended
+- Coffee King — Cookies 'n Crème BT0613 3.5 LB Bulk Blended &lt;B&gt;Case Qty 5&lt;/B&gt;
+  https://coffeekinginc.com/products/cookies-n-creme-bt0-3-5-lb-bulk-blended-case-qty-5
+- Coffee King — Costa Decaf 2180
+  https://coffeekinginc.com/products/costa-decaf-2180
+- Coffee King — Costa Rican Tarrazu 0180
+  https://coffeekinginc.com/products/costa-rican-tarrazu-0180
+- Coffee King — Costa Rican Tarrazu Dark 0181
+  https://coffeekinginc.com/products/costa-rican-tarrazu-dark-0181
+- Coffee King — Cotton Candy BT0944 3.5 LB Bulk Blended
+  https://coffeekinginc.com/products/cotton-candy-bt0-3-5-lb-bulk-blended
+- Coffee King — Cotton Candy BT0944 3.5 LB Bulk Blended &lt;B&gt;Case Qty 5&lt;/B&gt;
+  https://coffeekinginc.com/products/cotton-candy-bt0-3-5-lb-bulk-blended-case-qty-5
+- Coffee King — Country Club 1200
+  https://coffeekinginc.com/products/country-club-1200
+- Coffee King — Crème Brule 5480
+  https://coffeekinginc.com/products/creme-brule-5480
+- Coffee King — Drunken Uncle 5490
+  https://coffeekinginc.com/products/drunken-uncle-5490
+- Coffee King — Ethiopian Yirgacheffe 0280
+  https://coffeekinginc.com/products/ethiopian-yirgacheffe-0280
+- Coffee King — Ethiopian Yirgacheffe Dark 0281
+  https://coffeekinginc.com/products/ethiopian-yirgacheffe-dark-0281
+- Coffee King — Euro Dark Blend 1333
+  https://coffeekinginc.com/products/euro-dark-blend-1333
+- Coffee King — Euro Dark Blend Decaf 2333
+  https://coffeekinginc.com/products/euro-dark-blend-decaf-2333
+- Coffee King — French Vanilla 5550
+  https://coffeekinginc.com/products/french-vanilla-5550
+- Coffee King — Guatemalan Antigua 0390
+  https://coffeekinginc.com/products/guatemalan-antigua-0390
+- Coffee King — Guatemalan Antigua Dark 0391
+  https://coffeekinginc.com/products/guatemalan-antigua-dark-0391
+- Coffee King — Guatemalan Decaf 2390
+  https://coffeekinginc.com/products/guatemalan-decaf-2390
+- Coffee King — Guatemalan Decaf Dark 2391
+  https://coffeekinginc.com/products/guatemalan-decaf-dark-2391
+- Coffee King — Hazelnut Crème 5590
+  https://coffeekinginc.com/products/hazelnut-creme-5590
+- Coffee King — Highland Grog 5600
+  https://coffeekinginc.com/products/highland-grog-5600
+- Coffee King — Jamaican Me Crazy® 5640
+  https://coffeekinginc.com/products/jamaican-me-crazy-5640
+- Coffee King — Java Chip BT0901  3.5 LB Bulk Blended &lt;B&gt;Case Qty 5&lt;/B&gt;: Java
+  https://coffeekinginc.com/products/java-chip-bt0-3-5-lb-bulk-blended-case-qty-5
+- Coffee King — Java Chip BT0901 3.5 LB Bulk Blended: Java
+  https://coffeekinginc.com/products/java-chip-bt0-3-5-lb-bulk-blended
+- Coffee King — Java Pancour 0530: Java
+  https://coffeekinginc.com/products/javian-pancour-0530
+- Coffee King — Kenyan AA 0550
+  https://coffeekinginc.com/products/kenyan-aa-0550
+- Coffee King — Kenyan AA Dark 0551
+  https://coffeekinginc.com/products/kenyan-aa-dark-0551
+- Coffee King — Lady Boss Blend 1600
+  https://coffeekinginc.com/products/lady-boss-blend-1600
+- Coffee King — Mexican Altura 0630
+  https://coffeekinginc.com/products/mexican-altura-0630
+- Coffee King — Mexican Altura Dark 0631
+  https://coffeekinginc.com/products/mexican-altura-dark-0631
+- Coffee King — Mexican Decaf 2630
+  https://coffeekinginc.com/products/mexican-decaf-2630
+- Coffee King — Mexican Decaf Dark 2631
+  https://coffeekinginc.com/products/mexican-decaf-dark-2631
+- Coffee King — Mocafe Original Mocha MOC 3 LB Bags
+  https://coffeekinginc.com/products/mocafe-original-mocha-moc-3-lb-bags
+- Coffee King — Mocha BT0523 3.5 LB Bulk Blended
+  https://coffeekinginc.com/products/mocha-bt0523-3-5-lb-bulk-blended
+- Coffee King — Mocha BT0523 3.5 LB Bulk Blended &lt;B&gt;Case Qty 5&lt;/B&gt;
+  https://coffeekinginc.com/products/mocha-bt0523-3-5-lb-bulk-blended-case-qty-5
+- Coffee King — Mocha Java 1650: Java
+  https://coffeekinginc.com/products/mocha-java-1650
+- Coffee King — Monin Almond 750ml MS0009
+  https://coffeekinginc.com/products/monin-almond-750ml-ms0009
+- Coffee King — Monin Caramel 750ml MS0015
+  https://coffeekinginc.com/products/monin-caramel-750ml-ms0015
+- Coffee King — Monin Caramel Sauce 64 oz
+  https://coffeekinginc.com/products/monin-caramel-sauce-64-oz
+- Coffee King — Monin Coconut 750ml MS0018
+  https://coffeekinginc.com/products/monin-coconut-750ml-ms0018
+- Coffee King — Monin Raspberry 750ml MS0031
+  https://coffeekinginc.com/products/monin-raspberry-750ml-ms0031
+- Coffee King — Monin Spiced Brown Sugar 750ml MS0570
+  https://coffeekinginc.com/products/monin-spiced-brown-sugar-750ml-ms0570
+- Coffee King — Monin Vanilla 750ml MS0035
+  https://coffeekinginc.com/products/monin-vanilla-750ml-ms0035
+- Coffee King — Nicaraguan Limoncillo 0670
+  https://coffeekinginc.com/products/nicaraguan-limoncillo-0670
+- Coffee King — No Sugar Added Mocha BT0530 3.5 LB Bulk Blended
+  https://coffeekinginc.com/products/no-sugar-added-mocha-bt0-3-5-lb-bulk-blended
+- Coffee King — No Sugar Added Mocha BT0530 3.5 LB Bulk Blended &lt;B&gt;Case Qty 5&lt;/B&gt;
+  https://coffeekinginc.com/products/no-sugar-added-mocha-bt0-3-5-lb-bulk-blended-case-qty-5
+- Coffee King — Papua New Guinea 0700: Papua New Guinea
+  https://coffeekinginc.com/products/papa-new-guinea-0700
+- Coffee King — Polar Blend 4880
+  https://coffeekinginc.com/products/polar-blend-4880
+- Coffee King — Roastmaster's Blend 1773
+  https://coffeekinginc.com/products/roastmasters-blend-1773
+- Coffee King — Roastmaster's Decaf Blend 2773
+  https://coffeekinginc.com/products/french-roast-decaf-2362
+- Coffee King — Sugared Snowflakes
+  https://coffeekinginc.com/products/sugared-snowflakes
+- Coffee King — Sumatran Mandehling 0860
+  https://coffeekinginc.com/products/sumatran-mandehling-0860
+- Coffee King — Sumatran Mandehling Dark 0861
+  https://coffeekinginc.com/products/sumatran-mandehling-dark-0861
+- Coffee King — Vanilla Bean Creme BT0843 3.5 LB Bulk Blended
+  https://coffeekinginc.com/products/vanilla-bean-creme-bt0843-3-5-lb-bulk-blended
+- Coffeol Roasting — Brazil Mogiana: Bourbon, Mundo Novo, Obatã; Full Natural | Sun &amp; Mechanically Dried; Brazil · Mogiana (São Paulo &amp; Minas Gerais Border)
+  https://coffeolroasting.com/products/brazil-mogiana
+- Coffeol Roasting — Irish Creme
+  https://coffeolroasting.com/products/irish-creme
+- Coffeol Roasting — Vanilla Nut
+  https://coffeolroasting.com/products/vanilla-nut
+- Coffeol Roasting — Vienna Roast
+  https://coffeolroasting.com/products/vienna-roast
+- Coffeol Roasting — Yemen Mocha Sanani: Yemen
+  https://coffeolroasting.com/products/yemen-mocha-sanani
+- Colectivo Coffee — Central Street (Artist Series)
+  https://colectivo.com/products/central-street-artist-series
+- Colectivo Coffee (colectivocoffee.com) — Central Street (Artist Series)
+  https://colectivocoffee.com/products/central-street-artist-series
+- Color Coffee Roasters — Burundi Busambo Natural: Red Bourbon; Natural; Burundi · Muruta, Kayanza
+  https://colorroasters.com/products/burundi-busambo-natural-13
+- Color Coffee Roasters — Colombia Bayron Arcila's - Black Honey: Castillo, Colombia; Extended Fermentation Black Honey; Colombia · Sonsón, Antioquia · El Vergel
+  https://colorroasters.com/products/colombia-bayron-arcilas-black-honey
+- Color Coffee Roasters — Colombia Nariño Los Alpes - Washed Community Blend: Castillo, Caturra, Colombia; Washed; Colombia · El Tablón de Gómez, Nariño
+  https://colorroasters.com/products/colombia-los-alpes
+- Color Coffee Roasters — Ethiopia Yohanis’ Natural: Dega, Kurume; Natural; Ethiopia · Worka Chelbesa, Yirgacheffe
+  https://colorroasters.com/products/ethiopia-yohanis-natural
+- Columbia Street Roastery — Kenya - Jungle Estate Nyeri: Kenya
+  https://csrcoffee.com/products/kenya-jungle-estate-nyeri
+- Concord Coffee — Colombia - Buesaco Narino: Colombia
+  https://concordcoffee.com/products/colombia-buesaco-narino
+- Concord Coffee — Decaf - Swiss Water Process
+  https://concordcoffee.com/products/decaf-swiss-water-process
+- Concord Coffee — Guatemala - Xocomil: Guatemala
+  https://concordcoffee.com/products/guatemala-xocomil-1
+- Copan Trade LLC — ETHIOPIA YIRGACHEFFE WASHED G2: Heirloom; Washed; Ethiopia · Yirgacheffe
+  https://copantrade.com/products/ethiopia-yirgacheffe-green-coffee
+- Cortez Coffee Roasters — Diner Dark
+  https://cortezcoffee.com/products/diner-dark
+- Cortez Coffee Roasters — Holiday Lights: Multiple Processes, Including Natural
+  https://cortezcoffee.com/products/holiday-lights
+- Cortez Coffee Roasters — Nicaragua: Washed; Nicaragua
+  https://cortezcoffee.com/products/nicaragua
+- Cortez Coffee Roasters — Uganda: Uganda · Mount Elgon
+  https://cortezcoffee.com/products/uganda
+- Cuvee Coffee Roastery — Guatemala Late Harvest: Guatemala
+  https://cuveecoffee.com/products/guatemala-late-harvest
+- Cuvee Coffee Roastery — Jackalope Decaf - CLEARANCE DATED
+  https://cuveecoffee.com/products/jackalope-decaf-clearance-dated
+- Cuvee Coffee Roastery — Karmadillo - CLEARANCE DATED
+  https://cuveecoffee.com/products/karmadillo-clearence
+- Cuvee Coffee Roastery — West Pole - CLEARANCE DATED
+  https://cuveecoffee.com/products/copy-of-west-pole-1
+- Dancing Goats — Guatemala La Bella: Villa Sarchi; Washed; Guatemala · El Progreso
+  https://www.dancinggoats.com/products/guatemala-la-bella
+- Dancing Goats — Mexico Sicobi: Caturra, Mundo Novo, Typica; Washed; Mexico · Heart Of Sierra Sur , Oaxaca
+  https://www.dancinggoats.com/products/mexico-sicobi
+- Dessert Oasis Coffee Roasters — Colombia Felipe Trujillo — Silky Symphony: Colombia
+  https://docr.coffee/products/colombia-felipe-trujillo-silky-symphony
+- Devout Coffee — BRUMA DECAF FROM GUATEMALA: Guatemala
+  https://www.devoutcoffee.com/coffee/new-sidamo-from-ethiopia-2s86a-88fdw
+- Devout Coffee — GERBA FROM ETHIOPIA: Ethiopia
+  https://www.devoutcoffee.com/coffee/colombia-rio-paez
+- Dillanos Coffee Roasters — Rhino Coffee Gear Dual Spout Glass, 2.4 oz
+  https://www.dillanos.com/products/rhino-coffee-gear-dual-spout-glass-2-4-oz
+- Dillanos Coffee Roasters — Toddy Cold Brew System - Small, 1 ct
+  https://www.dillanos.com/products/toddy-cold-brew-system-small-1-ct
+- Driftaway Coffee — Ecuador Finca La Josefina Sidra E: Sidra; Washed; Ecuador · Cascabel
+  https://store.driftaway.coffee/products/ecuador-la-josefina
+- Driftaway Coffee — Ethiopia Yirgacheffe Chelbesa G2: 74112, 74158; Washed; Ethiopia · Yirgacheffe
+  https://store.driftaway.coffee/products/ethiopia-chelbesa-g2
+- Driftaway Coffee — Peru Puno Alto Inambari: Bourbon, Catimor, Caturra, Typica; Washed; Peru · Puno
+  https://store.driftaway.coffee/products/peru-puno-alto
+- Driftaway Coffee — Rwanda Kinini Village Abateranankunga: Bourbon; Washed; Rwanda · Rulindo
+  https://store.driftaway.coffee/products/rwanda-kinini-village-classic
+- Driftaway Coffee — Winter Spice: Ethiopian Landrace; Washed; Ethiopia · Illubabor
+  https://store.driftaway.coffee/products/winter-spice-2026
+- Dunn Brothers Coffee — Holiday Roaster's Choice – 1 lb (Free Ornament)
+  https://shop.dunnbrothers.com/products/holiday-roasters-choice-1-lb
+- Elixr — Las Brumas Natural Geisha, El Salvador: Gesha; Natural; El Salvador · Santa Ana
+  https://elixrcoffee.com/products/ernesto-menendez-finca-las-brumas-el-salvador
+- Equator Estate Coffees — Ethiopia Suke Quto Honey: Kurume, Welicho; Honey; Ethiopia · Guji Zone
+  https://www.equatorcoffees.com/products/ethiopia-suke-quto-honey
+- Evermore Coffee Roasters — Meraki-Edition Colombia Tropical Splash: Pink Bourbon; Coconut Co-Ferment; Colombia · Tolima - Huila - Caldas
+  https://evermorecoffee.com/products/meraki-edition-colombia-tropical-splash
+- Flower Child — Jhony Herrera - Pink Bourbon: Pink Bourbon; Washed; Colombia · Nátaga, Huila, Colombia
+  https://flowerchildcoffee.com/products/jhony-herrera-pink-bourbon
+- Flower Child — Nimrod Pineda - SL28 &amp; Pacas: Pacas, SL28; Washed; Honduras · Santa Barbara, Honduras
+  https://flowerchildcoffee.com/products/nimrod-pineda
+- Flower Child — Víctor Bonilla - Aruzy: Aruzy; Washed; Colombia · La Argentina, Huila, Colombia · La Chorrera
+  https://flowerchildcoffee.com/products/victor-bonillas-aruzi
+- Flux Coffee — CANDIDO 200 Color Negative Film (35mm Roll Film, 36 Exposures)
+  https://www.fluxcoffee.com/products/candido-200-color-negative-film-35mm-roll-film-36-exposures
+- Flux Coffee — CANDIDO 800 Color Negative Film (35mm Roll Film, 36 Exposures)
+  https://www.fluxcoffee.com/products/candido-800-color-negative-film-35mm-roll-film-36-exposures
+- Flux Coffee — Kodak Kodacolor 200 Color Negative Film (35mm Roll Film, 36 Exposures)
+  https://www.fluxcoffee.com/products/kodak-kodacolor-200-color-negative-film-35mm-roll-film-36-exposures
+- Fontana Coffee Roasters — Pumpjack Premium 5lb Bag
+  https://www.fontanacoffee.com/products/wholesale-blend-coffee-5lb
+- Fountain City Coffee — Coiffee
+  https://www.fountaincitycoffee.com/products/coiffee
+- Fountain City Coffee — Disco Beans
+  https://www.fountaincitycoffee.com/products/disco-beans
+- Fresh Roasted Coffee — Organic Honduran Marcala - Roasted Coffee: Bourbon, Catuai, Caturra, Typica; Washed; Honduras · La Paz, Marcala, Honduras
+  https://www.freshroastedcoffee.com/products/honduran-marcala-fto-coffee
+- Fresh Roasted Coffee — Organic Sumatra Water-Processed Decaf - Roasted Coffee: Typica; Wet Hulled; Country Sumatra Indo-Pacific Altitude 1,000 Masl Process Wet Hulled Drying Patio And Solar Dried Machine Harvest Sept–May Varietals Typica Explore Sumatra In The Passport
+  https://www.freshroastedcoffee.com/products/sumatra-swp-decaf-fto-coffee
+- Fresh Roasted Coffee — Organic Sumatra Water-Processed Half Caf - Roasted Coffee: Adsenia, Ateng, Bourbon, Typica; Wet Hulled; Country Sumatra Indo-Pacific Altitude 1,000–1,220 Masl Process Wet Hulled Drying Patio And Solar Dried Machine Harvest Sept–May Varietals Adsenia, Bourbon, Typica, Ateng Explore Sumatra In The Passport
+  https://www.freshroastedcoffee.com/products/sumatra-swp-half-caf-fto-coffee
+- Frontside Coffee Roasters — Decaf Colombia Huila (Sugar Cane Process): Castillo, Caturra, Typica; Washed Traditional Fermentation &amp; Sun-Dried, Ea Sugar Cane Decaf Process; Colombia · Huila, Colombia
+  https://frontsidecoffee.com/products/decaf-colombia
+- George Howell — Finca Concepcion Medium, Guatemala: Gesha; Washed; Guatemala · Jalapa · Concepcion
+  https://georgehowellcoffee.com/products/finca-concepcion-medium-guatemala
+- Gold Coffee Company — 100% Kona
+  https://goldcoffee.com/products/100-kona
+- Gold Coffee Company — Intenso
+  https://goldcoffee.com/products/intenso
+- Good Coffee — Colombia Aponte: Castillo, Caturra, Tabi; Honey; Colombia · Nariño
+  https://goodwith.us/products/colombia-aponte
+- Good Coffee — Colombia Aponte 5 lb.: Castillo, Caturra, Tabi; Honey; Colombia · Nariño
+  https://goodwith.us/products/colombia-aponte-5-lb
+- Gracefully Coffee Roasters Inc. — Colombia Huila Santa Maria: Castillo, Caturra; Washed; Colombia · Santa Maria, Huila
+  https://gracefullycoffee.com/products/copy-colombia-huila
+- Gracefully Coffee Roasters Inc. — Stickity Stack
+  https://gracefullycoffee.com/products/stickity-stack-espresso-blend-copy
+- Gracenote — Colombia La Hamaca Decaf - Rainbow Huila: Castillo, Caturra, Colombia; Washed; Colombia · Huila
+  https://www.gracenotecoffee.com/products/colombia-la-hamaca-decaf-rainbow-huila
+- Gracenote — Honduras - Adelmo Lopez Herrera: Lempira, Parainema; Washed; Honduras · Suyate San Marco, Ocotepeque
+  https://www.gracenotecoffee.com/products/honduras-adelmo-lopez-herrera
+- Great Circle Coffee Roasters — Andrés Cardona Extended Anaerobic Natural: Castillo; Extended Anaerobic Natural; Colombia · Santa Bárbara, Antioquia · La Ilusión
+  https://www.greatcirclecoffee.com/products/andres-cardona-anaerobic-natural
+- Great Circle Coffee Roasters — Basha Bekele Badigalo: 74158, Walega; Sundried Natural; Ethiopia · Badigalo, Bensa, Sidama
+  https://www.greatcirclecoffee.com/products/basha-bekele-ethiopia
+- Great Circle Coffee Roasters — Nguisse Keyamo - Anaerobic Natural: 74158; Anaerobic Natural; Ethiopia · Keramo, Bensa, Sidama
+  https://www.greatcirclecoffee.com/products/keyamo-anaerobic-natural
+- Greater Goods Coffee Roasting Co. — Cold Moon Blend: Supermoon Series - No. 1
+  https://greatergoodsroasting.com/products/cold-moon
+- Green World Coffee Farm — 100% Maui
+  https://www.greenworldcoffeefarm.com/products/100-maui-1lb
+- Greenwell Farms Inc — Elizabeth J
+  https://www.greenwellfarms.com/products/elizabeth-j
+- Greenwell Farms Inc — Peaberry
+  https://www.greenwellfarms.com/products/peaberry-kona-coffee
+- Grumpy Man Coffee Roasters — MadeGood Organic Cookie Bites — Snickerdoodle
+  https://www.grumpymancoffee.com/products/madegood-organic-cookie-bites-snickerdoodle
+- Heartwood Coffee Roasters — Idido Anaerobic Natural, Ethiopia: Anaerobic Natural; Ethiopia · Yirgacheffe
+  https://www.heartwoodroastery.com/shop/finca-palma-rosa
+- Heartwood Coffee Roasters — Lalesa Anaerobic Natural, Ethiopia: Anaerobic Natural; Ethiopia · Gedeb
+  https://www.heartwoodroastery.com/shop/malaki-kenya
+- Heroes Rise Coffee Co — BLS CPR Class Deposit – Monday, Jan 4 (4:00 PM)
+  https://heroesrisecoffee.com/products/bls-cpr-class-deposit-jan-4-2027
+- Heroes Rise Coffee Co — BLS CPR Class Deposit – Saturday, Jan 9 (4:00 PM)
+  https://heroesrisecoffee.com/products/bls-cpr-class-deposit-jan-9-2027
+- HEX Espresso Bar — El Mirador Natural: Castillo, Gesha, Pink Bourbon, Tabi, Yellow Bourbon; Natural; Picuma, Suaza
+  https://hex.coffee/products/el-mirador-natural-1
+- High Rise Coffee Roasters — Ethiopian Yirgacheffe Chelbesa (1Lb. bag)
+  https://highrisecoffeeroasters.com/products/ethiopian-yirgacheffe-chelbesa-1-lb-bag
+- Hydrangea — Catimor - Anaerobic Yeast Washed "Baolian" - Yi Nian Yi Su Collective: Catimor; Anaerobic Yeast Washed "宝莲 (Baolian); China · Yi Nian Yi Su Collective, Dehong, Yunnan
+  https://hydrangea.coffee/products/catimor-anaerobic-yeast-washed-yi-nian-yi-su-collective
+- Hydrangea — Gesha - Natural - Esmeralda, Cabaña Arriba 6NB: Gesha; Natural; Panama · Cañas Verdes, Hacienda La Esmeralda, Chiriquí
+  https://hydrangea.coffee/products/gesha-washed-hacienda-la-esmeralda-cabana-arriba-6nb
+- Hydrangea — Gesha - Washed - Esmeralda, Guabo 3FC: Gesha; Washed; Panama · El Velo, Hacienda La Esmeralda, Chiriquí
+  https://hydrangea.coffee/products/gesha-washed-hacienda-la-esmeralda-guabo-3fc
+- Hydrangea — Wush Wush - Washed - Finca Hartmann: Wush Wush; Washed; Panama · Santa Clara, Chiriquí
+  https://hydrangea.coffee/products/wush-wush-washed-finca-hartmann
+- Iconik Coffee Roasters — Luminaria Winter Blend
+  https://iconikcoffee.com/products/luminaria-holiday-blend
+- Java Bean Plus — Papua New Guinea Coffee Beans: Washed; Papua New Guinea · Eastern Highlands, Outside Goroka
+  https://javabeanplus.com/products/papua-new-guinea-coffee-beans
+- Joe — Calibration Weight 100 g
+  https://joecoffeecompany.com/products/calibration-weight-100-g
+- Julian Coffee Roaster's — Guatemala Huehuetenango: Bourbon, Catuai; Washed; Guatemala · Huehuetenango
+  https://juliancoffee.com/products/guatemala-hueheutenango
+- Jumpin Goat Coffee Roasters — Peaches and Cream Flavored Coffee
+  https://www.jumpingoatcoffeeroasters.com/products/peaches-and-cream-flavored-coffee
+- Keweenaw Coffee Works — 8 oz Sample Coffee Bags
+  https://www.keweenawcoffeeworks.com/products/day-8-of-very-merry-coffee-8-oz-coffee-special
+- Kinder Coffee Lab — *Special Edition* St. Louis Park Girls Lacrosse
+  https://kindercoffeelab.com/products/special-edition-st-louis-park-girls-lacrosse
+- Kings Arms Coffee Co. — Colombia Sebastian Ramirez - Red Fruit Co-Fermentation: Caturra; Co-Ferment; Colombia · Quindio · Fincas El Placer
+  https://www.kingsarmscoffee.com/products/colombia-sebastian-ramirez-red-fruit-co-fermentation
+- Klatch Coffee Roastery &amp; Training Lab — Hawaii Maui Mokka Natural: Mokka; Natural; Hawaii, Us · Ka'Anapali Mauigrowers
+  https://www.klatchroasting.com/products/hawaii-maui-mokka
+- Klatch Coffee Roastery &amp; Training Lab — Nicaragua Gold Mountain Carbonic Maceration: Pacamara; Carbonic Maceration; Nicaragua · Nicarauga · Gold Mountain Coffee Growers
+  https://www.klatchroasting.com/products/nicaragua-gold-mountain-carbonic-maceration
+- La Terza Artisan Coffee — Orion Winter Blend
+  https://laterzacoffee.com/products/orion
+- Leelanau Coffee Roasting Company — Lakers Blend - Packet
+  https://www.leelanaucoffee.com/products/lakers-blend-packet
+- Leelanau Coffee Roasting Company — Leelanau Espresso Blend
+  https://www.leelanaucoffee.com/products/leelanau-espresso-blend
+- Lineage Coffee Roasting — Ethiopia, Banko Gotiti: Ethiopia
+  https://www.lineageroasting.com/products/ethiopia-banko-gutiti
+- Lineage Coffee Roasting — Kenya, Gicherori AB: Kenya
+  https://www.lineageroasting.com/products/kenya-kangunu
+- Lost Dutchman Coffee Roasters — Brazil Daterra Farms “Sweet Blue”: Combination Of Pulped &amp; Natural; Brazil
+  https://lostdutchmanroasters.com/coffee/single_origin_coffee/brazil_sweet_blue.html
+- Lost Dutchman Coffee Roasters — Tanzania Igale: Washed; Tanzania
+  https://lostdutchmanroasters.com/product/tanzania-igale
+- Lowcountry Coffee Roasters — Espresso Americana: Drying; Elevation
+  https://www.lowcountrycoffeeroasters.com/products/espresso-americana
+- Lowcountry Coffee Roasters — Oku Mountain Ebony: Java Varietal Arabica; Mount Oku Cameroon
+  https://www.lowcountrycoffeeroasters.com/products/carolina-sunrise-blend-copy
+- Luminous — Colombia Gesha Modern Washed NITRO: Gesha; Modern Washed Nitro; Colombia · Hulia
+  https://www.loveluminous.coffee/products/colombia-gesha-modern-washed-nitro
+- Luminous — Colombia Pink Bourbon Mossto &amp; Yeast Yellow Honey: Pink Bourbon; Mossto &amp; Yeast Yellow Honey; Colombia · Hulia
+  https://www.loveluminous.coffee/products/colombia-pink-bourbon-mossto-yeast-yellow-honey
+- Mayorga Coffee — Perú Amazonas: Peru
+  https://mayorgacoffee.com/products/peru-amazonas
+- McNulty's Tea &amp; Coffee Co — Coffee: Brazil Bourbon Santos: Bourbon; Brazil
+  https://mcnultys.com/products/coffee-brazil-bourbon-santos
+- Methodical — Dose - Winter Watermelon
+  https://methodicalcoffee.com/products/dose-winter-watermelon
+- Metric — Ethiopia Morke: Honey; Ethiopia
+  https://metriccoffee.com/products/ethiopia-morke
+- Midas — Fruit Mine | Best Value – 2 lb
+  https://midastouchcoffee.com/produto/fruit-mine-best-value/
+- Midas — Honey Mine | Best Value – 2 lb: Natural; Brazil · Alto Jequitiba, Minas Gerais
+  https://midastouchcoffee.com/produto/honey-mine-best-value-2-lb/
+- MiddleState Coffee — OCHOLO BEDECHO / ETHIOPIA: Heirloom; Washed; Ethiopia · Haro Wachu
+  https://www.middlestatecoffee.com/shop/oholo-bedecho-ethiopia
+- Mill Creek Coffee Co — Decaf Honduras Reserva Pacavita Organic Swiss Water (NEW): Swiss Water Decaffeination; Honduras
+  https://millcreekcoffeeco.com/products/honduras-reserva-pacavita-organic-swiss-water-decaf-new
+- Mitalena Coffee — Mitalena Coffee - Guatemalan Antigua Organic, 12 oz.
+  https://mitalenacoffee.com/products/guatemalan-antigua-organic
+- Mitalena Coffee — Mitalena Coffee - Honduran Marcala Organic, 12 oz.
+  https://mitalenacoffee.com/products/honduran-marcala-organic-12-oz
+- Monta — Buy The Mejorado: Typica Mejorado
+  https://montacoffeeco.com/products/buy-the-mejorado
+- Monta — Colombia Regional Huila: Castillo, Caturra, Colombia; Washed; Colombia · Huila
+  https://montacoffeeco.com/products/colombia-regional-1
+- Monta — Colombia —Nestor &amp; Adrian Lasso — Finca El Diviso— Ombligon Natural: Ombligón; Natural Thermal Shock; Colombia · Bruselas, Huila
+  https://montacoffeeco.com/products/colombia-nestor-adrian-lasso-finca-el-diviso-ombligon-natural
+- Monta — Ecuador — Leonidas Jaramillo — Finca El Alisal — Typica Mejorado Natural: Typica Mejorado; Natural; Ecuador · Loja
+  https://montacoffeeco.com/products/ecuador-mario-hervas-finca-meridiano-typica-mejorado-honey-copy
+- Monta — Multimode: Catuai, Typica; Washed &amp; Natural Anaerobic; Colombia, Nicaragua
+  https://montacoffeeco.com/products/multimode
+- Monta — Obscura: Caturra, Red Catuai; Natural &amp; Washed; Brazil, Colombia
+  https://montacoffeeco.com/products/obscura
+- New England Coffee — Eggnog
+  https://www.newenglandcoffee.com/product/eggnog/
+- Ninth Street Espresso — Doña Duglas - Mexico: Marsellesa, Obatã; Washed, Patio Dried; Mexico · Chiapas, Producer(S): Doña Duglas · El Cielo
+  https://ninthstreetespresso.com/products/dona-duglas-mexico
+- Ninth Street Espresso — Rómulo Huancas - Peru: Bourbon, Caturra; Washed; Peru · Cajamarca, Producer(S): Rómulo Huancas
+  https://ninthstreetespresso.com/products/romulo-huancas-peru
+- Octave Coffee Co — Andover In-Home Care x Octave Coffee Co. — Nicaragua Medium Roast: Nicaragua
+  https://octavecoffee.com/products/andover-in-home-care-x-octave-coffee-co-nicaragua-medium-roast
+- Old Bisbee Roasters — Colombia Huila Valencia: Castillo, Caturra, Colombia, Typica; Washed; Colombia · Huila, Colombia
+  https://oldbisbeeroasters.com/products/colombia-huila
+- Old Bisbee Roasters — Peru Norte San Ignacio: Bourbon, Catimor, Caturra, Mundo Novo, Pache, Typica; Washed; Peru · San Ignacio, Cajamarca, Peru
+  https://oldbisbeeroasters.com/products/peru-norte
+- Olympia Coffee Roasting Co. - Capitol Boulevard — El Salvador Ariz Family Arusi Anaerobic Natural: Anaerobic Natural; El Salvador
+  https://www.olympiacoffee.com/products/ariz-family-arusi-anaerobic-natural
+- Paradise Coffee Roasters — Kona K7 Peaberry -Single Estate Kona: K7; Hōlualoa, North Kona, Hawai‘I
+  https://paradiseroasters.com/products/kona-k7-peaberry
+- Peixoto Coffee — AB Gikirima: SL28, SL34; Washed; Kenya · Embu County · Co-Op: Smallholder Farms
+  https://peixotocoffee.com/product/ab-gikirima/
+- Philly Fair Trade Roasters — Ethiopia Layo Teraga - From Guji Ethiopia: Jarc; Washed; Ethiopia · Northern Uraga, Guji
+  https://phillyfairtrade.com/products/ethiopia-layo-teraga-from-guji-ethiopia
+- Porch Culture Coffee Roasters — Wintry Mix: Washed. Natural; Brazil, Ethiopia, Mexico
+  https://pc.coffee/product/wintry-mix/
+- Presta Coffee Roasters — Ethiopia - Bette Buna, Guji Carbonic Maceration (120hr): Ethiopian Landrace; Carbonic Maceration - 120Hr; Ethiopia · Guji, Megadu · Bette Buna
+  https://prestacoffee.com/products/ethiopia-bette-buna-guji-carbonic-maceration-120hr
+- Prodigal — Café Johann: Sidra; Natural; Ecuador · Loja, Ecuador
+  https://getprodigal.com/products/cafe-johann
+- Proud Mary — HONDURAS | Manuel Vallecillo | Pacas | Washed: Pacas; Washed; Honduras
+  https://proudmarycoffee.com/products/honduras-manuel-vallecillo-pacas-washed
+- Ragamuffin Coffee Roasters — Cold Brew Coffee Wine Bottle
+  https://ragamuffinroasters.com/products/cold-brew-coffee-wine-bottle
+- Reading Coffee Roasters — Blonde Roast | 5 lb Coffee
+  https://www.readingcoffee.com/products/blonde-roast-5-lb
+- Reading Coffee Roasters — Blueberry Cobbler | 5 lb Coffee
+  https://www.readingcoffee.com/products/blueberry-cobbler-5-lb
+- Reading Coffee Roasters — Bourbon Pecan | 5 lb Coffee: Bourbon
+  https://www.readingcoffee.com/products/bourbon-pecan-5-lb
+- Reading Coffee Roasters — Breakfast Blend | 5 lb Coffee
+  https://www.readingcoffee.com/products/breakfast-blend-5-lb
+- Reading Coffee Roasters — Butter Pecan | 5 lb Coffee
+  https://www.readingcoffee.com/products/butter-pecan-5-lb
+- Reading Coffee Roasters — Butterfinger | 5 lb Coffee
+  https://www.readingcoffee.com/products/butterfinger-5-lb
+- Reading Coffee Roasters — Butterscotch | 5 lb Coffee
+  https://www.readingcoffee.com/products/butterscotch-5-lb
+- Reading Coffee Roasters — California Gold | 5 lb Coffee
+  https://www.readingcoffee.com/products/california-gold-5-lb
+- Reading Coffee Roasters — Chunky Monkey | 5 lb Coffee
+  https://www.readingcoffee.com/products/chunky-monkey-5-lb
+- Reading Coffee Roasters — Cinnamon Crème Cappuccino | 5 lb Coffee
+  https://www.readingcoffee.com/products/cinnamon-creme-cappuccino-5-lb
+- Reading Coffee Roasters — Cinnamon Hazelnut | 5 lb Coffee
+  https://www.readingcoffee.com/products/cinnamon-hazelnut-5-lb
+- Reading Coffee Roasters — Colombian San Francisco | 5 lb Coffee
+  https://www.readingcoffee.com/products/colombian-san-francisco-5-lb
+- Reading Coffee Roasters — Colombian Supremo | 5 lb Coffee
+  https://www.readingcoffee.com/products/colombian-supremo-5-lb
+- Reading Coffee Roasters — Costa Rica | 5 lb Coffee: Costa Rica
+  https://www.readingcoffee.com/products/costa-rica-5-lb
+- Reading Coffee Roasters — Crème Brûlée | 5 lb Coffee
+  https://www.readingcoffee.com/products/creme-brulee-5-lb
+- Reading Coffee Roasters — Dark Sumatra Mandheling | 5 lb Coffee
+  https://www.readingcoffee.com/products/dark-sumatra-mandheling-5-lb
+- Reading Coffee Roasters — Ethiopian Yirgacheffe | 5 lb Coffee
+  https://www.readingcoffee.com/products/ethiopian-yirgacheffe-5-lb
+- Reading Coffee Roasters — French Roast | 5 lb Coffee
+  https://www.readingcoffee.com/products/french-roast-5-lb
+- Reading Coffee Roasters — French Vanilla | 5 lb Coffee
+  https://www.readingcoffee.com/products/french-vanilla-5-lb
+- Reading Coffee Roasters — Guatemala | 5 lb Coffee: Guatemala
+  https://www.readingcoffee.com/products/guatemala-5-lb
+- Reading Coffee Roasters — Half-Caf Breakfast Blend | 5 lb Coffee
+  https://www.readingcoffee.com/products/half-caf-breakfast-blend-5-lb
+- Reading Coffee Roasters — Half-Caf Deeply Dark | 5 lb Coffee
+  https://www.readingcoffee.com/products/half-caf-deeply-dark-5-lb
+- Reading Coffee Roasters — Hazelnut | 5 lb Coffee
+  https://www.readingcoffee.com/products/hazelnut-5-lb
+- Reading Coffee Roasters — Highlander Cream | 5 lb Coffee
+  https://www.readingcoffee.com/products/highlander-cream-5-lb
+- Reading Coffee Roasters — Hollander Caramel Sauce
+  https://www.readingcoffee.com/products/hollander-caramel-sauce
+- Reading Coffee Roasters — House Blend | 5 lb Coffee
+  https://www.readingcoffee.com/products/house-blend-5-lb
+- Reading Coffee Roasters — Italian Roast | 5 lb Coffee
+  https://www.readingcoffee.com/products/italian-roast-5-lb
+- Reading Coffee Roasters — Jamaican Me Crazy | 5 lb Coffee
+  https://www.readingcoffee.com/products/jamaican-me-crazy-5-lb
+- Reading Coffee Roasters — Jazzy Java | 5 lb Coffee: Java
+  https://www.readingcoffee.com/products/jazzy-java-5-lb
+- Reading Coffee Roasters — Kenya AA | 5 lb Coffee: Kenya
+  https://www.readingcoffee.com/products/kenya-aa-5-lb
+- Reading Coffee Roasters — Kona Blend | 5 lb Coffee
+  https://www.readingcoffee.com/products/kona-blend-5-lb
+- Reading Coffee Roasters — Macadamia Coconut | 5 lb Coffee
+  https://www.readingcoffee.com/products/macadamia-coconut-5-lb
+- Reading Coffee Roasters — Midway Blend for Cold Brew | 5 lb Coffee
+  https://www.readingcoffee.com/products/midway-blend-for-cold-brew-5-lb
+- Reading Coffee Roasters — Mudslide | 5 lb Coffee
+  https://www.readingcoffee.com/products/mudslide-5-lb
+- Reading Coffee Roasters — Papua New Guinea | 5 lb Coffee: Papua New Guinea
+  https://www.readingcoffee.com/products/papua-new-guinea-5-lb
+- Reading Coffee Roasters — Pecan Fudge Brownie | 5 lb Coffee
+  https://www.readingcoffee.com/products/pecan-fudge-brownie-5-lb
+- Reading Coffee Roasters — Peru Cajamarca | 5 lb Coffee: Peru
+  https://www.readingcoffee.com/products/peru-cajamarca-5-lb
+- Reading Coffee Roasters — Raspberry Vanilla | 5 lb Coffee
+  https://www.readingcoffee.com/products/raspberry-vanilla-5-lb
+- Reading Coffee Roasters — Razz-n-Jazz | 5 lb Coffee
+  https://www.readingcoffee.com/products/razz-n-jazz-5-lb
+- Reading Coffee Roasters — River Roast Medium Espresso Blend | 5 lb Coffee
+  https://www.readingcoffee.com/products/river-roast-medium-espresso-blend-5-lb
+- Reading Coffee Roasters — S'mores | 5 lb Coffee
+  https://www.readingcoffee.com/products/smores-5-lb
+- Reading Coffee Roasters — Sagra Blend | 5 lb Coffee
+  https://www.readingcoffee.com/products/sagra-blend-5-lb
+- Reading Coffee Roasters — Sea Salt Caramel Mocha | 5 lb Coffee
+  https://www.readingcoffee.com/products/sea-salt-caramel-mocha-5-lb
+- Reading Coffee Roasters — Seattle Blend | 5 lb Coffee
+  https://www.readingcoffee.com/products/seattle-blend-5-lb
+- Reading Coffee Roasters — Special Order Flavored Coffee | 5 lb
+  https://www.readingcoffee.com/products/special-order-flavored-coffee-5-lb
+- Reading Coffee Roasters — Sumatra Mandheling | 5 lb Coffee
+  https://www.readingcoffee.com/products/sumatra-mandheling-5-lb
+- Reading Coffee Roasters — Tanzania Peaberry | 5 lb Coffee: Tanzania
+  https://www.readingcoffee.com/products/tanzania-peaberry-5-lb
+- Reading Coffee Roasters — Vanilla Nut | 5 lb Coffee
+  https://www.readingcoffee.com/products/vanilla-nut-5-lb
+- Reading Coffee Roasters — Venezuela | 5 lb Coffee: Venezuela
+  https://www.readingcoffee.com/products/venezuela-5-lb
+- ReAnimator — Burundi Ruvumu: Red Bourbon; Washed; Burundi · Kayanza
+  https://www.reanimatorcoffee.com/products/burundi-ruvumu
+- Regalia — Bella Alejandría Sidamo: Sidamo Heirloom; Colombia · San Adolfo &lt; Huila &lt; Colombia
+  https://regaliacoffee.com/products/bella-alejandria-sidamo
+- Regalia — Finca La Ilusión: Chiroso; Colombia · Urrao &lt; Antioquia &lt; Colombia
+  https://regaliacoffee.com/products/finca-la-ilusion
+- Reprise Coffee Roasters — Luis Pedro Zelaya ["Malawi" Gesha 56] [Natural Process]: Gesha; Natural; Malawi
+  https://www.repriseroasters.com/shop-online/p/luis-pedro-zelaya-malawi-gesha-56-natural-process
+- Roastery of Cave Creek — Organic Mocha Java: Java
+  https://www.roc2.coffee/products/organic-mocha-java
+- Roasting Buddies — Breakfast catering
+  https://roastingbuddies.com/products/breakfast-catering
+- Rogue Coffee Roasters — Ethiopian Yirgacheffe
+  https://rogueroasters.com/products/ethiopian-yirgacheffe
+- Roseline Coffee Roasters — Snowmelt Blend
+  https://roselinecoffee.com/products/snowmelt-blend
+- Royal Coffee — BOLIVIA ORGANIC JAYA PACHA - 43133 - December 2026 Shipment - RCWHSE: Washed; Bolivia
+  https://royalcoffee.com/products/43133
+- Royal Coffee — Brazil Fazenda Cachoeira da Grama Pulped Natural 2/3 15+ - 40401 - Videplast Bags - SPOT RCWHSE: Arara, Mundo Novo, Red Bourbon, Red Catuai, Yellow Bourbon, Yellow Catuai, Yellow Catucaí; Honey Process &amp; Dried On Raised Beds; Brazil · São Sebastião da Grama - São Paulo, Brazil
+  https://royalcoffee.com/products/40401
+- Royal Coffee — Colombia Huila Excelso EP - 40508 - 70.1 kg Bags - SPOT RCWHSE: Castillo, Caturra, Typica; Fully Washed After Pulping &amp; Fermenting, Then Dried On Raised Beds Under Solar Canopy; Colombia · Huila, Colombia
+  https://royalcoffee.com/products/40508
+- Royal Coffee — Crown Jewel Colombia Galaxy Hop Co-Fermented Pink Bourbon Edwin Noreña - 41434-1 - SPOT RCWHSE: Pink Bourbon; Co-Fermented; Colombia
+  https://royalcoffee.com/products/41434-1
+- Royal Coffee — Crown Jewel Colombia Washed Gesha Juliana Guevara &amp; Wbeimar Lasso - 41435-1 - SPOT RCWHSE: Gesha; Washed; Colombia
+  https://royalcoffee.com/products/41435-1
+- Royal Coffee — Crown Jewel Ecuador Natural Gesha Juan Peña - Lot 11 - 42774-1 - SPOT RCWHSE: Gesha; Natural; Ecuador
+  https://royalcoffee.com/products/42774-1
+- Royal Coffee — Crown Jewel Peru Natural Catuai Edith &amp; Ivan Meza Sagarvinaga - 41924-1 - SPOT RCWHSE: Catuai; Natural; Peru
+  https://royalcoffee.com/products/41924-1
+- Royal Coffee — DECAF KOMODO FT-FLO ORGANIC ROYAL SELECT SWISS WATER PROCESS - 41872 - SPOT SEAFORTH: Natural | Washed | Wet Hulled; Varios Origins
+  https://royalcoffee.com/products/41872
+- Royal Coffee — DECAF KOMODO FT-FLO ORGANIC ROYAL SELECT SWISS WATER PROCESS - 41872-1 - SPOT RCWHSE: Natural | Washed | Wet Hulled; Varios Origins
+  https://royalcoffee.com/products/41872-1
+- Royal Coffee — DECAF PERU FT-FLO ORGANIC NORANDINO ROYAL SELECT WATER PROCESS - 41265 - GrainPro Bags - January 2027 Delivery - RCWHSE: Bourbon, Catimor, Catuai, Caturra, Pache, Villa Sarchi; Washed; Peru · Piura, Amazonas, Cajamarca, And San Martin Regions, Peru
+  https://royalcoffee.com/products/41265
+- Royal Coffee — ETHIOPIA GUJI 2 WASHED ORGANIC - 43220 - GrainPro Bags - February 2027 Shipment - RCWHSE: Washed; Ethiopia
+  https://royalcoffee.com/products/43220
+- Royal Coffee — ETHIOPIA GUJI 2 WASHED ORGANIC - 43221 - GrainPro Bags - February 2027 Shipment - RCWHSE: Washed; Ethiopia
+  https://royalcoffee.com/products/43221
+- Royal Coffee — HONDURAS ORGANIC FINCA LIQUIDAMBAR YELLOW HONEY - 43224 - GrainPro Bags - April 2027 Shipment - RCWHSE: Bourbon, Catuai, Pacas; Pulped Natural (Honey) &amp; Dried Inside Solar Dryers That Provide Protection From The Rain; Honduras · Guascotoro, San José, La Paz, Honduras
+  https://royalcoffee.com/products/43224
+- Royal Coffee — MEXICO FT-FLO ORGANIC CHIAPAS FLOR DE PASCUA - 43077 - March 2027 Delivery - RCWHSE: Washed; Mexico
+  https://royalcoffee.com/products/43077
+- Royal Coffee — Papua New Guinea Nebilyer Valley A 15+ - 41055 - Ecotact Bags - SPOT RCWHSE: Bourbon, Typica; Centrally Processed, Fully Washed &amp; Sundried; Papua New Guinea · Tambul-Nebilyer District, Papua New Guinea
+  https://royalcoffee.com/products/41055
+- Royal Mile — Royal Mile Decaf Coffee - Guatemala: Guatemala
+  https://royalmilecoffee.com/products/royal-mile-decaf-coffee-brazil
+- Ruby — El Salvador Natamaya Pacamara Natural: Pacamara; Natural; El Salvador
+  https://rubycoffeeroasters.com/products/el-salvador-natamaya-pacamara
+- Rusty's Hawaiian LLC — Ka'u Classic Peaberry - Medium Roast
+  https://www.rustyshawaiian.com/products/kau-classic-peaberry-medium-roast
+- Sagebrush Coffee Roastery — Huehue Producers • Water Process Decaf Field Blend: Bourbon, Catimor, Caturra, Criollo, Pache; Decaffeinated; Huehuetenango
+  https://sagebrushcoffee.com/products/aapicuc-cooperative-washed-processed-water-process-decaf-bourbon-catimor-caturra-criollo-pache
+- Salt City Coffee — Single Origins
+  https://www.saltcitycoffee.com/products/single-origins
+- Seven Seas Roasting Co. — Ethiopia, Guji: Heirloom; Natural, Sun Dried (10–15 Days On Raised Beds); Ethiopia · West Guji, Ethiopia • Cooperative: Banco Micica Cooperative (Ocfcu) •
+  https://sevenseasroasting.com/products/ethiopia-guji
+- Shoebox Coffee — Peru Juan Rufino Gesha Anaerobic Natural: Gesha; Anaerobic Natural; Peru · Chirinos, Cajamarca, Peru
+  https://shoebox.coffee/products/peru-juan-rufino-gesha-anaerobic-natural
+- Shoebox Coffee — Peru Lili Heredia Gesha Washed: Gesha; Washed; Peru · Chirinos, Cajamarca, Peru
+  https://shoebox.coffee/products/peru-lili-heredia-gesha-washed
+- SK Coffee: Coffee Bar &amp; Roastery — Guatamela - Huehuetenango: Bourbon, Catimor, Caturra, Maragogipe, Pache; Washed; Guatemala · Huehuetenango, Guatemala
+  https://skcoffeeplease.com/products/guatamela-huehuetenango
+- Solar Roast Coffee — Chardonnay Barrel Aged Coffee
+  https://solarroast.com/products/chardonnay-barrel-aged-coffee
+- Solar Roast Coffee — Solar Roast Ethiopia Organic Coffee - Light Roast: Ethiopia
+  https://solarroast.com/products/solar-roast-ethiopia-organic-coffee-light-roast
+- Solar Roast Coffee — Solar Roast Sumatra Organic Coffee - Dark Roast
+  https://solarroast.com/products/solar-roast-sumatra-organic-coffee-dark-roast
+- Speedwell Coffee — Peru Finca Chorro Blanco: Catimor, Catuai, Mundo Novo; Washed; Peru · Cajamarca, San Ignacio Huaba
+  https://speedwellcoffee.com/products/peru-finca-chorro-blanco
+- Superior Coffee Roasting Company — Signature Blend (Feature)
+  https://www.superiorcoffeeroasting.com/products/signature-blend-feature
+- Sweet Maria's Coffee Warehouse — Next Roast 1/5: Ethiopia Uraga Gogogu: Heirloom; Washed; Ethiopia · Cane Juice, Ginger Snaps, Hops, Fruit Tea · Wate Gogogu, Uraga Woreda, Guji Zone
+  https://www.sweetmarias.com/products/roasted-coffee-ethiopia-uraga-gogogu-8649
+- Sweet Maria's Coffee Warehouse — Next Roast 1/5: Honduras Rancho Pericon Finca La Pena: Washed; Honduras · San Sebastian, Lempira
+  https://www.sweetmarias.com/products/roasted-coffee-honduras-rancho-pericon-finca-la-pena-8984
+- Sweet Maria's Coffee Warehouse — Next Roasted Espresso 1/5: Sweet Maria's 10 Speed Blend: Wet Process, &amp; Occasionally Honey Process; Syrupy Sweetness In The Cup That Rounds Out With Bright Citrus. Good For Espresso! · Latin America, East Africa
+  https://www.sweetmarias.com/products/next-roasted-espresso-sweet-marias-10-speed-blend-7834
+- Sweet Maria's Coffee Warehouse — Next Roasted Espresso 1/5: Sweet Maria's New Classic Espresso: Balanced Bittersweet Notes, Along Side Almond And Chocolate Flavors, With Hints Of Spiced Fruit
+  https://www.sweetmarias.com/products/roasted-coffee-sweet-maria-s-new-classic-espresso-2933
+- Sweetleaf — COLOMBIA FAMILIA LISCANO: Bourbon, Caturra, Colombia; Honey &amp; Washed; Colombia · Inza
+  https://www.sweetleafcoffee.com/products/colombia-familia-liscano
+- Sweetleaf — COLOMBIA FAMILIA LISCANO 2.5lb: Bourbon, Caturra, Colombia; Honey &amp; Washed; Colombia · Inza
+  https://www.sweetleafcoffee.com/products/colombia-familia-liscano-2-5lb-1
+- Sweetleaf — COLOMBIA FAMILIA LISCANO 5lb: Bourbon, Caturra, Colombia; Washed; Colombia · Inza
+  https://www.sweetleafcoffee.com/products/colombia-familia-oidor-5lb-1
+- Tandem — Busambo Lot 16 - Burundi: Red Bourbon; Washed; Burundi
+  https://www.tandemcoffee.com/products/busambo-lot-16-burundi
+- Tandem — Ernedis Rodriguez - Colombia: Sidra; Washed; Colombia
+  https://www.tandemcoffee.com/products/ernedis-rodriguez-sidra-colombia
+- Tandem — Faver Ninco: Pink Bourbon - Colombia: Pink Bourbon; Washed; Colombia
+  https://www.tandemcoffee.com/products/faver-ninco-pink-bourbon-colombia-1
+- The Captain's Coffee — Fresh Roast SR900 (Pre Sale, will ship first week of January 2027)
+  https://thecaptainscoffee.com/products/fresh-roast-sr800-copy
+- Theory Coffee Roasters — Ethiopia - Duguna (Natural): 74112, 74158; Natural; Ethiopia · Shantawene, Sidama
+  https://theorycoffee.com/products/ethiopia-duguna-natural
+- Theory Coffee Roasters — Ethiopia - Taste of Harvest Regional First Place Winner (Honey Thermal Shock): 74112, 74158; Honey, Thermal Shock; Ethiopia · Shantawene, Sidama
+  https://theorycoffee.com/products/ethiopia-taste-of-harvest-regional-first-place-winner-honey-thermal-shock
+- Theta Ridge Coffee LLC — Costa Rica Farmers Project: Washed; Costa Rica
+  https://thetaridgecoffee.com/products/costa-rica-willow-copy
+- Theta Ridge Coffee LLC — Swiss Water Colombian
+  https://thetaridgecoffee.com/products/swiss-water-colombian
+- Three Ships Roastery and Coffee Counter — Slow &amp; Low - Half Caf Blend: Caturra; Double Anaerobic Mossto Washed; Colombia · Bruselas, Pitalito - Huila · El Diviso
+  https://threeshipscoffee.com/products/slow-low-half-caf-blend
+- Thump Coffee — Ethiopia Yirgacheffe: Ethiopia · Banko Chelchele
+  https://www.thumpcoffee.com/shop/p/ethiopia-yirgacheffe-chelchele
+- Timeless Coffee Roasters — TIRAMISU CAKE - 8"
+  https://timelesscoffee.com/products/tiramisu-cake
+- Tipico Coffee — TIPICO BLENDS
+  https://tipicocoffee.com/product/tipico-blends/
+- Tony's Coffee House — Rwanda Gitwe: Rwanda
+  https://www.tonyscoffee.com/product/rwanda-gitwe-coffee/
+- Tony's Coffee House — Sumatra
+  https://www.tonyscoffee.com/product/sumatra/
+- Topeca Coffee — Kenya Kamundu Peaberry: Kenya
+  https://topecacoffee.com/products/kenya-kamundu-peaberry
+- Torque Coffees — Bavyeyi plus - Buhumuza, Burundi: Bourbon; Natural; Burundi · Buhumuza - Muyinga Province, Burundi
+  https://torque.coffee/products/bavyeyi-plus-buhumuza-burundi
+- Torque Coffees — Circus Joy - Fern St Circus: Seed Dried (Washed)
+  https://torque.coffee/products/circus-joy-fern-st-circus
+- Touchy — TC x C. Cassis Kenya Big Tree Estate: Kenya
+  https://touchycoffee.com/products/kenya-big-tree-estate
+- Troubadour Coffee Roasters — Ethiopia Sidama Ayla Bombe: 74158; Natural; Ethiopia · Bensa, Sidama · Ayla Washing Station
+  https://www.troubadourcoffeeroasters.com/products/ethiopia-sidama-ayla-bombe
+- Utica Coffee Roasting Co — Utica Coffee Ornament
+  https://uticacoffeeroasting.com/products/utica-coffee-holiday-ornament
+- Variety Coffee Roasters — Chacayá: Catuai, Sarchimor, Yellow Bourbon; Washed
+  https://varietycoffeeroasters.com/products/chacaya
+- Variety Coffee Roasters — Los Yoyos: Parainema; Washed
+  https://varietycoffeeroasters.com/products/copy-of-torera-espresso
+- Vermont Artisan Coffee &amp; Tea — Indonesian
+  https://vtartisan.com/products/indonesian-copy
+- Vermont Artisan Coffee &amp; Tea — Indonesian Dark
+  https://vtartisan.com/products/artisan-dark-copy-1
+- Vigilante Coffee — Yemen Haraz Crème de la Crème: Natural; Yemen
+  https://www.vigilantecoffee.com/products/yemen-haraz-creme-de-la-creme
+- Ward Coffee Co — Breville Barista Touch Impress BSS
+  https://tmwardcoffee.com/products/breville-barista-touch-impress-bss
+- Water Avenue Coffee — Mexico Sicobi: Caturra, Mundo Nuovo, Typica; Washed; Mexico · Sierra Sur, Oaxaca
+  https://wateravenuecoffee.com/products/mexico-sicobi
+- WeBe Coffee Roasters — El Salvador Puerto Arturo Pacamara: Pacamara; Anaerobic Natural; El Salvador · Apaneca, Ahuachapán, El Salvador Grower: Alvaro And Karla Quiroz de Moises, Finca Puerto Arturo
+  https://webe.coffee/products/el-salvador-puerto-arturo-pacamara
+- White Mountain Ski Co Coffee — Petzl Antisnow Leopard 2027
+  https://whitemountainski.co/products/petzl-antisnow-leopard-2027
+- White Mountain Ski Co Coffee — Petzl Uni Adapt
+  https://whitemountainski.co/products/petzl-uni-adapt
+- Woodshed Roasting Company — Sumatra Decaf | Swiss Water® Process
+  https://www.woodshedroast.com/products/timor-decaf-swiss-water-process
+- Zanzibar's Coffee Adventure — Celebes/Sulawesi
+  https://zanzibarscoffee.com/products/celebes-sulawesi
+- Zanzibar's Coffee Adventure — Ethiopian Yirgacheffe Banko Chelchele - supernatural: Natural
+  https://zanzibarscoffee.com/products/ethiopian-yirgacheffe-gedeb-kochere-natural-copy
+- Zanzibar's Coffee Adventure — Mexican Chiapas Finca Santa Rosa
+  https://zanzibarscoffee.com/products/mexican-chiapas-copy
+
+Summaries use disclosed catalog metadata. Shipping and taxes are excluded.
+Compare and filter coffees: https://mindful-math.github.io/coffee/
+</content></entry><entry><id>urn:coffee-update:e1a66c444101f5870c3e</id><title>5 new coffees; 0 bag price changes</title><updated>2026-12-29T19:40:50.789605+00:00</updated><link href="https://mindful-math.github.io/coffee/" /><content type="text"># Coffee table update
+
+5 new coffees; 0 bag price changes
+
+Latest catalog fetch: 2026-12-29T19:40:50.789605+00:00
+
+- Allelo Coffee — Retail Geisha: Gesha
+  https://www.allelocoffee.com/product/retail-geisha/LWMTGQ6HFQAFYEDSBU7VLSAO
+- Allelo Coffee — Retail Pink Bourbon: Pink Bourbon
+  https://www.allelocoffee.com/product/retail-pink-bourbon/SGBBRNWRHKKNQXXHWLMLOBYT
+- Allelo Coffee — Retail Red Cat
+  https://www.allelocoffee.com/product/retail-red-cat/P4TGMKS7AZBYPK4CKLS5IXJB
+- Allelo Coffee — Retail Topazio: Topazio
+  https://www.allelocoffee.com/product/retail-topazio/UG6VYT2BAZO2G4V5VHPVRPTG
+- Allelo Coffee — Retail Yellow Bourbon: Yellow Bourbon
+  https://www.allelocoffee.com/product/retail-yellow-bourbon/J5HALSP4HNNPT46MXOCAEBS4
+
+Summaries use disclosed catalog metadata. Shipping and taxes are excluded.
+Compare and filter coffees: https://mindful-math.github.io/coffee/
+</content></entry><entry><id>urn:coffee-update:336a7068c8379bff1145</id><title>359 new coffees; 371 bag price changes</title><updated>2026-12-20T18:40:35.946615+00:00</updated><link href="https://mindful-math.github.io/coffee/" /><content type="text"># Coffee table update
 
 359 new coffees; 371 bag price changes
 

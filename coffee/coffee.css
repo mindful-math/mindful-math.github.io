@@ -124,3 +124,7 @@ button:disabled { opacity: .4; cursor: default; }
   .facet .facet-options { width: 100%; left: 0; right: auto; }
   .pagination { justify-content: space-between; gap: .4rem; }
 }
+
+.recent-filter { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.recent-filter label { display: flex; align-items: center; gap: .4rem; }
+.recent-filter input[type="number"] { width: 5rem; }

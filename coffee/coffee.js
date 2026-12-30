@@ -26,17 +26,17 @@ const CoffeeTable = (() => {
   const missingModes = {all:[], comparison:['bag_price','bag_quantity_g','price_per_250g'],
     metadata:['origin_country','varietal','process'], complete:required};
   const requiredFields = (mode, displayed = required) => mode === 'complete' ? displayed.filter(key => key !== 'distance_km') : missingModes[mode] || [];
-  const defaultColumns = Object.freeze(['roaster','coffee','origin_country','varietal','process','price_per_250g','roaster_region']);
+  const defaultColumns = Object.freeze(['roaster','coffee','origin_country','varietal','process','price_per_250g','origin_farm','roaster_region']);
   const additionalColumns = Object.freeze([
     ['roast_level','Roast level'], ['origin_city','Origin city'], ['bag_price','Bag price'],
     ['bag_quantity_g','Bag grams'], ['roaster_location','Roaster location'], ['distance_km','Distance'],
-    ['date_fetched','Date fetched'], ['harvest','Harvest'], ['origin_region','Region / locality'], ['origin_farm','Farm'],
+    ['date_fetched','Date fetched'], ['harvest','Harvest'], ['origin_region','Region / locality'],
     ['blend','Blend?'], ['process_group','Process group'], ['multiple_varieties','Multiple varieties?'],
     ['coffee_type','Coffee type'], ['roaster_country','Roaster country'],
     ['roaster_city','Roaster city'],
   ]);
   const visibleColumns = selected => [...defaultColumns, ...additionalColumns.map(([key]) => key).filter(key => selected.has(key))];
-  const defaults = Object.freeze({unknownMode:'metadata', weightOp:'lte', weightG:'500'});
+  const defaults = Object.freeze({unknownMode:'metadata', weightOp:'any', weightG:'500'});
   function savedFilters(params) {
     return {
       unknownMode: Object.hasOwn(missingModes, params.get('missing')) ? params.get('missing') :
@@ -88,8 +88,10 @@ const CoffeeTable = (() => {
           lt: () => weight < threshold, lte: () => weight <= threshold, gt: () => weight > threshold, gte: () => weight >= threshold};
         if (!predicates[state.weightOp]?.()) return false;
       }
-      const age = now - Date.parse(row.date_fetched);
-      if (state.recent && !(age >= 0 && age <= 7 * 86400000)) return false;
+      if (state.recent) {
+        const age = now - Date.parse(row.date_fetched), recentDays = Number(state.recentDays ?? 7);
+        if (!(recentDays > 0 && Number.isFinite(recentDays) && age >= 0 && age <= recentDays * 86400000)) return false;
+      }
       if (query && ![row.roaster, row.roaster_location, row.coffee, row.location, row.varietal, row.process, row.roast_level, row.harvest].join(" ")
         .toLocaleLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").includes(query)) return false;
       return Object.entries(state.selected).every(([key, selected]) => values(row,key).some(value => selected.has(value)));
@@ -123,10 +125,10 @@ if (typeof document !== "undefined") (async () => {
     ["blend", "Blend?"], ["multiple_varieties", "Multiple varieties?"], ["coffee_type", "Coffee type"], ["roaster_country", "Roaster country"], ["roaster_region", "Roaster state"], ["roaster_city", "Roaster city"]];
   const headers = [...document.querySelectorAll('#coffee-table th[data-key]')];
   const allKeys = headers.map(th => th.dataset.key);
-  const basicFacets = new Set(['roaster','origin_country','varietal','process','roaster_region','roaster_city']);
+  const basicFacets = new Set(['roaster','origin_country','varietal','process','origin_farm','roaster_region','roaster_city']);
   const additional = new Set();
   let keys = [...CoffeeTable.defaultColumns];
-  const state = {search: "", currency: "USD", recent: false, ...CoffeeTable.defaults, radiusEnabled:false,
+  const state = {search: "", currency: "USD", recent: false, recentDays:7, ...CoffeeTable.defaults, radiusEnabled:false,
     nearLat:null, nearLon:null, radiusKm:null, selected: {}, sort: "price_per_250g", direction: 1, page: 0};
   const facetControls = new Map();
   const pageSize = 50;
@@ -138,13 +140,13 @@ if (typeof document !== "undefined") (async () => {
     params.set('weight_op',state.weightOp); params.set('weight_g',String(state.weightG));
     if (state.search) params.set("q", state.search);
     if (state.recent) params.set("recent", "1");
+    if (state.recentDays !== 7) params.set('recent_days',String(state.recentDays));
     params.set('missing', state.unknownMode);
     if (state.sort !== 'distance_km') params.set("sort", state.sort);
     params.set("direction", String(state.direction));
     if (additional.size) params.set('columns', JSON.stringify(CoffeeTable.additionalColumns.map(([key])=>key).filter(key=>additional.has(key))));
     for (const [key] of fields) {
-      const all = new Set(offers.filter(r => r.currency === state.currency).flatMap(r => CoffeeTable.values(r,key)));
-      if (state.selected[key].size !== all.size) params.set(key, JSON.stringify([...state.selected[key]]));
+      if (state.selected[key].size !== facetControls.get(key).values.length) params.set(key, JSON.stringify([...state.selected[key]]));
     }
     return params;
   }
@@ -156,7 +158,6 @@ if (typeof document !== "undefined") (async () => {
     $('coffee-table').classList.toggle('has-additional', additional.size > 0);
     $('coffee-table').style.minWidth = `${920 + additional.size * 140}px`;
     for (const [key, control] of facetControls) control.details.hidden = !basicFacets.has(key) && !additional.has(key);
-    $('recent-control').hidden = !additional.has('date_fetched');
     for (const input of $('additional-fields').querySelectorAll('input')) input.checked = additional.has(input.value);
   }
   let nearTimer, nearController, nearSequence=0;
@@ -176,8 +177,7 @@ if (typeof document !== "undefined") (async () => {
         else {
           additional.delete(key);
           const control = facetControls.get(key);
-          if (control && !basicFacets.has(key)) state.selected[key] = new Set(control.entries.keys());
-          if (key === 'date_fetched') {state.recent = false; $('recent').checked = false;}
+          if (control && !basicFacets.has(key)) state.selected[key] = new Set(control.values);
           if (state.sort === key) {state.sort = 'price_per_250g'; state.direction = 1;}
         }
         state.page = 0; render();
@@ -202,7 +202,7 @@ if (typeof document !== "undefined") (async () => {
       const options = make("div"), actions = make("div"), list = make("div");
       options.className = "facet-options"; actions.className = "facet-actions"; list.className = "facet-list";
       const entries = new Map();
-      facetControls.set(key, {title, details, summary, search:null, entries});
+      facetControls.set(key, {title, details, summary, values, list, search:null, entries, counts:new Map()});
       for (const [text, checked] of [["Select all", true], ["Deselect all", false]]) {
         const button = make("button", text); button.type = "button";
         button.addEventListener("click", () => {
@@ -213,22 +213,15 @@ if (typeof document !== "undefined") (async () => {
         });
         actions.append(button);
       }
-      for (const value of values) {
-        const label = make("label"), input = make("input"); input.type = "checkbox"; input.checked = true;
-        input.addEventListener("change", () => {
-          if (input.checked) state.selected[key].add(value); else state.selected[key].delete(value);
-          state.page = 0; render();
-        });
-        const text = make('span', value);
-        label.append(input, text); list.append(label);
-        entries.set(value, {label, input, text});
-      }
       const search = make("input"); search.type = "search"; search.placeholder = `Find ${title.toLowerCase()}…`;
       search.setAttribute("aria-label", `Find ${title.toLowerCase()} filter options`); search.className = "facet-search";
       facetControls.get(key).search = search;
-      search.addEventListener("input", updateFacets);
+      search.addEventListener("input", () => paintFacet(key, facetControls.get(key)));
       details.addEventListener("toggle", () => {
-        if (details.open) for (const other of document.querySelectorAll('.facet')) if (other !== details) other.open = false;
+        if (details.open) {
+          paintFacet(key, facetControls.get(key));
+          for (const other of document.querySelectorAll('.facet')) if (other !== details) other.open = false;
+        }
       });
       options.append(actions, search, list); details.append(summary, options);
       (basicFacets.has(key) ? $('facets') : $('additional-facets')).append(details);
@@ -238,28 +231,49 @@ if (typeof document !== "undefined") (async () => {
     const availability = CoffeeTable.facetAvailability(offers, state);
     for (const [key, control] of facetControls) {
       const counts = availability.get(key), selected = state.selected[key];
-      const restricted = selected.size !== control.entries.size;
+      const restricted = selected.size !== control.values.length;
       const selectedAvailable = [...counts.keys()].filter(value => selected.has(value)).length;
       const unavailableSelected = restricted ? [...selected].filter(value => !counts.has(value)).length : 0;
       control.summary.textContent = `${control.title} (${selectedAvailable}/${counts.size})` +
-        (unavailableSelected ? ` · ${unavailableSelected} unavailable selected` : '');
+        (unavailableSelected ? ` | ${unavailableSelected} unavailable selected` : '');
       control.summary.title = 'Selected / available options after all other filters. Counts beside options are bag offers.';
-      const query = control.search.value.toLocaleLowerCase();
-      for (const [value, entry] of control.entries) {
-        const count = counts.get(value) || 0;
-        entry.input.checked = selected.has(value);
-        entry.label.hidden = (!count && !(restricted && entry.input.checked)) || !value.toLocaleLowerCase().includes(query);
-        entry.text.textContent = `${value} (${count})`;
-        entry.label.classList.toggle('unavailable', !count);
-        entry.label.title = count ? `${count} matching bag offers before this facet's selection` : 'No offers match the other active filters; uncheck to remove this selection';
-      }
+      control.counts=counts;
+      if (control.details.open) paintFacet(key, control);
     }
+  }
+  function paintFacet(key, control) {
+    const selected=state.selected[key], restricted=selected.size !== control.values.length;
+    const query=control.search.value.toLocaleLowerCase();
+    const fragment=document.createDocumentFragment();
+    for (const value of control.values) {
+      const count=control.counts.get(value) || 0;
+      const visible=(count || (restricted && selected.has(value))) && value.toLocaleLowerCase().includes(query);
+      let entry=control.entries.get(value);
+      if (!entry && visible) {
+        const label=make('label'),input=make('input'),text=make('span');input.type='checkbox';
+        input.addEventListener('change',()=>{
+          if(input.checked)state.selected[key].add(value);else state.selected[key].delete(value);
+          state.page=0;render();
+        });
+        label.append(input,text);
+        entry={label,input,text};control.entries.set(value,entry);
+      }
+      if (!entry) continue;
+      entry.input.checked=selected.has(value);entry.label.hidden=!visible;
+      entry.text.textContent=`${value} (${count})`;
+      entry.label.classList.toggle('unavailable',!count);
+      entry.label.title=count?`${count} matching bag offers before this facet's selection`:'No offers match the other active filters; uncheck to remove this selection';
+      fragment.append(entry.label);
+    }
+    control.list.replaceChildren(fragment);
   }
   function render() {
     updateColumns();
     updateFacets();
-    const rows = CoffeeTable.filter(offers, state).map(row => ({...row,
-      distance_km:CoffeeTable.distanceKm(state.nearLat, state.nearLon, row.roaster_latitude, row.roaster_longitude)})).sort((a,b) => CoffeeTable.compare(a,b,state.sort,state.direction)
+    let rows = CoffeeTable.filter(offers, state);
+    if (keys.includes('distance_km') || state.sort === 'distance_km') rows=rows.map(row=>({...row,
+      distance_km:CoffeeTable.distanceKm(state.nearLat,state.nearLon,row.roaster_latitude,row.roaster_longitude)}));
+    rows.sort((a,b) => CoffeeTable.compare(a,b,state.sort,state.direction)
       || CoffeeTable.compare(a,b,"roaster") || CoffeeTable.compare(a,b,"coffee"));
     const pages = Math.max(1, Math.ceil(rows.length / pageSize)); state.page = Math.min(state.page, pages - 1);
     const fragment = document.createDocumentFragment();
@@ -307,7 +321,9 @@ if (typeof document !== "undefined") (async () => {
     }
     if (!rows.length) { const td = make("td", "No coffees match these filters."); td.colSpan = keys.length; const tr = make("tr"); tr.append(td); fragment.append(tr); }
     $("rows").replaceChildren(fragment);
-    $("count").textContent = `${rows.length.toLocaleString()} bag offers · ${new Set(rows.map(r => r.roaster)).size} roasters in this catalog · ${state.currency}.`;
+    $("count").textContent = `${rows.length.toLocaleString()} bag offers | ${new Set(rows.map(r => r.roaster)).size} roasters in this catalog | ${state.currency}.`;
+    if (state.recent) $('count').textContent += state.recentDays>0 && Number.isFinite(state.recentDays)
+      ? ` Fetched within ${state.recentDays} days.` : ' Enter a positive fetch age in days.';
     if (state.weightOp !== 'any' && !(Number(state.weightG) > 0)) $('count').textContent='Enter a positive bag weight in grams to apply this comparison.';
     if (state.unknownMode !== 'all') $('count').textContent += ' Missing-data filter is on.';
     $('missing-summary').textContent='';
@@ -341,6 +357,9 @@ if (typeof document !== "undefined") (async () => {
     if (currencies.includes(initialParams.get("currency"))) state.currency = initialParams.get("currency");
     state.search = initialParams.get("q") || "";
     state.recent = initialParams.get("recent") === "1";
+    const savedDays=Number(initialParams.get('recent_days') || 7);
+    state.recentDays=Number.isFinite(savedDays) && savedDays>0 ? savedDays : 7;
+    $('recent-days').value=state.recentDays;
     Object.assign(state, CoffeeTable.savedFilters(initialParams));
     $('missing-mode').value=state.unknownMode;
     $('weight-op').value=state.weightOp; $('weight-g').value=state.weightG; $('weight-g').disabled=state.weightOp==='any';
@@ -350,7 +369,7 @@ if (typeof document !== "undefined") (async () => {
     } catch (_) { /* Invalid display settings keep the default columns. */ }
     // Existing saved views reveal the extra fields they actively use.
     for (const [key] of CoffeeTable.additionalColumns) {
-      if ((!basicFacets.has(key) && initialParams.has(key)) || initialParams.get('sort') === key || (key === 'date_fetched' && state.recent)) additional.add(key);
+      if ((!basicFacets.has(key) && initialParams.has(key)) || initialParams.get('sort') === key) additional.add(key);
     }
     if (allKeys.includes(initialParams.get("sort"))) state.sort = initialParams.get("sort");
     if (initialParams.get("direction") === "-1") state.direction = -1;
@@ -358,12 +377,22 @@ if (typeof document !== "undefined") (async () => {
     for (const currency of currencies) { const option = make("option", currency); option.value = currency; $("currency").append(option); }
     $("currency").value = state.currency;
     const ratio = (known, total) => known == null || total == null ? '—' : `${known}/${total}`;
-    for (const row of data.coverage || []) {
-      const tr=make('tr'), roaster=make('td'); roaster.append(link(row.roaster,row.roaster_url)); tr.append(roaster);
-      for (const value of [row.coverage_status, row.checked_at || 'Unknown', row.catalog_fetched_at || 'Not imported',
-        ratio(row.pages_checked,row.available_coffees),row.available_offers ?? '—',ratio(row.country_known_offers,row.available_offers),row.excluded_coffees ?? '—']) tr.append(make('td',value));
-      $('coverage-rows').append(tr);
+    const coverage=data.coverage || [];let coveragePage=0;
+    function renderCoverage() {
+      const fragment=document.createDocumentFragment();
+      for(const row of coverage.slice(coveragePage*100,(coveragePage+1)*100)) {
+        const tr=make('tr'),roaster=make('td');roaster.append(link(row.roaster,row.roaster_url));tr.append(roaster);
+        for(const value of [row.coverage_status,row.checked_at || 'Unknown',row.catalog_fetched_at || 'Not imported',
+          ratio(row.pages_checked,row.available_coffees),row.available_offers ?? '—',ratio(row.country_known_offers,row.available_offers),row.excluded_coffees ?? '—'])tr.append(make('td',value));
+        fragment.append(tr);
+      }
+      $('coverage-rows').replaceChildren(fragment);
+      $('coverage-page').textContent=`${coverage.length?coveragePage*100+1:0}–${Math.min((coveragePage+1)*100,coverage.length)} of ${coverage.length.toLocaleString()} roasters`;
+      $('coverage-prev').disabled=coveragePage===0;$('coverage-next').disabled=(coveragePage+1)*100>=coverage.length;
     }
+    $('coverage-prev').addEventListener('click',()=>{coveragePage--;renderCoverage();});
+    $('coverage-next').addEventListener('click',()=>{coveragePage++;renderCoverage();});
+    renderCoverage();
     $("update-summary").textContent = data.summary.title + (data.summary.baseline ? ". Future refreshes will identify new listings against this baseline." : ".");
     for (const row of data.summary.new_coffees.slice(0, 15)) {
       const li = make("li"); li.append(link(`${row.roaster} — ${row.coffee}`, row.coffee_url));
@@ -385,19 +414,21 @@ if (typeof document !== "undefined") (async () => {
       } catch (_) { /* Invalid URL filters keep the complete facet. */ }
     }
     render();
-    $("search").addEventListener("input", e => {state.search = e.target.value; state.page = 0; render();});
+    let searchTimer;
+    $("search").addEventListener("input", e => {state.search = e.target.value; state.page = 0; clearTimeout(searchTimer); searchTimer=setTimeout(render,120);});
     $("recent").addEventListener("change", e => {state.recent = e.target.checked; state.page = 0; render();});
+    $('recent-days').addEventListener('input', e => {state.recentDays=Number(e.target.value);state.page=0;render();});
     $('missing-mode').addEventListener('change', e => {state.unknownMode=e.target.value;state.page=0;render();});
     $('weight-op').addEventListener('change', e => {state.weightOp=e.target.value; $('weight-g').disabled=state.weightOp==='any'; state.page=0;render();});
     $('weight-g').addEventListener('input', e => {state.weightG=e.target.value;state.page=0;render();});
     $("currency").addEventListener("change", e => {state.currency = e.target.value; state.page = 0; buildFacets(); render();});
     $("reset").addEventListener("click", () => {
-      state.search = ""; state.recent = false; state.page = 0;
+      state.search = ""; state.recent = false; state.recentDays=7; $('recent-days').value=7; state.page = 0;
       additional.clear(); $('additional-data').open = false;
       state.sort = 'price_per_250g'; state.direction = 1;
       Object.assign(state, CoffeeTable.defaults);$('missing-mode').value=state.unknownMode;
       clearNearby();
-      $('weight-op').value=state.weightOp;$('weight-g').value=state.weightG;$('weight-g').disabled=false;
+      $('weight-op').value=state.weightOp;$('weight-g').value=state.weightG;$('weight-g').disabled=state.weightOp==='any';
       state.currency = currencies.includes("USD") ? "USD" : currencies[0] || "USD";
       $("search").value = ""; $("recent").checked = false; $("currency").value = state.currency;
       buildFacets(); render();

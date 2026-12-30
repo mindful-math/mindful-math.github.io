@@ -21,17 +21,17 @@ test('dictionary catalogue decoding preserves values and accepts legacy data', (
   assert.throws(()=>decodeOffers({...payload,offer_count:2}),/Invalid catalogue column/);
   assert.throws(()=>decodeOffers({...payload,offer_columns:{value:{values:[],indices:[0,0,0]}}}),/Invalid catalogue value index/);
 });
-test('roaster state follows price by default and extras follow a stable order', () => {
-  assert.deepEqual(visibleColumns(new Set()), ['roaster','coffee','origin_country','varietal','process','price_per_250g','roaster_region']);
-  assert.deepEqual(visibleColumns(new Set(['origin_farm','roast_level','invalid'])), [...defaultColumns,'roast_level','origin_farm']);
+test('farm precedes roaster state by default and extras follow a stable order', () => {
+  assert.deepEqual(visibleColumns(new Set()), ['roaster','coffee','origin_country','varietal','process','price_per_250g','origin_farm','roaster_region']);
+  assert.deepEqual(visibleColumns(new Set(['origin_farm','roast_level','invalid'])), [...defaultColumns,'roast_level']);
 });
 test('complete mode requires only displayed fields while metadata defaults remain active', () => {
-  const row = {roaster:'A',roaster_region:'New York',coffee:'Coffee',currency:'USD',origin_country:'Brazil',varietal:'Bourbon',process:'Natural',price_per_250g:20};
+  const row = {origin_farm:'El Diviso',roaster:'A',roaster_region:'New York',coffee:'Coffee',currency:'USD',origin_country:'Brazil',varietal:'Bourbon',process:'Natural',price_per_250g:20};
   const state = {currency:'USD',search:'',selected:{},unknownMode:'complete',visibleFields:visibleColumns(new Set(['distance_km']))};
   assert.equal(filter([row],state).length,1);
-  state.visibleFields = visibleColumns(new Set(['origin_farm']));
+  state.visibleFields = visibleColumns(new Set(['origin_city']));
   assert.equal(filter([row],state).length,0);
-  assert.equal(filter([{...row,origin_farm:'Fazenda'}],state).length,1);
+  assert.equal(filter([{...row,origin_city:'Pitalito'}],state).length,1);
   state.unknownMode = 'metadata';
   assert.equal(filter([row],state).length,1);
   assert.equal(filter([{...row,process:'Unknown'}],state).length,0);
@@ -131,7 +131,7 @@ test('saved facet selections survive canonical spelling and address corrections'
   assert.equal(restoreSelection([],['Pacas']).size,0);
 });
 
-test('default and saved views apply a real 500g ceiling and known origin metadata', () => {
+test('default views keep all bag sizes and saved filters preserve explicit choices', () => {
   assert.deepEqual(savedFilters(new URLSearchParams()), defaults);
   const offers = [
     {currency:'USD',bag_quantity_g:454,origin_country:'Colombia',varietal:'Caturra',process:'Washed'},
@@ -141,7 +141,7 @@ test('default and saved views apply a real 500g ceiling and known origin metadat
     {currency:'USD',bag_quantity_g:null,origin_country:'Brazil',varietal:'Bourbon',process:'Natural'},
   ];
   const state = {currency:'USD',search:'',selected:{},...defaults};
-  assert.deepEqual(filter(offers,state).map(r=>r.bag_quantity_g),[454,500]);
+  assert.deepEqual(filter(offers,state).map(r=>r.bag_quantity_g),[454,500,1000,null]);
   const all = savedFilters(new URLSearchParams('missing=all&weight_op=any&weight_g='));
   assert.equal(filter(offers,{...state,...all}).length,5);
   assert.equal(savedFilters(new URLSearchParams('hide_unknowns=1')).unknownMode,'complete');
@@ -158,7 +158,7 @@ test('facet availability follows radius, metadata and other enums without erasin
     {roaster:'Missing process',currency:'USD',bag_quantity_g:250,origin_country:'Brazil',varietals:['Gesha'],varietal:'Gesha',process:'Unknown',roaster_latitude:38.96,roaster_longitude:-77.35},
   ];
   const selected = Object.fromEntries(['roaster','varietal','process','origin_country'].map(key=>[key,new Set(offers.flatMap(row=>values(row,key)))]));
-  const state = {currency:'USD',search:'',selected,...defaults,radiusEnabled:true,nearLat:38.9586,nearLon:-77.357,radiusKm:10};
+  const state = {currency:'USD',search:'',selected,...defaults,weightOp:'lte',radiusEnabled:true,nearLat:38.9586,nearLon:-77.357,radiusKm:10};
   let available = facetAvailability(offers,state);
   assert.deepEqual([...available.get('roaster').keys()],['Reston A','Reston B']);
   assert.deepEqual([...available.get('varietal')],[['Caturra',1],['Bourbon',2]]);
@@ -182,7 +182,7 @@ test('every facet count matches independently filtering without that facet', () 
   const offers = require('../coffee/coffee.js').decodeOffers(require('../coffee/data.json'));
   const keys = ['roaster','varietal','process','origin_country','roaster_city'];
   const selected = Object.fromEntries(keys.map(key=>[key,new Set(offers.flatMap(row=>values(row,key)))]));
-  const state = {currency:'USD',search:'',selected,...defaults,radiusEnabled:true,nearLat:38.9586,nearLon:-77.357,radiusKm:100};
+  const state = {currency:'USD',search:'',selected,...defaults,weightOp:'lte',radiusEnabled:true,nearLat:38.9586,nearLon:-77.357,radiusKm:100};
   for (const search of ['', 'Colombia']) {
     state.search = search;
     const available = facetAvailability(offers,state);
@@ -194,5 +194,20 @@ test('every facet count matches independently filtering without that facet', () 
       }
       assert.deepEqual(available.get(key),expected);
     }
+  }
+});
+
+test('fetch-age filter is opt-in, editable and excludes unknown or future dates', () => {
+  const now = Date.parse('2026-12-20T12:00:00Z');
+  const offers = [0, 7, 8, 30, -1].map(days => ({currency:'USD',coffee:String(days),date_fetched:new Date(now-days*86400000).toISOString()}));
+  offers.push({currency:'USD',coffee:'unknown'});
+  const state={currency:'USD',search:'',selected:{},recent:false,recentDays:7};
+  assert.equal(filter(offers,state,now).length,6);
+  state.recent=true;
+  assert.deepEqual(filter(offers,state,now).map(r=>r.coffee),['0','7']);
+  state.recentDays=30;
+  assert.deepEqual(filter(offers,state,now).map(r=>r.coffee),['0','7','8','30']);
+  for(const invalid of [0,-1,NaN,Infinity]) {
+    state.recentDays=invalid;assert.equal(filter(offers,state,now).length,0);
   }
 });
