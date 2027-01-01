@@ -71,11 +71,11 @@ if (typeof document !== 'undefined') {
   for (const input of [cups, dose, days]) input.addEventListener('input', calculate);
   apply.addEventListener('click', () => {
     if (budget == null || budget < 0.1) return;
-    const op = document.getElementById('weight-op'), weight = document.getElementById('weight-g');
-    op.value = 'lte';
-    weight.value = String(Math.floor(budget * 10) / 10);
-    op.dispatchEvent(new Event('change', {bubbles:true}));
-    weight.dispatchEvent(new Event('input', {bubbles:true}));
+    const enabled=document.getElementById('weight-enabled');
+    document.getElementById('weight-min').value='';
+    document.getElementById('weight-max').value=String(Math.floor(budget*10)/10);
+    enabled.checked=true;
+    enabled.dispatchEvent(new Event('change',{bubbles:true}));
     hideCalculator();
     document.getElementById('count').scrollIntoView({block:'center', behavior:'smooth'});
   });

@@ -49,6 +49,17 @@ const CoffeeTable = (() => {
       weightG: params.has('weight_g') ? params.get('weight_g') : defaults.weightG,
     };
   }
+  function savedWeightRange(params) {
+    const legacy=savedFilters(params), op=legacy.weightOp, grams=legacy.weightG;
+    const read=(key,fallback='')=>{
+      const value=params.get(key);
+      return value==null?fallback:value===''?'':Number.isFinite(Number(value))&&Number(value)>=0?value:fallback;
+    };
+    if(params.has('weight_range'))return {weightEnabled:params.get('weight_range')==='1',
+      weightMin:read('weight_min'),weightMax:read('weight_max','500'),weightOp:'any',weightG:grams};
+    return {weightEnabled:op!=='any',weightMin:['eq','gt','gte'].includes(op)?grams:'',
+      weightMax:['eq','lt','lte'].includes(op)?grams:op==='any'?'500':'',weightOp:op,weightG:grams};
+  }
   function savedRequiredFields(params, displayed = defaultColumns) {
     try {
       const fields = JSON.parse(params.get('required'));
@@ -136,7 +147,8 @@ const CoffeeTable = (() => {
       const required = state.requiredFields ?? requiredFields(missingMode, state.visibleFields);
       if (required.some(key => missingField(row, key, state))) return false;
       for (const [priceKey, minimum, maximum] of [
-          ['price_per_250g', state.priceMin, state.priceMax], ['bag_price', state.bagPriceMin, state.bagPriceMax]]) {
+          ['price_per_250g', state.priceMin, state.priceMax], ['bag_price', state.bagPriceMin, state.bagPriceMax],
+          ['bag_quantity_g', state.weightEnabled?state.weightMin:'',state.weightEnabled?state.weightMax:'']]) {
         for (const [bound, direction] of [[minimum, 1], [maximum, -1]]) {
           if (bound == null || bound === '') continue;
           const value = Number(bound);
@@ -179,7 +191,7 @@ const CoffeeTable = (() => {
     }
     return available;
   }
-  return {compare, filter, label, values, hasUnknowns, distanceKm, requiredFields, restoreSelection, defaults, savedFilters, facetAvailability,
+  return {compare, filter, label, values, hasUnknowns, distanceKm, requiredFields, restoreSelection, defaults, savedFilters, savedWeightRange, facetAvailability,
     defaultColumns, additionalColumns, visibleColumns, decodeOffers, savedRequiredFields, missingField, savedPriceRanges, pricePosition, positionPrice, coverageCompare};
 })();
 if (typeof module !== "undefined") module.exports = CoffeeTable;
@@ -204,6 +216,11 @@ if (typeof document !== "undefined") (async () => {
   function viewParams() {
     const params = new URLSearchParams();
     params.set('weight_op',state.weightOp); params.set('weight_g',String(state.weightG));
+    if(state.weightOp==='any') {
+      params.set('weight_range',state.weightEnabled?'1':'0');
+      if(state.weightMin!=='')params.set('weight_min',state.weightMin);
+      if(state.weightMax!=='')params.set('weight_max',state.weightMax);
+    }
     if (state.search) params.set("q", state.search);
     if (state.recent) params.set("recent", "1");
     if (state.recentDays !== 7) params.set('recent_days',String(state.recentDays));
@@ -356,14 +373,17 @@ if (typeof document !== "undefined") (async () => {
     }
   }
   const priceControls = [
+    {prefix:'weight',field:'bag_quantity_g',minKey:'weightMin',maxKey:'weightMax',unit:'g',enabledKey:'weightEnabled'},
     {prefix:'price', field:'price_per_250g', minKey:'priceMin', maxKey:'priceMax'},
     {prefix:'bag-price', field:'bag_price', minKey:'bagPriceMin', maxKey:'bagPriceMax'},
   ];
   const priceScales = new Map();
   function updatePriceControls() {
     $('bag-price-filter').hidden = !additional.has('bag_price');
-    for (const {prefix,field,minKey,maxKey} of priceControls) {
+    for (const {prefix,field,minKey,maxKey,unit,enabledKey} of priceControls) {
       const minimum = state[minKey], maximum = state[maxKey];
+      const amount=value=>unit?`${value}${unit}`:`$${value}`;
+      if(enabledKey)$(prefix+'-enabled').checked=state[enabledKey];
       $(prefix+'-min').value = minimum; $(prefix+'-max').value = maximum;
       $(prefix+'-sort').value = state.sort === field ? String(state.direction) : 'table';
       if (!priceScales.has(field)) {
@@ -380,40 +400,44 @@ if (typeof document !== "undefined") (async () => {
       lower.value=lowPoint;upper.value=highPoint;
       range.dataset.ceiling=ceiling;range.dataset.focus=focus;
       lower.setAttribute('aria-valuemax',String(highPoint)); upper.setAttribute('aria-valuemin',String(lowPoint));
-      lower.setAttribute('aria-valuetext',minimum === '' ? 'No minimum' : '$'+minimum);
-      upper.setAttribute('aria-valuetext',maximum === '' ? 'No maximum' : '$'+maximum);
+      lower.setAttribute('aria-valuetext',minimum === '' ? 'No minimum' : amount(minimum));
+      upper.setAttribute('aria-valuetext',maximum === '' ? 'No maximum' : amount(maximum));
       range.style.setProperty('--lower',`${lowPoint/10}%`);
       range.style.setProperty('--upper',`${highPoint/10}%`);
       lower.style.zIndex = low === ceiling ? '3' : '2';
-      $(prefix+'-status').textContent = minimum === '' && maximum === '' ? 'No price limits applied.' :
+      range.classList.toggle('inactive',!!enabledKey&&!state[enabledKey]);
+      $(prefix+'-status').textContent = enabledKey&&!state[enabledKey] ? 'Size filter off. Adjust the range to apply it.' :
+        minimum === '' && maximum === '' ? (unit?'No size limits applied.':'No price limits applied.') :
         low > high ? 'Minimum exceeds maximum.' :
-        `${minimum === '' ? 'No minimum' : '$'+minimum} – ${maximum === '' ? 'no maximum' : '$'+maximum}.`;
+        `${minimum === '' ? 'No minimum' : amount(minimum)} – ${maximum === '' ? 'no maximum' : '$'+maximum}.`;
     }
   }
   function bindPriceControls() {
-    for (const {prefix,field,minKey,maxKey} of priceControls) {
+    for (const {prefix,field,minKey,maxKey,unit,enabledKey} of priceControls) {
+      const activate=()=>{if(enabledKey){state[enabledKey]=true;state.weightOp='any';}};
       $(prefix+'-sort').addEventListener('change', e => {
         if (e.target.value === 'table') return;
+        if(field==='bag_quantity_g')additional.add(field);
         state.sort=field; state.direction=Number(e.target.value); state.page=0; render();
       });
       for (const [suffix,key] of [['min',minKey],['max',maxKey]]) {
-        $(prefix+'-'+suffix).addEventListener('input',e=>{state[key]=e.target.value;state.page=0;render();});
+        $(prefix+'-'+suffix).addEventListener('input',e=>{state[key]=e.target.value;activate();state.page=0;render();});
       }
       const move = (side,value) => {
         const low=Number(state[minKey])||0,high=state[maxKey]===''?Number($(prefix+'-range').dataset.ceiling):Number(state[maxKey]);
         state[side === 'lower' ? minKey : maxKey]=String(side === 'lower' ? Math.min(value,high) : Math.max(value,low));
-        state.page=0;render();
+        activate();state.page=0;render();
       };
       for (const side of ['lower','upper']) $(prefix+'-'+side).addEventListener('input',e=>{
         const range=$(prefix+'-range');
-        move(side,Math.round(CoffeeTable.positionPrice(Number(e.target.value),Number(range.dataset.ceiling),Number(range.dataset.focus))*100)/100);
+        move(side,Math.round(CoffeeTable.positionPrice(Number(e.target.value),Number(range.dataset.ceiling),Number(range.dataset.focus))*(unit?10:100))/(unit?10:100));
       });
       // Both native range thumbs share one visual track. Track clicks/drags
       // select the nearer endpoint; keyboard input uses the native controls.
       const range=$(prefix+'-range');let dragSide;
       const pointValue=e=>{
         const box=range.getBoundingClientRect(),position=Math.max(0,Math.min(1,(e.clientX-box.left)/box.width))*1000;
-        return Math.round(CoffeeTable.positionPrice(position,Number(range.dataset.ceiling),Number(range.dataset.focus))*100)/100;
+        return Math.round(CoffeeTable.positionPrice(position,Number(range.dataset.ceiling),Number(range.dataset.focus))*(unit?10:100))/(unit?10:100);
       };
       range.addEventListener('pointerdown',e=>{
         if(e.target.tagName==='INPUT')return;
@@ -521,9 +545,9 @@ if (typeof document !== "undefined") (async () => {
     const savedDays=Number(initialParams.get('recent_days') || 7);
     state.recentDays=Number.isFinite(savedDays) && savedDays>0 ? savedDays : 7;
     $('recent-days').value=state.recentDays;
-    Object.assign(state, CoffeeTable.savedFilters(initialParams));
+    Object.assign(state, CoffeeTable.savedFilters(initialParams),CoffeeTable.savedWeightRange(initialParams));
 
-    $('weight-op').value=state.weightOp; $('weight-g').value=state.weightG; $('weight-g').disabled=state.weightOp==='any';
+
     try {
       const savedColumns = JSON.parse(initialParams.get('columns'));
       if (Array.isArray(savedColumns)) for (const [key] of CoffeeTable.additionalColumns) if (savedColumns.includes(key)) additional.add(key);
@@ -596,8 +620,11 @@ if (typeof document !== "undefined") (async () => {
     $("recent").addEventListener("change", e => {state.recent = e.target.checked; state.page = 0; render();});
     $('recent-days').addEventListener('input', e => {state.recentDays=Number(e.target.value);state.page=0;render();});
     bindPriceControls();
-    $('weight-op').addEventListener('change', e => {state.weightOp=e.target.value; $('weight-g').disabled=state.weightOp==='any'; state.page=0;render();});
-    $('weight-g').addEventListener('input', e => {state.weightG=e.target.value;state.page=0;render();});
+    $('weight-enabled').addEventListener('change',e=>{
+      state.weightEnabled=e.target.checked;state.weightOp='any';
+      state.weightMin=$('weight-min').value;state.weightMax=$('weight-max').value;
+      state.page=0;render();
+    });
     $("reset").addEventListener("click", () => {
       state.search = ""; state.recent = false; state.recentDays=7; $('recent-days').value=7; state.page = 0;
       additional.clear(); $('additional-data').open = false;
@@ -606,7 +633,7 @@ if (typeof document !== "undefined") (async () => {
       state.requiredFields = [...CoffeeTable.requiredFields('metadata')];
       state.priceMin = ''; state.priceMax = ''; state.bagPriceMin = ''; state.bagPriceMax = '';
       clearNearby();
-      $('weight-op').value=state.weightOp;$('weight-g').value=state.weightG;$('weight-g').disabled=state.weightOp==='any';
+      Object.assign(state,CoffeeTable.savedWeightRange(new URLSearchParams()));
       $("search").value = ""; $("recent").checked = false;
       buildFacets(); render();
     });

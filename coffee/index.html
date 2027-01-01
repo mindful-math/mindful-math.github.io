@@ -6,9 +6,9 @@
   <meta name="description" content="Compare coffee bag prices, sizes, varieties and processes across roasters, normalized to 250 grams.">
   <title>Comparing Roasters | ikigai</title>
   <link rel="stylesheet" href="../assets/css/main.css">
-  <link rel="stylesheet" href="coffee.css?v=4">
-  <script src="coffee.js?v=12" defer></script>
-  <script src="bag-calculator.js" defer></script>
+  <link rel="stylesheet" href="coffee.css?v=5">
+  <script src="coffee.js?v=13" defer></script>
+  <script src="bag-calculator.js?v=2" defer></script>
   <script src="analytics.js" defer></script>
 </head>
 <body>
@@ -39,15 +39,21 @@
         <div class="filter-columns">
           <fieldset class="filter-panel"><legend>Bag grams</legend>
           <div id="bag-size-control" class="weight-filter">
-            <label>Compare
-              <select id="weight-op" aria-label="Bag weight comparison">
-                <option value="lte">≤ at most</option><option value="lt">&lt; less than</option>
-                <option value="eq">= equal to</option><option value="gt">&gt; greater than</option>
-                <option value="gte">≥ at least</option><option value="any" selected>Any size</option>
-              </select>
-            </label>
-            <label><span class="sr-only">Bag weight in grams</span><input id="weight-g" type="number" disabled min="0.1" step="any" value="500" placeholder="grams" aria-label="Bag weight in grams"></label>
+            <div class="weight-range-heading">
+              <label class="range-enable"><input id="weight-enabled" type="checkbox"> Apply range</label>
+              <label><span class="sr-only">Sort bag grams</span><select id="weight-sort"><option value="1">Low to high</option><option value="-1">High to low</option><option value="table" disabled>Table column</option></select></label>
             <button id="bag-calculator-toggle" class="calculator-toggle" type="button" aria-label="How much coffee do I need?" aria-controls="bag-calculator" aria-expanded="false" aria-haspopup="dialog">?</button>
+            </div>
+            <div id="weight-range" class="dual-range" role="group" aria-label="Bag grams range">
+              <div class="range-track"><div class="range-selection"></div></div>
+              <input id="weight-lower" type="range" min="0" max="1000" step="1" value="0" aria-label="Minimum bag grams">
+              <input id="weight-upper" type="range" min="0" max="1000" step="1" value="500" aria-label="Maximum bag grams">
+            </div>
+            <div class="price-inputs">
+              <label>Minimum <input id="weight-min" type="number" min="0" step="0.1" placeholder="No minimum" aria-label="Minimum bag grams amount"></label>
+              <label>Maximum <input id="weight-max" type="number" min="0" step="0.1" value="500" placeholder="No maximum" aria-label="Maximum bag grams amount"></label>
+            </div>
+            <small id="weight-status">Size filter off. Adjust the range to apply it.</small>
             <section id="bag-calculator" class="bag-calculator" role="dialog" aria-labelledby="bag-calculator-title" hidden>
               <div class="calculator-heading"><h2 id="bag-calculator-title">How much coffee do I need?</h2><button id="close-bag-calculator" type="button" aria-label="Close coffee calculator">×</button></div>
               <div class="calculator-inputs">
@@ -184,9 +190,9 @@
       <div class="pagination">
         <button id="coverage-prev" type="button">← Previous roasters</button>
         <span id="coverage-page"></span>
-        <button id="coverage-next" type="button">More roasters →</button>
+        <button id="coverage-next" type="button">More roasters</button>
       </div>
-      <p class="table-links"><a href="coverage.csv" download>Download coverage CSV</a> | <a href="README.md">Sources &amp; comparison notes (README)</a> | Roaster discovery: <a href="https://loffeelabs.com/bean-base/roasters" target="_blank" rel="noopener">Loffee Labs</a></p>
+      <p class="table-links"><a href="coverage.csv" download>Download coverage CSV</a></p>
     </section>
     <section id="updates" class="updates">
       <h2>Subscribe for changes</h2>
