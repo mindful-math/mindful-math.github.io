@@ -113,6 +113,20 @@ const CoffeeTable = (() => {
     if(key==='catalog_fetched_at')return (Date.parse(x)-Date.parse(y))*direction || compare(a,b,'roaster');
     return compare(a,b,key,direction);
   }
+  function filterCoverage(rows,filters={}) {
+    return rows.filter(row=>{
+      if(filters.missingOnly && !(Number(row.missing_listings)>0))return false;
+      if(filters.workOnly && (row.triage_priority??1)>=4)return false;
+      if(filters.afterDate || filters.beforeDate) {
+        const time=Date.parse(row.catalog_fetched_at);
+        if(!Number.isFinite(time))return false;
+        const date=new Date(time).toISOString().slice(0,10);
+        if(filters.afterDate && date<filters.afterDate)return false;
+        if(filters.beforeDate && date>filters.beforeDate)return false;
+      }
+      return true;
+    });
+  }
   const facetKey = value => String(value).toLocaleLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').trim();
   function restoreSelection(saved, available, aliases={}) {
     const byKey=new Map(available.map(value=>[facetKey(value),value]));
@@ -192,7 +206,7 @@ const CoffeeTable = (() => {
     return available;
   }
   return {compare, filter, label, values, hasUnknowns, distanceKm, requiredFields, restoreSelection, defaults, savedFilters, savedWeightRange, facetAvailability,
-    defaultColumns, additionalColumns, visibleColumns, decodeOffers, savedRequiredFields, missingField, savedPriceRanges, pricePosition, positionPrice, coverageCompare};
+    defaultColumns, additionalColumns, visibleColumns, decodeOffers, savedRequiredFields, missingField, savedPriceRanges, pricePosition, positionPrice, coverageCompare, filterCoverage};
 })();
 if (typeof module !== "undefined") module.exports = CoffeeTable;
 
@@ -372,25 +386,24 @@ if (typeof document !== "undefined") (async () => {
       $(id).addEventListener('click', () => {state.requiredFields = [...fields]; state.page = 0; render();});
     }
   }
-  const priceControls = [
+  const numericControls = [
     {prefix:'weight',field:'bag_quantity_g',minKey:'weightMin',maxKey:'weightMax',unit:'g',enabledKey:'weightEnabled'},
     {prefix:'price', field:'price_per_250g', minKey:'priceMin', maxKey:'priceMax'},
     {prefix:'bag-price', field:'bag_price', minKey:'bagPriceMin', maxKey:'bagPriceMax'},
   ];
-  const priceScales = new Map();
-  function updatePriceControls() {
+  const numericScales = new Map();
+  function updateNumericControls() {
     $('bag-price-filter').hidden = !additional.has('bag_price');
-    for (const {prefix,field,minKey,maxKey,unit,enabledKey} of priceControls) {
+    for (const {prefix,field,minKey,maxKey,unit,enabledKey} of numericControls) {
       const minimum = state[minKey], maximum = state[maxKey];
       const amount=value=>unit?`${value}${unit}`:`$${value}`;
-      if(enabledKey)$(prefix+'-enabled').checked=state[enabledKey];
       $(prefix+'-min').value = minimum; $(prefix+'-max').value = maximum;
       $(prefix+'-sort').value = state.sort === field ? String(state.direction) : 'table';
-      if (!priceScales.has(field)) {
+      if (!numericScales.has(field)) {
         const prices=offers.map(row=>row[field]).filter(value=>Number.isFinite(value) && value>0).sort((a,b)=>a-b);
-        priceScales.set(field,{maximum:prices.at(-1)||1, focus:prices[Math.floor(prices.length/2)]||1});
+        numericScales.set(field,{maximum:prices.at(-1)||1, focus:prices[Math.floor(prices.length/2)]||1});
       }
-      const {maximum:catalogMax,focus}=priceScales.get(field);
+      const {maximum:catalogMax,focus}=numericScales.get(field);
       const ceiling = Math.max(1,Math.ceil(catalogMax),Number(minimum)||0,Number(maximum)||0);
       const low = minimum === '' ? 0 : Math.max(0,Number(minimum));
       const high = maximum === '' ? ceiling : Math.max(0,Number(maximum));
@@ -405,15 +418,11 @@ if (typeof document !== "undefined") (async () => {
       range.style.setProperty('--lower',`${lowPoint/10}%`);
       range.style.setProperty('--upper',`${highPoint/10}%`);
       lower.style.zIndex = low === ceiling ? '3' : '2';
-      range.classList.toggle('inactive',!!enabledKey&&!state[enabledKey]);
-      $(prefix+'-status').textContent = enabledKey&&!state[enabledKey] ? 'Size filter off. Adjust the range to apply it.' :
-        minimum === '' && maximum === '' ? (unit?'No size limits applied.':'No price limits applied.') :
-        low > high ? 'Minimum exceeds maximum.' :
-        `${minimum === '' ? 'No minimum' : amount(minimum)} – ${maximum === '' ? 'no maximum' : '$'+maximum}.`;
+      $(prefix+'-max').setAttribute('aria-invalid',String(low>high));
     }
   }
-  function bindPriceControls() {
-    for (const {prefix,field,minKey,maxKey,unit,enabledKey} of priceControls) {
+  function bindNumericControls() {
+    for (const {prefix,field,minKey,maxKey,unit,enabledKey} of numericControls) {
       const activate=()=>{if(enabledKey){state[enabledKey]=true;state.weightOp='any';}};
       $(prefix+'-sort').addEventListener('change', e => {
         if (e.target.value === 'table') return;
@@ -422,6 +431,7 @@ if (typeof document !== "undefined") (async () => {
       });
       for (const [suffix,key] of [['min',minKey],['max',maxKey]]) {
         $(prefix+'-'+suffix).addEventListener('input',e=>{state[key]=e.target.value;activate();state.page=0;render();});
+        $(prefix+'-'+suffix).addEventListener('keydown',e=>{if(e.key==='Enter'){activate();state.page=0;render();}});
       }
       const move = (side,value) => {
         const low=Number(state[minKey])||0,high=state[maxKey]===''?Number($(prefix+'-range').dataset.ceiling):Number(state[maxKey]);
@@ -455,7 +465,7 @@ if (typeof document !== "undefined") (async () => {
     let revealed=false;
     for (const [key] of CoffeeTable.additionalColumns) if (state.requiredFields.includes(key) && !additional.has(key)) {additional.add(key);revealed=true;}
     if(revealed)$('additional-data').open=true;
-    updatePriceControls();
+    updateNumericControls();
     $('required-summary').textContent = `Require known fields (${state.requiredFields.length})`;
     for (const input of $('required-fields').querySelectorAll('input')) input.checked = state.requiredFields.includes(input.value);
     updateColumns();
@@ -564,7 +574,10 @@ if (typeof document !== "undefined") (async () => {
     $("search").value = state.search; $("recent").checked = state.recent;
     const coverage=data.coverage || [];let coveragePage=0,coverageSort='triage_priority',coverageDirection=1;
     function renderCoverage() {
-      const ordered=[...coverage].sort((a,b)=>CoffeeTable.coverageCompare(a,b,coverageSort,coverageDirection));
+      const ordered=CoffeeTable.filterCoverage(coverage,{missingOnly:$('coverage-missing').checked,workOnly:$('coverage-work').checked,
+        afterDate:$('coverage-after').value,beforeDate:$('coverage-before').value})
+        .sort((a,b)=>CoffeeTable.coverageCompare(a,b,coverageSort,coverageDirection));
+      const total=ordered.length;coveragePage=Math.min(coveragePage,Math.max(0,Math.ceil(total/100)-1));
       const fragment=document.createDocumentFragment();
       for(const row of ordered.slice(coveragePage*100,(coveragePage+1)*100)) {
         const tr=make('tr'),roaster=make('td');roaster.append(link(row.roaster,row.roaster_url));
@@ -578,28 +591,27 @@ if (typeof document !== "undefined") (async () => {
         const date=make('td',row.catalog_fetched_at?row.catalog_fetched_at.slice(0,10):'Not fetched');
         date.title=row.catalog_fetched_at || 'No successful catalog fetch recorded';tr.append(date);fragment.append(tr);
       }
+      if(!ordered.length){const tr=make('tr'),td=make('td','No roasters match these filters.');td.colSpan=5;tr.append(td);fragment.append(tr);}
       $('coverage-rows').replaceChildren(fragment);
-      $('coverage-page').textContent=`${coverage.length?coveragePage*100+1:0}–${Math.min((coveragePage+1)*100,coverage.length)} of ${coverage.length.toLocaleString()} roasters`;
-      $('coverage-prev').disabled=coveragePage===0;$('coverage-next').disabled=(coveragePage+1)*100>=coverage.length;
+      $('coverage-page').textContent=`${total?coveragePage*100+1:0}–${Math.min((coveragePage+1)*100,total)} of ${total.toLocaleString()} matching roasters`;
+      $('coverage-prev').disabled=coveragePage===0;$('coverage-next').disabled=(coveragePage+1)*100>=total;
       for(const th of document.querySelectorAll('#coverage-table th[data-key]')) {
         th.removeAttribute('aria-sort');
         if(th.dataset.key===coverageSort)th.setAttribute('aria-sort',coverageDirection===1?'ascending':'descending');
       }
     }
-    $('coverage-sort').addEventListener('change',e=>{coverageSort=e.target.value;coverageDirection=1;coveragePage=0;renderCoverage();});
+    for(const id of ['coverage-missing','coverage-work','coverage-after','coverage-before']) $(id).addEventListener('change',()=>{coveragePage=0;renderCoverage();});
+    $('coverage-reset').addEventListener('click',()=>{
+      $('coverage-missing').checked=false;$('coverage-work').checked=false;$('coverage-after').value='';$('coverage-before').value='';
+      coverageSort='triage_priority';coverageDirection=1;coveragePage=0;renderCoverage();
+    });
     for(const th of document.querySelectorAll('#coverage-table th[data-key]')) th.querySelector('button').addEventListener('click',()=>{
       if(coverageSort===th.dataset.key)coverageDirection*=-1;else{coverageSort=th.dataset.key;coverageDirection=1;}
-      $('coverage-sort').value=coverageSort;coveragePage=0;renderCoverage();
+      coveragePage=0;renderCoverage();
     });
     $('coverage-prev').addEventListener('click',()=>{coveragePage--;renderCoverage();});
     $('coverage-next').addEventListener('click',()=>{coveragePage++;renderCoverage();});
     renderCoverage();
-    $("update-summary").textContent = data.summary.title + (data.summary.baseline ? ". Future refreshes will identify new listings against this baseline." : ".");
-    for (const row of data.summary.new_coffees.slice(0, 15)) {
-      const li = make("li"); li.append(link(`${row.roaster} — ${row.coffee}`, row.coffee_url));
-      const details = [row.varietal, row.process].filter(Boolean).join(" · "); if (details) li.append(document.createTextNode(` — ${details}`)); $("new-coffees").append(li);
-    }
-    if (data.summary.new_coffees.length > 15) $("new-coffees").append(make("li", "See the table for more additions."));
     buildAdditionalFields(); buildRequiredFields(); buildFacets();
     if (additional.size) $('additional-data').open = true;
     // Restore explicit selections, including an empty set. New enum values are
@@ -619,10 +631,9 @@ if (typeof document !== "undefined") (async () => {
     $("search").addEventListener("input", e => {state.search = e.target.value; state.page = 0; clearTimeout(searchTimer); searchTimer=setTimeout(render,120);});
     $("recent").addEventListener("change", e => {state.recent = e.target.checked; state.page = 0; render();});
     $('recent-days').addEventListener('input', e => {state.recentDays=Number(e.target.value);state.page=0;render();});
-    bindPriceControls();
-    $('weight-enabled').addEventListener('change',e=>{
-      state.weightEnabled=e.target.checked;state.weightOp='any';
-      state.weightMin=$('weight-min').value;state.weightMax=$('weight-max').value;
+    bindNumericControls();
+    $('bag-size-control').addEventListener('coffee-weight-range',e=>{
+      state.weightEnabled=true;state.weightOp='any';state.weightMin=String(e.detail.min??'');state.weightMax=String(e.detail.max??'');
       state.page=0;render();
     });
     $("reset").addEventListener("click", () => {

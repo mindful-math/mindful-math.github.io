@@ -50,9 +50,7 @@ button:disabled { opacity: .4; cursor: default; }
 .recent-label { display: flex; align-items: center; gap: .4rem; }
 .weight-filter { display: block; }
 .weight-range-heading { display: flex; align-items: center; justify-content: space-between; gap: .4rem; }
-.weight-range-heading .range-enable { display: flex; align-items: center; gap: .3rem; }
 .weight-filter .price-inputs input { width: 100%; min-width: 0; }
-.dual-range.inactive { opacity: .5; }
 .weight-filter label { display: grid; gap: .3rem; }
 .calculator-toggle { width: 2rem; height: 2rem; padding: .1rem; border-radius: 50%; font-weight: 600; }
 .additional-data > summary { cursor: pointer; color: var(--ink-light); }
@@ -69,7 +67,6 @@ button:disabled { opacity: .4; cursor: default; }
 #near-results:empty { display: none; }
 #near-status { width: 100%; margin: 0; }
 #near-radius { width: 7rem; }
-#weight-g { width: 6rem; }
 #coverage-table { border-collapse: collapse; width: 100%; font-size: .72rem; }
 #coverage-table td, #coverage-table th { padding: .5rem; text-align: left; border-bottom: 1px solid var(--rule); }
 .roaster-coverage { margin-top: 2rem; }
@@ -104,8 +101,8 @@ button:disabled { opacity: .4; cursor: default; }
 #coffee-table [data-key="roaster_region"] { min-width: 125px; }
 #coffee-table th { text-align: left; padding: 0; background: var(--paper-2); white-space: nowrap; }
 #coffee-table th button { border: none; background: transparent; width: 100%; text-align: inherit; padding: .85rem .6rem; font-weight: 600; }
-#coffee-table th[aria-sort="ascending"] button::after { content: ' ↑'; }
-#coffee-table th[aria-sort="descending"] button::after { content: ' ↓'; }
+#coffee-table th[aria-sort="ascending"] button::after { content: ' (asc)'; }
+#coffee-table th[aria-sort="descending"] button::after { content: ' (desc)'; }
 #coffee-table td { padding: .8rem .6rem; border-top: 1px solid var(--rule); vertical-align: top; max-width: 235px; overflow-wrap: anywhere; }
 #coffee-table.has-additional td[data-key="bag_quantity_g"] { min-width: 130px; }
 #coffee-table.has-additional td[data-key="roaster_location"] { min-width: 160px; }
@@ -152,9 +149,16 @@ button:disabled { opacity: .4; cursor: default; }
 .recent-filter label { display: flex; align-items: center; gap: .4rem; }
 .recent-filter input[type="number"] { width: 5rem; }
 
-.coverage-sort { display: flex; align-items: center; gap: .5rem; font-size: .78rem; margin: .8rem 0; }
 #coverage-table { min-width: 750px; }
 #coverage-table td:nth-child(2) { min-width: 90px; }
 #coverage-table th button { border: 0; background: transparent; padding: 0; font-weight: 600; text-align: inherit; }
-#coverage-table th[aria-sort="ascending"] button::after { content: ' ↑'; }
-#coverage-table th[aria-sort="descending"] button::after { content: ' ↓'; }
+#coverage-table th[aria-sort="ascending"] button::after { content: ' (asc)'; }
+#coverage-table th[aria-sort="descending"] button::after { content: ' (desc)'; }
+
+.coverage-filters { margin: .8rem 0; font-size: .78rem; }
+.coverage-filters summary { cursor: pointer; }
+.coverage-controls { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: end; padding: .8rem 0; }
+.coverage-controls label { display: grid; gap: .3rem; }
+.coverage-controls label:has(input[type="checkbox"]) { display: flex; align-items: center; }
+.coverage-controls input[type="date"] { border: 1px solid var(--rule); background: var(--paper); border-radius: 3px; padding: .4rem .6rem; }
+.price-inputs input[aria-invalid="true"] { outline: 1px solid #8b4725; }

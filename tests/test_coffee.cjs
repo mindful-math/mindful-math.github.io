@@ -262,3 +262,31 @@ test('coverage sorts counts numerically, dates chronologically and triage by rem
   assert.deepEqual([...rows].sort((a,b)=>coverageCompare(a,b,'available_coffees',-1)).map(r=>r.roaster),['Complete','Missing','Unimported']);
   assert.deepEqual([...rows].sort((a,b)=>coverageCompare(a,b)).map(r=>r.roaster),['Unimported','Missing','Complete']);
 });
+
+test('bag-grams range starts at 500 without filtering and combines with both price ranges', () => {
+  const {savedWeightRange}=require('../coffee/coffee.js');
+  const defaults=savedWeightRange(new URLSearchParams());
+  assert.equal(defaults.weightMax,'500');assert.equal(defaults.weightEnabled,false);
+  const offers=[250,500,1000,null].map(bag_quantity_g=>({currency:'USD',bag_quantity_g,bag_price:20,price_per_250g:15}));
+  const state={currency:'USD',search:'',selected:{},requiredFields:[],...defaults};
+  assert.equal(filter(offers,state).length,4);
+  assert.deepEqual(filter(offers,{...state,weightEnabled:true,weightMin:'250'}).map(r=>r.bag_quantity_g),[250,500]);
+  assert.equal(filter(offers,{...state,weightEnabled:true,weightMin:'600'}).length,0);
+  assert.equal(filter(offers,{...state,weightEnabled:true,priceMin:'16'}).length,0);
+  const saved=savedWeightRange(new URLSearchParams('weight_range=1&weight_min=250&weight_max=1000'));
+  assert.deepEqual(filter(offers,{...state,...saved}).map(r=>r.bag_quantity_g),[250,500,1000]);
+  const legacy=savedWeightRange(new URLSearchParams('weight_op=lt&weight_g=500'));
+  assert.deepEqual(filter(offers,{...state,...legacy}).map(r=>r.bag_quantity_g),[250]);
+});
+test('coverage filters combine known missing listings, attention and inclusive UTC fetch dates', () => {
+  const {filterCoverage}=require('../coffee/coffee.js');
+  const rows=[{roaster:'A',missing_listings:2,triage_priority:2,catalog_fetched_at:'2026-12-20T23:00:00Z'},
+    {roaster:'B',missing_listings:0,triage_priority:4,catalog_fetched_at:'2026-12-30T00:00:00Z'},
+    {roaster:'C',missing_listings:null,triage_priority:1,catalog_fetched_at:''}];
+  assert.equal(filterCoverage(rows).length,3);
+  assert.deepEqual(filterCoverage(rows,{missingOnly:true}).map(r=>r.roaster),['A']);
+  assert.deepEqual(filterCoverage(rows,{workOnly:true}).map(r=>r.roaster),['A','C']);
+  assert.deepEqual(filterCoverage(rows,{afterDate:'2026-12-20',beforeDate:'2026-12-20'}).map(r=>r.roaster),['A']);
+  assert.deepEqual(filterCoverage(rows,{afterDate:'2026-12-21'}).map(r=>r.roaster),['B']);
+  assert.equal(filterCoverage(rows,{missingOnly:true,afterDate:'2026-12-21'}).length,0);
+});

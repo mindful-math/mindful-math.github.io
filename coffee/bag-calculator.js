@@ -71,11 +71,7 @@ if (typeof document !== 'undefined') {
   for (const input of [cups, dose, days]) input.addEventListener('input', calculate);
   apply.addEventListener('click', () => {
     if (budget == null || budget < 0.1) return;
-    const enabled=document.getElementById('weight-enabled');
-    document.getElementById('weight-min').value='';
-    document.getElementById('weight-max').value=String(Math.floor(budget*10)/10);
-    enabled.checked=true;
-    enabled.dispatchEvent(new Event('change',{bubbles:true}));
+    control.dispatchEvent(new CustomEvent('coffee-weight-range',{bubbles:true,detail:{min:'',max:String(Math.floor(budget*10)/10)}}));
     hideCalculator();
     document.getElementById('count').scrollIntoView({block:'center', behavior:'smooth'});
   });
